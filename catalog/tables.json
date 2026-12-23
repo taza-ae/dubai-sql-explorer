@@ -1,0 +1,508 @@
+{
+ "_about": "One entry per table of the explorer. source is a key of sources.json, path a file in that repository at its pinned tag. Descriptions of the table and of each column are read from the source repository's own column list (.github/editions/<repo>/columns.json) or data dictionary; desc and describe here fill what those leave out. A table may set licence to override its source's. Nothing here adds data: every table is a file that is already public, converted to Parquet.",
+ "groups": [
+  {
+   "id": "homes",
+   "title": "Homes, prices and rents"
+  },
+  {
+   "id": "rules",
+   "title": "Rules, fees and running costs"
+  },
+  {
+   "id": "city",
+   "title": "City and transport"
+  },
+  {
+   "id": "land",
+   "title": "Land, sea and sky"
+  },
+  {
+   "id": "reference",
+   "title": "Reference lists"
+  }
+ ],
+ "tables": [
+  {
+   "name": "rental_yields_city",
+   "group": "homes",
+   "source": "dubai-net-rental-yields",
+   "path": "data/city.csv",
+   "title": "Rental yield of apartments, city",
+   "desc": "Gross and net rental yield of Dubai apartments for the city, all sizes and by bedrooms, over the 12 months of the study. One row per size."
+  },
+  {
+   "name": "rental_yields_areas",
+   "group": "homes",
+   "source": "dubai-net-rental-yields",
+   "path": "data/areas.csv",
+   "title": "Rental yield of apartments, by area",
+   "desc": "Gross and net rental yield of apartments for each market area with 5 or more buildings and 100 or more rental contracts, with the service charge that separates the two. One row per area."
+  },
+  {
+   "name": "rental_yields_city_levels",
+   "group": "homes",
+   "source": "dubai-net-rental-yields",
+   "path": "data/city-levels.csv",
+   "title": "Rental yield last winter and now, city",
+   "desc": "City yields at last winter's level and at today's, on the same buildings and bedroom sizes, with the change in rent and price between the two. One row per size.",
+   "describe": {
+    "scope": "all sizes, studio, 1br, 2br or 3br",
+    "gross_12m": "Yield before the service charge over the 12 months of the study, percent a year",
+    "net_12m": "Yield after the service charge over the 12 months of the study, percent a year",
+    "gross_pre": "Yield before the service charge at last winter's level (1 December 2025 to 28 February 2026)",
+    "gross_now": "Yield before the service charge at today's level (1 September to 30 November 2026)",
+    "net_pre": "Yield after the service charge at last winter's level",
+    "net_now": "Yield after the service charge at today's level",
+    "sc_share_pre": "Service charge as a share of the rent last winter, percent",
+    "sc_share_now": "Service charge as a share of the rent now, percent",
+    "years_pre": "Price divided by a year's gross rent, last winter",
+    "years_now": "Price divided by a year's gross rent, now",
+    "rent_chg": "Change of the pairs' rent between the two levels, percent",
+    "price_chg": "Change of the pairs' price between the two levels, percent",
+    "buildings": "Buildings behind the row",
+    "pairs": "Building-and-size pairs behind the row",
+    "sales": "Registered sales behind the prices",
+    "contracts": "Rental contracts behind the rents"
+   }
+  },
+  {
+   "name": "rental_yields_areas_levels",
+   "group": "homes",
+   "source": "dubai-net-rental-yields",
+   "path": "data/areas-levels.csv",
+   "title": "Rental yield last winter and now, by area",
+   "desc": "Area yields at last winter's level and at today's, with the change in rents on new contracts and renewals, resale prices and the service charge. One row per area."
+  },
+  {
+   "name": "resale_and_rent_index_monthly",
+   "group": "homes",
+   "source": "dubai-net-rental-yields",
+   "path": "data/index-monthly.csv",
+   "title": "Resale price and rent indices, monthly",
+   "desc": "Same-building indices of resale price, rent on new contracts and rent on renewals, month by month; the average of December 2025 to February 2026 is 100.",
+   "describe": {
+    "month": "Month, YYYY-MM",
+    "resale_price_index": "Resale price per sq ft of finished flats; average of December 2025 to February 2026 = 100, every building and bedroom size compared with itself",
+    "resale_sales": "Sales in the month that enter the index",
+    "new_contract_rent_index": "Rent on new contracts, same base and method",
+    "new_contracts": "New contracts in the month that enter the index",
+    "renewal_rent_index": "Rent on renewals, same base and method",
+    "renewals": "Renewals in the month that enter the index"
+   }
+  },
+  {
+   "name": "official_indices",
+   "group": "homes",
+   "source": "dubai-official-indices",
+   "path": "data/indices_long.csv",
+   "title": "Official price and rent indices, every value"
+  },
+  {
+   "name": "official_indices_rebased",
+   "group": "homes",
+   "source": "dubai-official-indices",
+   "path": "data/indices_rebased.csv",
+   "title": "Official indices on a common base"
+  },
+  {
+   "name": "official_index_series",
+   "group": "homes",
+   "source": "dubai-official-indices",
+   "path": "data/series.csv",
+   "title": "Official index series, one row each"
+  },
+  {
+   "name": "city_rents",
+   "group": "homes",
+   "source": "dubai-rent-and-salary",
+   "path": "data/city_rents.csv",
+   "title": "Rents of new flat leases, by size"
+  },
+  {
+   "name": "city_rent_percentiles",
+   "group": "homes",
+   "source": "dubai-rent-and-salary",
+   "path": "data/city_rent_percentiles.csv",
+   "title": "Rents of new flat leases, percentiles"
+  },
+  {
+   "name": "city_rents_by_year",
+   "group": "homes",
+   "source": "dubai-rent-and-salary",
+   "path": "data/by_year.csv",
+   "title": "Rents of new flat leases, year by year"
+  },
+  {
+   "name": "pay_needed_for_rent",
+   "group": "homes",
+   "source": "dubai-rent-and-salary",
+   "path": "data/pay_needed.csv",
+   "title": "Monthly pay a rent asks for"
+  },
+  {
+   "name": "service_charges_vs_rents",
+   "group": "homes",
+   "source": "dubai-service-charges-vs-rents",
+   "path": "data/city_lines.csv",
+   "title": "Service charges and rents in the same buildings, by year"
+  },
+  {
+   "name": "service_charges_vs_rents_summary",
+   "group": "homes",
+   "source": "dubai-service-charges-vs-rents",
+   "path": "data/summary.csv",
+   "title": "Service charges and rents, base year to now"
+  },
+  {
+   "name": "sales_by_price_band",
+   "group": "homes",
+   "source": "dubai-golden-visa-line",
+   "path": "data/sales_by_price_month.csv",
+   "title": "Home sales by month and price band"
+  },
+  {
+   "name": "golden_visa_line_by_quarter",
+   "group": "homes",
+   "source": "dubai-golden-visa-line",
+   "path": "results/by_quarter.csv",
+   "title": "Sales just above and below AED 2 million, by quarter"
+  },
+  {
+   "name": "homes_finished_by_year",
+   "group": "homes",
+   "source": "dubai-homes-pipeline",
+   "path": "data/finished_by_year.csv",
+   "title": "Homes finished, by year"
+  },
+  {
+   "name": "homes_scheduled_outcome",
+   "group": "homes",
+   "source": "dubai-homes-pipeline",
+   "path": "data/scheduled_year_outcome.csv",
+   "title": "Homes due in a year and how many were finished"
+  },
+  {
+   "name": "homes_unfinished_by_due_year",
+   "group": "homes",
+   "source": "dubai-homes-pipeline",
+   "path": "data/unfinished_by_due_year_status.csv",
+   "title": "Unfinished homes, by due year and status"
+  },
+  {
+   "name": "property_rules",
+   "group": "rules",
+   "source": "dubai-property-rules",
+   "path": "rules.csv",
+   "title": "Dubai property rules"
+  },
+  {
+   "name": "emirates_property_rules",
+   "group": "rules",
+   "source": "uae-emirates-property-rules",
+   "path": "rules.csv",
+   "title": "Property rules of the seven emirates"
+  },
+  {
+   "name": "buying_costs_compared",
+   "group": "rules",
+   "source": "buying-in-dubai-compared",
+   "path": "data/records.csv",
+   "title": "Taxes and fees on a home in nine places",
+   "desc": "Every tax and fee on buying, holding, letting and selling a home in Dubai and eight other places, one row per record, with its formula, who pays and its official source."
+  },
+  {
+   "name": "buying_example_usd_1m",
+   "group": "rules",
+   "source": "buying-in-dubai-compared",
+   "path": "data/example-usd-1m.csv",
+   "title": "A USD 1 million home: buy, hold five years, sell",
+   "desc": "The same USD 1 million home in each of the nine places: what a foreign buyer pays to buy it, hold it five years and sell it."
+  },
+  {
+   "name": "move_in_costs",
+   "group": "rules",
+   "source": "dubai-move-in-costs",
+   "path": "records.csv",
+   "title": "What a tenant pays before the keys"
+  },
+  {
+   "name": "running_costs",
+   "group": "rules",
+   "source": "dubai-home-running-costs",
+   "path": "records.csv",
+   "title": "Tariffs and fees of running a home"
+  },
+  {
+   "name": "dewa_fuel_surcharge",
+   "group": "rules",
+   "source": "dubai-home-running-costs",
+   "path": "tables/dewa_fuel_surcharge.csv",
+   "title": "DEWA fuel surcharge, monthly"
+  },
+  {
+   "name": "fuel_prices",
+   "group": "rules",
+   "source": "uae-fuel-prices",
+   "path": "data/prices.csv",
+   "title": "UAE petrol and diesel prices, monthly"
+  },
+  {
+   "name": "property_law_timeline",
+   "group": "rules",
+   "source": "dubai-property-law-timeline",
+   "path": "data/timeline.csv",
+   "title": "Dubai property laws since 2006",
+   "desc": "Dubai property laws, decrees, regulations and resolutions since 2006: what each one changed, whether it is in force, what it amends or replaces, with links to the official text."
+  },
+  {
+   "name": "property_glossary",
+   "group": "rules",
+   "source": "dubai-property-glossary",
+   "path": "data/glossary.csv",
+   "title": "Property terms in English and Arabic",
+   "desc": "Property and tenancy terms of Dubai in English and Arabic as the laws write them, with a definition, the article that defines each and related terms."
+  },
+  {
+   "name": "metro_stations",
+   "group": "city",
+   "source": "dubai-metro",
+   "path": "network/stations.csv",
+   "title": "Metro and tram stations"
+  },
+  {
+   "name": "metro_ridership_monthly",
+   "group": "city",
+   "source": "dubai-metro",
+   "path": "ridership/ridership_monthly.csv",
+   "title": "Trips per station, monthly"
+  },
+  {
+   "name": "metro_ridership_annual",
+   "group": "city",
+   "source": "dubai-metro",
+   "path": "ridership/ridership_annual.csv",
+   "title": "Trips per station, yearly"
+  },
+  {
+   "name": "metro_rta_totals",
+   "group": "city",
+   "source": "dubai-metro",
+   "path": "ridership/rta_published_totals.csv",
+   "title": "Station sums against RTA's published totals"
+  },
+  {
+   "name": "metro_events",
+   "group": "city",
+   "source": "dubai-metro",
+   "path": "network/events.csv",
+   "title": "Openings and renamings of stations",
+   "licence": "CC-BY-4.0"
+  },
+  {
+   "name": "population_by_community",
+   "group": "city",
+   "source": "dubai-growth",
+   "path": "data/population_by_community.csv",
+   "title": "Residents of every community, 2018 to 2025"
+  },
+  {
+   "name": "population_totals",
+   "group": "city",
+   "source": "dubai-growth",
+   "path": "data/population_totals.csv",
+   "title": "Residents of Dubai, by year"
+  },
+  {
+   "name": "building_permits_by_year",
+   "group": "city",
+   "source": "dubai-growth",
+   "path": "data/permits_by_year.csv",
+   "title": "Building permits, by year"
+  },
+  {
+   "name": "building_permits_by_community",
+   "group": "city",
+   "source": "dubai-growth",
+   "path": "data/permits_by_community_year.csv",
+   "title": "Building permits, by community and year"
+  },
+  {
+   "name": "coastline_land_added",
+   "group": "land",
+   "source": "dubai-coastline",
+   "path": "land_added.csv",
+   "title": "Land added to the coast since 1984"
+  },
+  {
+   "name": "islands",
+   "group": "land",
+   "source": "dubai-islands",
+   "path": "data/islands.csv",
+   "title": "Man-made islands and reclaimed shores",
+   "desc": "One row per man-made island or reclaimed shore of Dubai: names, dates of reclamation, area measured from satellite pictures and the area its developer states."
+  },
+  {
+   "name": "islands_rise",
+   "group": "land",
+   "source": "dubai-islands",
+   "path": "data/rise.csv",
+   "title": "How each island rose, year by year",
+   "desc": "Share of each island's 2026 outline that was dry land in each year since 1984, from Landsat and Sentinel-2."
+  },
+  {
+   "name": "green_by_year",
+   "group": "land",
+   "source": "dubai-from-space",
+   "path": "data/green_by_year.csv",
+   "title": "Green area seen from space, by year"
+  },
+  {
+   "name": "built_by_epoch",
+   "group": "land",
+   "source": "dubai-from-space",
+   "path": "data/built_by_epoch.csv",
+   "title": "Built-up surface, 1975 to 2030"
+  },
+  {
+   "name": "climate_daily",
+   "group": "land",
+   "source": "dubai-climate",
+   "path": "data/daily.csv.gz",
+   "title": "Weather of every day since 1940"
+  },
+  {
+   "name": "climate_monthly",
+   "group": "land",
+   "source": "dubai-climate",
+   "path": "data/monthly.csv",
+   "title": "Climate by month since 1940"
+  },
+  {
+   "name": "climate_yearly",
+   "group": "land",
+   "source": "dubai-climate",
+   "path": "data/yearly.csv",
+   "title": "Climate by year since 1940"
+  },
+  {
+   "name": "climate_normals",
+   "group": "land",
+   "source": "dubai-climate",
+   "path": "data/normals.csv",
+   "title": "Climate normals by month"
+  },
+  {
+   "name": "climate_decades",
+   "group": "land",
+   "source": "dubai-climate",
+   "path": "data/decades.csv",
+   "title": "Climate by decade"
+  },
+  {
+   "name": "sun_daily",
+   "group": "land",
+   "source": "dubai-sunlight",
+   "path": "data/sun-daily.csv",
+   "title": "Sunrise, sunset and day length, every day"
+  },
+  {
+   "name": "wall_sun_monthly",
+   "group": "land",
+   "source": "dubai-sunlight",
+   "path": "data/wall-sun-monthly.csv",
+   "title": "Sun on a wall, by direction and month"
+  },
+  {
+   "name": "sky_monthly",
+   "group": "land",
+   "source": "dubai-sunlight",
+   "path": "data/sky-monthly.csv",
+   "title": "Clear-sky sun energy, by month"
+  },
+  {
+   "name": "area_names",
+   "group": "reference",
+   "source": "dubai-area-names",
+   "path": "data/areas.csv",
+   "title": "Dubai areas in English and Arabic"
+  },
+  {
+   "name": "dld_codes",
+   "group": "reference",
+   "source": "dubai-property-codes",
+   "title": "Code lists of the Dubai Land Department files",
+   "union": {
+    "datapackage": "datapackage.json",
+    "prefix": "codes/",
+    "key": "list",
+    "columns": [
+     "id",
+     "name_en",
+     "name_ar"
+    ]
+   },
+   "desc": "The code lists of the Dubai Land Department open files that carry a code and both labels, in one table: the code, its English label and its Arabic label, with the list it belongs to.",
+   "describe": {
+    "list": "Code list the row belongs to: the file name in codes/ without .csv (for example procedure, rooms, property_type)",
+    "id": "Code as written in the Dubai Land Department files",
+    "name_en": "English label exactly as published",
+    "name_ar": "Arabic label exactly as published"
+   }
+  },
+  {
+   "name": "open_data_catalog",
+   "group": "reference",
+   "source": "dubai-open-data-catalog",
+   "path": "catalog.csv",
+   "title": "Datasets of the Dubai Data portal",
+   "desc": "One row per open dataset or statistics table on the Dubai Data portal: publisher, title in English and Arabic, a one-line summary, theme, update frequency, format and the official page.",
+   "describe": {
+    "portal_id": "Number in the address of the dataset's official page on data.dubai",
+    "key": "Key of the dataset on the portal: publisher code and dataset name",
+    "entity_code": "Short code of the publisher",
+    "dataset": "Dataset name without the publisher code",
+    "publisher": "Government entity that publishes the dataset",
+    "title": "Title in English, as on the portal",
+    "title_ar": "Title in Arabic, as on the portal",
+    "kind": "dataset or statistics table",
+    "theme": "Theme the portal files it under",
+    "summary": "One line on what the dataset holds, written by Taza from the title, the publisher's description and the column names",
+    "update_frequency": "How often it is updated, in nine plain classes; Taza's reading of the three frequency fields below",
+    "frequency_at_source": "How often the publisher's own system changes, as the portal states it",
+    "frequency_to_portal": "How often the publisher sends data to the portal, as stated",
+    "frequency_of_release": "How often a statistics table is released, as stated",
+    "format": "File format as the portal states it",
+    "columns": "Number of columns in the portal's data catalogue; empty where the catalogue has no column list",
+    "first_published": "Date the dataset first appeared on the portal, where shown",
+    "portal_url": "The dataset's official page",
+    "api_endpoint": "Address of the dataset's open API on the portal",
+    "pulse_url": "Its old address on dubaipulse.gov.ae, which no longer opens the dataset",
+    "catalog_name": "Name in the portal's data catalogue of columns; joins to open_data_columns",
+    "page": "Path of the readable page for this dataset in the source repository"
+   }
+  },
+  {
+   "name": "open_data_columns",
+   "group": "reference",
+   "source": "dubai-open-data-catalog",
+   "path": "columns.csv",
+   "title": "Columns of the Dubai Data portal datasets",
+   "desc": "One row per column of a Dubai Data portal dataset, from the portal's own data catalogue: name, description as published, type, size, language and key flags.",
+   "describe": {
+    "portal_id": "Number of the dataset's official page; empty for column lists with no page on the portal today",
+    "key": "Key of the dataset on the portal; empty in the same cases",
+    "catalog_name": "Name of the dataset in the portal's data catalogue",
+    "order": "Position of the column in the dataset",
+    "column": "Column name",
+    "description": "Description of the column as published",
+    "datatype": "Data type as published",
+    "size": "Size as published",
+    "language": "Language of the values: arabic, english, english / arabic, mix or other",
+    "is_primary_key": "yes or no, as published",
+    "is_foreign_key": "yes or no, as published; empty where not stated",
+    "file_format": "csv, txt or xml"
+   }
+  }
+ ]
+}
