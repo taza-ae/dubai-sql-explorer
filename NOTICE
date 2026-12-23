@@ -1,0 +1,14 @@
+dubai-sql-explorer
+Copyright 2026 Taza (https://taza.ae)
+
+Credit line: Source: Taza (https://taza.ae), dubai-sql-explorer
+
+The code is under the MIT licence. The documentation, the ready questions and the pictures are under CC BY 4.0.
+
+The tables in docs/data are copies of files from other Taza repositories and keep the licence of their source:
+CC BY 4.0 for Taza's work, the Dubai Open Data Licence for tables adapted from open data of the Dubai Data portal
+(https://data.dubai/). SOURCES.md names the source, the release and the licence of every table. The publishers have
+not reviewed or endorsed this work.
+
+docs/vendor/duckdb contains DuckDB-WASM (https://github.com/duckdb/duckdb-wasm), copyright its authors, MIT licence,
+unchanged. Its licence text is in docs/vendor/duckdb/LICENSES.txt.

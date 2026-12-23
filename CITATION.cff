@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this page, please credit it as: Source: Taza (https://taza.ae), dubai-sql-explorer. For a figure from a table, credit the dataset the table comes from; the page's 'Cite this result' gives its line and DOI."
+type: software
+title: "Dubai SQL Explorer: open tables about Dubai, queried in the browser"
+abstract: >-
+  A static web page that runs SQL in the browser, with DuckDB-WASM, over 55 open tables about Dubai: rents, rental
+  yields, service charges, fees and rules, the metro, population, the coastline and the climate. Each table is a file
+  already published in one of 24 open datasets by Taza, copied column for column into Parquet, with its source,
+  licence and DOI in a catalogue. Ten ready questions are checked against the figures their sources state. Nothing
+  typed into the page is sent to a server.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-23"
+url: "https://taza-ae.github.io/dubai-sql-explorer/"
+repository-code: "https://github.com/taza-ae/dubai-sql-explorer"
+license: MIT
+keywords:
+  - Dubai
+  - UAE
+  - SQL
+  - DuckDB
+  - DuckDB-WASM
+  - Parquet
+  - open data
+  - real estate
+  - rental yield
+  - data explorer
