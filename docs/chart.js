@@ -308,10 +308,13 @@ function drawBars(figure, result, spec, tip) {
     });
   } else {
     const H = Math.round(Math.min(340, Math.max(220, W * 0.4)));
-    const left = Math.max(...scale.ticks.map((t) => tick(t).length)) * 7 + 12, right = 8, top = 8, bottom = 24;
+    const left = Math.max(...scale.ticks.map((t) => tick(t).length)) * 7 + 12, right = 8, bottom = 24;
     const band = (W - left - right) / rows.length;
-    const bar = Math.min(24, (band * 0.82 - (series.length - 1) * 2) / series.length);
+    const bar = Math.min(rows.length <= 6 ? 48 : 24, (band * 0.82 - (series.length - 1) * 2) / series.length);
     if (bar < 3) return 'No chart: too many bars for this width. Add LIMIT, or turn the phone sideways.';
+    // The value stands on its bar when every one of them fits.
+    const valued = Math.max(...rows.flatMap((r) => series.map((n, s) => (typeof r[yi[s]] === 'number' ? fmtNum(r[yi[s]], n).length : 0)))) * 6.8 <= bar + 2;
+    const top = valued ? 20 : 8;
     const py = (v) => top + (1 - (v - scale.from) / (scale.to - scale.from)) * (H - top - bottom);
     root = svg('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${spec.label || 'Bar chart'}: ${series.map(words).join(', ')} by ${words(spec.x)}` });
     for (const t of scale.ticks) {
@@ -319,7 +322,8 @@ function drawBars(figure, result, spec, tip) {
       root.append(svg('text', { x: left - 8, y: py(t) + 4, 'text-anchor': 'end' }, tick(t)));
     }
     const longest = Math.max(...rows.map((r) => label(r).length));
-    const every = Math.max(1, Math.ceil((Math.min(longest, 14) * 6.6 + 8) / band));
+    const room = Math.max(14, Math.floor((band - 8) / 6.6));       // letters that fit under one group
+    const every = Math.max(1, Math.ceil((Math.min(longest, room) * 6.6 + 8) / band));
     rows.forEach((r, i) => {
       const g = svg('g');
       const start = left + i * band + (band - (bar * series.length + 2 * (series.length - 1))) / 2;
@@ -328,8 +332,9 @@ function drawBars(figure, result, spec, tip) {
         if (typeof v !== 'number') return;
         const a = py(Math.max(0, v)), b = py(Math.min(0, v));
         if (b - a > 0.5) g.append(svg('path', { class: `f${s}`, d: barPath(start + s * (bar + 2), a, bar, b - a, 4, v >= 0, false) }));
+        if (valued) g.append(svg('text', { class: 'cat', x: start + s * (bar + 2) + bar / 2, y: v >= 0 ? a - 5 : b + 13, 'text-anchor': 'middle' }, fmtNum(v, series[s])));
       });
-      if (i % every === 0) g.append(svg('text', { class: 'cat', x: left + i * band + band / 2, y: H - 6, 'text-anchor': 'middle' }, cut(label(r), 14)));
+      if (i % every === 0) g.append(svg('text', { class: 'cat', x: left + i * band + band / 2, y: H - 6, 'text-anchor': 'middle' }, cut(label(r), room)));
       const hit = svg('rect', { class: 'hit', x: left + i * band, y: top, width: band, height: H - top });
       const show = tipFor(r);
       hit.addEventListener('pointermove', (ev) => { g.classList.add('bar-on'); show(ev); });
