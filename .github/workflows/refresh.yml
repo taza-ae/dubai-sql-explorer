@@ -1,0 +1,49 @@
+name: Refresh tables
+
+# Once a week: look for new releases of the source repositories, rebuild the tables from them, run every test,
+# and commit only when something changed and everything is green. A question whose source figure moved stops the run:
+# the answer on the page is never changed without a person reading the new source line.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: pip install -r requirements.txt
+      - run: npm ci
+      - name: Rebuild from the latest releases
+        run: python tools/build.py --latest
+      - name: Tables and questions
+        run: python -m pytest tests -q
+      - name: The page in a browser
+        run: node tests/browser.test.mjs
+      - name: Commit if the tables changed
+        run: |
+          if git diff --quiet -- catalog docs DATA-DICTIONARY.md SOURCES.md; then
+            echo "No new releases."
+            exit 0
+          fi
+          git config user.name "Taza"
+          git config user.email "info@taza.ae"
+          git add catalog docs DATA-DICTIONARY.md SOURCES.md
+          git commit -m "Tables rebuilt from new releases of their sources"
+          git push

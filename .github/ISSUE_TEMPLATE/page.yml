@@ -1,0 +1,21 @@
+name: The page does not work as it should
+description: A query that fails, a wrong chart, a broken link, a layout problem.
+labels: [page]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the query
+      description: Press "Copy link" on the page and paste it here. The link carries the query and nothing else.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on iPhone, Chrome on Windows

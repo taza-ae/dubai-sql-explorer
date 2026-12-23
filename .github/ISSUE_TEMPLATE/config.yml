@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A figure in one of the tables looks wrong
+    url: https://github.com/taza-ae/dubai-sql-explorer/blob/main/SOURCES.md
+    about: Every table is a copy of a file from another Taza repository. Please open the issue in that repository; SOURCES.md says which one.
+  - name: Something else about Dubai data
+    url: https://taza.ae/open-data/
+    about: All open data and tools from Taza in one place.

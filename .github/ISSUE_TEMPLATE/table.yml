@@ -1,0 +1,14 @@
+name: Add a table or a ready question
+description: Suggest a table that Taza has already published, or a question worth one click.
+labels: [tables]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: The table or the question
+      description: For a table, the repository and the file. For a question, the SQL and the line of the source that states the answer.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: Tables here are city and area figures and reference lists that are already public in a Taza repository. Nothing about single buildings or single deals is added.
