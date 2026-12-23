@@ -103,6 +103,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 .chart .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .chart .l0 { stroke: var(--s0); } .chart .l1 { stroke: var(--s1); } .chart .l2 { stroke: var(--s2); } .chart .l3 { stroke: var(--s3); }
 .chart .f0 { fill: var(--s0); } .chart .f1 { fill: var(--s1); } .chart .f2 { fill: var(--s2); } .chart .f3 { fill: var(--s3); }
+.chart .lead { fill: none; stroke-width: 1; opacity: 0.6; }
 .chart .dot { stroke: var(--panel); stroke-width: 2; }
 .chart .gridline { stroke: var(--grid); stroke-width: 1; }
 .chart .base { stroke: var(--axis); stroke-width: 1; }

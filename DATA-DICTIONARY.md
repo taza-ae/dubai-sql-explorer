@@ -12,7 +12,7 @@ Rental yield of apartments, city. Gross and net rental yield of Dubai apartments
 
 - Rows: 5. File: [`docs/data/rental_yields_city.parquet`](docs/data/rental_yields_city.parquet) (2,367 bytes).
 - Source: [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields) v1.0.2, [`data/city.csv`](https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/data/city.csv). DOI [10.5281/zenodo.25164676](https://doi.org/10.5281/zenodo.25164676).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-net-rental-yields
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-net-rental-yields
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -36,7 +36,7 @@ Rental yield of apartments, by area. Gross and net rental yield of apartments fo
 
 - Rows: 26. File: [`docs/data/rental_yields_areas.parquet`](docs/data/rental_yields_areas.parquet) (6,471 bytes).
 - Source: [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields) v1.0.2, [`data/areas.csv`](https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/data/areas.csv). DOI [10.5281/zenodo.25164676](https://doi.org/10.5281/zenodo.25164676).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-net-rental-yields
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-net-rental-yields
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -70,7 +70,7 @@ Rental yield last winter and now, city. City yields at last winter's level and a
 
 - Rows: 5. File: [`docs/data/rental_yields_city_levels.parquet`](docs/data/rental_yields_city_levels.parquet) (2,774 bytes).
 - Source: [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields) v1.0.2, [`data/city-levels.csv`](https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/data/city-levels.csv). DOI [10.5281/zenodo.25164676](https://doi.org/10.5281/zenodo.25164676).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-net-rental-yields
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-net-rental-yields
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -98,7 +98,7 @@ Rental yield last winter and now, by area. Area yields at last winter's level an
 
 - Rows: 26. File: [`docs/data/rental_yields_areas_levels.parquet`](docs/data/rental_yields_areas_levels.parquet) (9,683 bytes).
 - Source: [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields) v1.0.2, [`data/areas-levels.csv`](https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/data/areas-levels.csv). DOI [10.5281/zenodo.25164676](https://doi.org/10.5281/zenodo.25164676).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-net-rental-yields
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-net-rental-yields
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -147,7 +147,7 @@ Resale price and rent indices, monthly. Same-building indices of resale price, r
 
 - Rows: 24. File: [`docs/data/resale_and_rent_index_monthly.parquet`](docs/data/resale_and_rent_index_monthly.parquet) (1,742 bytes).
 - Source: [dubai-net-rental-yields](https://github.com/taza-ae/dubai-net-rental-yields) v1.0.2, [`data/index-monthly.csv`](https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/data/index-monthly.csv). DOI [10.5281/zenodo.25164676](https://doi.org/10.5281/zenodo.25164676).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-net-rental-yields
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-net-rental-yields
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -165,7 +165,7 @@ Official price and rent indices, every value. One row per published value: DLD M
 
 - Rows: 1,690. File: [`docs/data/official_indices.parquet`](docs/data/official_indices.parquet) (17,705 bytes).
 - Source: [dubai-official-indices](https://github.com/taza-ae/dubai-official-indices) v1.0.2, [`data/indices_long.csv`](https://github.com/taza-ae/dubai-official-indices/blob/v1.0.2/data/indices_long.csv). DOI [10.5281/zenodo.25319135](https://doi.org/10.5281/zenodo.25319135).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Land Department and Dubai Data and Statistics Establishment open data, arranged by Taza (https://taza.ae), dubai-official-indices. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Land Department and Dubai Data and Statistics Establishment open data, arranged by Taza (https://taza.ae), dubai-official-indices. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -196,7 +196,7 @@ Official indices on a common base. Monthly and quarterly index series on two com
 
 - Rows: 985. File: [`docs/data/official_indices_rebased.parquet`](docs/data/official_indices_rebased.parquet) (9,785 bytes).
 - Source: [dubai-official-indices](https://github.com/taza-ae/dubai-official-indices) v1.0.2, [`data/indices_rebased.csv`](https://github.com/taza-ae/dubai-official-indices/blob/v1.0.2/data/indices_rebased.csv). DOI [10.5281/zenodo.25319135](https://doi.org/10.5281/zenodo.25319135).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Land Department and Dubai Data and Statistics Establishment open data, arranged by Taza (https://taza.ae), dubai-official-indices. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Land Department and Dubai Data and Statistics Establishment open data, arranged by Taza (https://taza.ae), dubai-official-indices. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -216,7 +216,7 @@ Official index series, one row each. One row per series (40): index, part, frequ
 
 - Rows: 40. File: [`docs/data/official_index_series.parquet`](docs/data/official_index_series.parquet) (4,523 bytes).
 - Source: [dubai-official-indices](https://github.com/taza-ae/dubai-official-indices) v1.0.2, [`data/series.csv`](https://github.com/taza-ae/dubai-official-indices/blob/v1.0.2/data/series.csv). DOI [10.5281/zenodo.25319135](https://doi.org/10.5281/zenodo.25319135).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Land Department and Dubai Data and Statistics Establishment open data, arranged by Taza (https://taza.ae), dubai-official-indices. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Land Department and Dubai Data and Statistics Establishment open data, arranged by Taza (https://taza.ae), dubai-official-indices. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -242,7 +242,7 @@ Rents of new flat leases, by size. Yearly rent of new one-home residential flat 
 
 - Rows: 4. File: [`docs/data/city_rents.parquet`](docs/data/city_rents.parquet) (1,440 bytes).
 - Source: [dubai-rent-and-salary](https://github.com/taza-ae/dubai-rent-and-salary) v1.0.1, [`data/city_rents.csv`](https://github.com/taza-ae/dubai-rent-and-salary/blob/v1.0.1/data/city_rents.csv). DOI [10.5281/zenodo.25319335](https://doi.org/10.5281/zenodo.25319335).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-rent-and-salary
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-rent-and-salary
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -263,7 +263,7 @@ Rents of new flat leases, percentiles. Yearly rent at every 5th percentile (5 to
 
 - Rows: 76. File: [`docs/data/city_rent_percentiles.parquet`](docs/data/city_rent_percentiles.parquet) (843 bytes).
 - Source: [dubai-rent-and-salary](https://github.com/taza-ae/dubai-rent-and-salary) v1.0.1, [`data/city_rent_percentiles.csv`](https://github.com/taza-ae/dubai-rent-and-salary/blob/v1.0.1/data/city_rent_percentiles.csv). DOI [10.5281/zenodo.25319335](https://doi.org/10.5281/zenodo.25319335).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-rent-and-salary
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-rent-and-salary
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -277,7 +277,7 @@ Rents of new flat leases, year by year. Lower quarter, middle and upper quarter 
 
 - Rows: 12. File: [`docs/data/city_rents_by_year.parquet`](docs/data/city_rents_by_year.parquet) (1,181 bytes).
 - Source: [dubai-rent-and-salary](https://github.com/taza-ae/dubai-rent-and-salary) v1.0.1, [`data/by_year.csv`](https://github.com/taza-ae/dubai-rent-and-salary/blob/v1.0.1/data/by_year.csv). DOI [10.5281/zenodo.25319335](https://doi.org/10.5281/zenodo.25319335).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-rent-and-salary
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-rent-and-salary
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -295,7 +295,7 @@ Monthly pay a rent asks for. Monthly pay at which the lower-quarter, middle and 
 
 - Rows: 28. File: [`docs/data/pay_needed_for_rent.parquet`](docs/data/pay_needed_for_rent.parquet) (1,219 bytes).
 - Source: [dubai-rent-and-salary](https://github.com/taza-ae/dubai-rent-and-salary) v1.0.1, [`data/pay_needed.csv`](https://github.com/taza-ae/dubai-rent-and-salary/blob/v1.0.1/data/pay_needed.csv). DOI [10.5281/zenodo.25319335](https://doi.org/10.5281/zenodo.25319335).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-rent-and-salary
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-rent-and-salary
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -311,7 +311,7 @@ Service charges and rents in the same buildings, by year. Year-by-year city line
 
 - Rows: 105. File: [`docs/data/service_charges_vs_rents.parquet`](docs/data/service_charges_vs_rents.parquet) (2,454 bytes).
 - Source: [dubai-service-charges-vs-rents](https://github.com/taza-ae/dubai-service-charges-vs-rents) v1.0.1, [`data/city_lines.csv`](https://github.com/taza-ae/dubai-service-charges-vs-rents/blob/v1.0.1/data/city_lines.csv). DOI [10.5281/zenodo.25319439](https://doi.org/10.5281/zenodo.25319439).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-service-charges-vs-rents
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-service-charges-vs-rents
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -329,7 +329,7 @@ Service charges and rents, base year to now. One row per base year (2019-2025) a
 
 - Rows: 21. File: [`docs/data/service_charges_vs_rents_summary.parquet`](docs/data/service_charges_vs_rents_summary.parquet) (4,493 bytes).
 - Source: [dubai-service-charges-vs-rents](https://github.com/taza-ae/dubai-service-charges-vs-rents) v1.0.1, [`data/summary.csv`](https://github.com/taza-ae/dubai-service-charges-vs-rents/blob/v1.0.1/data/summary.csv). DOI [10.5281/zenodo.25319439](https://doi.org/10.5281/zenodo.25319439).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-service-charges-vs-rents
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-service-charges-vs-rents
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -359,7 +359,7 @@ Home sales by month and price band. Kept registered Dubai home sales by month, k
 
 - Rows: 107,733. File: [`docs/data/sales_by_price_band.parquet`](docs/data/sales_by_price_band.parquet) (196,788 bytes).
 - Source: [dubai-golden-visa-line](https://github.com/taza-ae/dubai-golden-visa-line) v1.0.2, [`data/sales_by_price_month.csv`](https://github.com/taza-ae/dubai-golden-visa-line/blob/v1.0.2/data/sales_by_price_month.csv). DOI [10.5281/zenodo.25318885](https://doi.org/10.5281/zenodo.25318885).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-golden-visa-line
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-golden-visa-line
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -376,7 +376,7 @@ Sales just above and below AED 2 million, by quarter. Test 3: sales above and be
 
 - Rows: 132. File: [`docs/data/golden_visa_line_by_quarter.parquet`](docs/data/golden_visa_line_by_quarter.parquet) (5,915 bytes).
 - Source: [dubai-golden-visa-line](https://github.com/taza-ae/dubai-golden-visa-line) v1.0.2, [`results/by_quarter.csv`](https://github.com/taza-ae/dubai-golden-visa-line/blob/v1.0.2/results/by_quarter.csv). DOI [10.5281/zenodo.25318885](https://doi.org/10.5281/zenodo.25318885).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-golden-visa-line
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-golden-visa-line
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -399,7 +399,7 @@ Homes finished, by year. Homes finished in Dubai each year since 2010, by the re
 
 - Rows: 17. File: [`docs/data/homes_finished_by_year.parquet`](docs/data/homes_finished_by_year.parquet) (1,551 bytes).
 - Source: [dubai-homes-pipeline](https://github.com/taza-ae/dubai-homes-pipeline) v1.0.1, [`data/finished_by_year.csv`](https://github.com/taza-ae/dubai-homes-pipeline/blob/v1.0.1/data/finished_by_year.csv). DOI [10.5281/zenodo.25319044](https://doi.org/10.5281/zenodo.25319044).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Land Department projects register, counted by Taza (https://taza.ae), dubai-homes-pipeline. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Land Department projects register, counted by Taza (https://taza.ae), dubai-homes-pipeline. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -417,7 +417,7 @@ Homes due in a year and how many were finished. For each year 2015-2026, homes w
 
 - Rows: 12. File: [`docs/data/homes_scheduled_outcome.parquet`](docs/data/homes_scheduled_outcome.parquet) (2,474 bytes).
 - Source: [dubai-homes-pipeline](https://github.com/taza-ae/dubai-homes-pipeline) v1.0.1, [`data/scheduled_year_outcome.csv`](https://github.com/taza-ae/dubai-homes-pipeline/blob/v1.0.1/data/scheduled_year_outcome.csv). DOI [10.5281/zenodo.25319044](https://doi.org/10.5281/zenodo.25319044).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Land Department projects register, counted by Taza (https://taza.ae), dubai-homes-pipeline. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Land Department projects register, counted by Taza (https://taza.ae), dubai-homes-pipeline. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -440,7 +440,7 @@ Unfinished homes, by due year and status. Unfinished Dubai homes by the year of 
 
 - Rows: 23. File: [`docs/data/homes_unfinished_by_due_year.parquet`](docs/data/homes_unfinished_by_due_year.parquet) (1,271 bytes).
 - Source: [dubai-homes-pipeline](https://github.com/taza-ae/dubai-homes-pipeline) v1.0.1, [`data/unfinished_by_due_year_status.csv`](https://github.com/taza-ae/dubai-homes-pipeline/blob/v1.0.1/data/unfinished_by_due_year_status.csv). DOI [10.5281/zenodo.25319044](https://doi.org/10.5281/zenodo.25319044).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Land Department projects register, counted by Taza (https://taza.ae), dubai-homes-pipeline. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Land Department projects register, counted by Taza (https://taza.ae), dubai-homes-pipeline. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -459,7 +459,7 @@ Dubai property rules. All rules, one row per version of a rule
 
 - Rows: 31. File: [`docs/data/property_rules.parquet`](docs/data/property_rules.parquet) (6,061 bytes).
 - Source: [dubai-property-rules](https://github.com/taza-ae/dubai-property-rules) v1.0.2, [`rules.csv`](https://github.com/taza-ae/dubai-property-rules/blob/v1.0.2/rules.csv). DOI [10.5281/zenodo.25564694](https://doi.org/10.5281/zenodo.25564694).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -480,7 +480,7 @@ Property rules of the seven emirates. All records as one table: one row per emir
 
 - Rows: 74. File: [`docs/data/emirates_property_rules.parquet`](docs/data/emirates_property_rules.parquet) (39,074 bytes).
 - Source: [uae-emirates-property-rules](https://github.com/taza-ae/uae-emirates-property-rules) v1.0.1, [`rules.csv`](https://github.com/taza-ae/uae-emirates-property-rules/blob/v1.0.1/rules.csv). DOI [10.5281/zenodo.25319452](https://doi.org/10.5281/zenodo.25319452).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), uae-emirates-property-rules, CC BY 4.0
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), uae-emirates-property-rules, CC BY 4.0
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -509,7 +509,7 @@ Taxes and fees on a home in nine places. Every tax and fee on buying, holding, l
 
 - Rows: 84. File: [`docs/data/buying_costs_compared.parquet`](docs/data/buying_costs_compared.parquet) (36,269 bytes).
 - Source: [buying-in-dubai-compared](https://github.com/taza-ae/buying-in-dubai-compared) v1.0.1, [`data/records.csv`](https://github.com/taza-ae/buying-in-dubai-compared/blob/v1.0.1/data/records.csv). DOI [10.5281/zenodo.25318845](https://doi.org/10.5281/zenodo.25318845).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), buying-in-dubai-compared
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), buying-in-dubai-compared
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -537,7 +537,7 @@ A USD 1 million home: buy, hold five years, sell. The same USD 1 million home in
 
 - Rows: 9. File: [`docs/data/buying_example_usd_1m.parquet`](docs/data/buying_example_usd_1m.parquet) (2,729 bytes).
 - Source: [buying-in-dubai-compared](https://github.com/taza-ae/buying-in-dubai-compared) v1.0.1, [`data/example-usd-1m.csv`](https://github.com/taza-ae/buying-in-dubai-compared/blob/v1.0.1/data/example-usd-1m.csv). DOI [10.5281/zenodo.25318845](https://doi.org/10.5281/zenodo.25318845).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), buying-in-dubai-compared
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), buying-in-dubai-compared
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -560,7 +560,7 @@ What a tenant pays before the keys. Every payment a tenant makes before the keys
 
 - Rows: 16. File: [`docs/data/move_in_costs.parquet`](docs/data/move_in_costs.parquet) (8,370 bytes).
 - Source: [dubai-move-in-costs](https://github.com/taza-ae/dubai-move-in-costs) v1.0.2, [`records.csv`](https://github.com/taza-ae/dubai-move-in-costs/blob/v1.0.2/records.csv). DOI [10.5281/zenodo.25564692](https://doi.org/10.5281/zenodo.25564692).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-move-in-costs
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-move-in-costs
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -589,7 +589,7 @@ Tariffs and fees of running a home. Every tariff and fee, one row per version
 
 - Rows: 31. File: [`docs/data/running_costs.parquet`](docs/data/running_costs.parquet) (7,717 bytes).
 - Source: [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs) v1.0.1, [`records.csv`](https://github.com/taza-ae/dubai-home-running-costs/blob/v1.0.1/records.csv). DOI [10.5281/zenodo.25319040](https://doi.org/10.5281/zenodo.25319040).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-home-running-costs
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-home-running-costs
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -611,7 +611,7 @@ DEWA fuel surcharge, monthly. DEWA fuel surcharge month by month since October 2
 
 - Rows: 42. File: [`docs/data/dewa_fuel_surcharge.parquet`](docs/data/dewa_fuel_surcharge.parquet) (2,235 bytes).
 - Source: [dubai-home-running-costs](https://github.com/taza-ae/dubai-home-running-costs) v1.0.1, [`tables/dewa_fuel_surcharge.csv`](https://github.com/taza-ae/dubai-home-running-costs/blob/v1.0.1/tables/dewa_fuel_surcharge.csv). DOI [10.5281/zenodo.25319040](https://doi.org/10.5281/zenodo.25319040).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-home-running-costs
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-home-running-costs
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -628,7 +628,7 @@ UAE petrol and diesel prices, monthly. One row per month: four pump prices with 
 
 - Rows: 137. File: [`docs/data/fuel_prices.parquet`](docs/data/fuel_prices.parquet) (15,356 bytes).
 - Source: [uae-fuel-prices](https://github.com/taza-ae/uae-fuel-prices) v1.0.1, [`data/prices.csv`](https://github.com/taza-ae/uae-fuel-prices/blob/v1.0.1/data/prices.csv). DOI [10.5281/zenodo.25319456](https://doi.org/10.5281/zenodo.25319456).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), uae-fuel-prices
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), uae-fuel-prices
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -651,7 +651,7 @@ Dubai property laws since 2006. Dubai property laws, decrees, regulations and re
 
 - Rows: 53. File: [`docs/data/property_law_timeline.parquet`](docs/data/property_law_timeline.parquet) (22,057 bytes).
 - Source: [dubai-property-law-timeline](https://github.com/taza-ae/dubai-property-law-timeline) v1.0.1, [`data/timeline.csv`](https://github.com/taza-ae/dubai-property-law-timeline/blob/v1.0.1/data/timeline.csv). DOI [10.5281/zenodo.25319327](https://doi.org/10.5281/zenodo.25319327).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-property-law-timeline, CC BY 4.0
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-property-law-timeline, CC BY 4.0
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -687,7 +687,7 @@ Property terms in English and Arabic. Property and tenancy terms of Dubai in Eng
 
 - Rows: 157. File: [`docs/data/property_glossary.parquet`](docs/data/property_glossary.parquet) (20,149 bytes).
 - Source: [dubai-property-glossary](https://github.com/taza-ae/dubai-property-glossary) v1.0.1, [`data/glossary.csv`](https://github.com/taza-ae/dubai-property-glossary/blob/v1.0.1/data/glossary.csv). DOI [10.5281/zenodo.25319318](https://doi.org/10.5281/zenodo.25319318).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-property-glossary, CC BY 4.0
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-property-glossary, CC BY 4.0
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -715,7 +715,7 @@ Metro and tram stations. Every metro and tram station: names, lines, opening day
 
 - Rows: 76. File: [`docs/data/metro_stations.parquet`](docs/data/metro_stations.parquet) (7,003 bytes).
 - Source: [dubai-metro](https://github.com/taza-ae/dubai-metro) v1.0.1, [`network/stations.csv`](https://github.com/taza-ae/dubai-metro/blob/v1.0.1/network/stations.csv). DOI [10.5281/zenodo.25319056](https://doi.org/10.5281/zenodo.25319056).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-metro
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-metro
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -738,7 +738,7 @@ Trips per station, monthly. Trips per station and month, cleaned, with a quality
 
 - Rows: 6,221. File: [`docs/data/metro_ridership_monthly.parquet`](docs/data/metro_ridership_monthly.parquet) (37,565 bytes).
 - Source: [dubai-metro](https://github.com/taza-ae/dubai-metro) v1.0.1, [`ridership/ridership_monthly.csv`](https://github.com/taza-ae/dubai-metro/blob/v1.0.1/ridership/ridership_monthly.csv). DOI [10.5281/zenodo.25319056](https://doi.org/10.5281/zenodo.25319056).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-metro
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-metro
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -760,7 +760,7 @@ Trips per station, yearly. Average trips a day per station and year
 
 - Rows: 497. File: [`docs/data/metro_ridership_annual.parquet`](docs/data/metro_ridership_annual.parquet) (5,568 bytes).
 - Source: [dubai-metro](https://github.com/taza-ae/dubai-metro) v1.0.1, [`ridership/ridership_annual.csv`](https://github.com/taza-ae/dubai-metro/blob/v1.0.1/ridership/ridership_annual.csv). DOI [10.5281/zenodo.25319056](https://doi.org/10.5281/zenodo.25319056).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-metro
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-metro
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -779,7 +779,7 @@ Station sums against RTA's published totals. RTA's published yearly ridership be
 
 - Rows: 16. File: [`docs/data/metro_rta_totals.parquet`](docs/data/metro_rta_totals.parquet) (2,245 bytes).
 - Source: [dubai-metro](https://github.com/taza-ae/dubai-metro) v1.0.1, [`ridership/rta_published_totals.csv`](https://github.com/taza-ae/dubai-metro/blob/v1.0.1/ridership/rta_published_totals.csv). DOI [10.5281/zenodo.25319056](https://doi.org/10.5281/zenodo.25319056).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-metro
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-metro
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -798,7 +798,7 @@ Openings and renamings of stations. Openings, renamings and Blue Line milestones
 
 - Rows: 101. File: [`docs/data/metro_events.parquet`](docs/data/metro_events.parquet) (5,482 bytes).
 - Source: [dubai-metro](https://github.com/taza-ae/dubai-metro) v1.0.1, [`network/events.csv`](https://github.com/taza-ae/dubai-metro/blob/v1.0.1/network/events.csv). DOI [10.5281/zenodo.25319056](https://doi.org/10.5281/zenodo.25319056).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-metro
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-metro
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -817,7 +817,7 @@ Residents of every community, 2018 to 2025. Residents of every community at year
 
 - Rows: 226. File: [`docs/data/population_by_community.parquet`](docs/data/population_by_community.parquet) (12,606 bytes).
 - Source: [dubai-growth](https://github.com/taza-ae/dubai-growth) v1.0.1, [`data/population_by_community.csv`](https://github.com/taza-ae/dubai-growth/blob/v1.0.1/data/population_by_community.csv). DOI [10.5281/zenodo.25319258](https://doi.org/10.5281/zenodo.25319258).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -844,7 +844,7 @@ Residents of Dubai, by year. Residents of Dubai at year end
 
 - Rows: 8. File: [`docs/data/population_totals.parquet`](docs/data/population_totals.parquet) (505 bytes).
 - Source: [dubai-growth](https://github.com/taza-ae/dubai-growth) v1.0.1, [`data/population_totals.csv`](https://github.com/taza-ae/dubai-growth/blob/v1.0.1/data/population_totals.csv). DOI [10.5281/zenodo.25319258](https://doi.org/10.5281/zenodo.25319258).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -858,7 +858,7 @@ Building permits, by year. Building permits of the whole city per year
 
 - Rows: 9. File: [`docs/data/building_permits_by_year.parquet`](docs/data/building_permits_by_year.parquet) (1,686 bytes).
 - Source: [dubai-growth](https://github.com/taza-ae/dubai-growth) v1.0.1, [`data/permits_by_year.csv`](https://github.com/taza-ae/dubai-growth/blob/v1.0.1/data/permits_by_year.csv). DOI [10.5281/zenodo.25319258](https://doi.org/10.5281/zenodo.25319258).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -879,7 +879,7 @@ Building permits, by community and year. Building permits per community and year
 
 - Rows: 1,697. File: [`docs/data/building_permits_by_community.parquet`](docs/data/building_permits_by_community.parquet) (21,209 bytes).
 - Source: [dubai-growth](https://github.com/taza-ae/dubai-growth) v1.0.1, [`data/permits_by_community_year.csv`](https://github.com/taza-ae/dubai-growth/blob/v1.0.1/data/permits_by_community_year.csv). DOI [10.5281/zenodo.25319258](https://doi.org/10.5281/zenodo.25319258).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -905,7 +905,7 @@ Land added to the coast since 1984. Land per zone and year, sq km
 
 - Rows: 572. File: [`docs/data/coastline_land_added.parquet`](docs/data/coastline_land_added.parquet) (4,408 bytes).
 - Source: [dubai-coastline](https://github.com/taza-ae/dubai-coastline) v1.0.1, [`land_added.csv`](https://github.com/taza-ae/dubai-coastline/blob/v1.0.1/land_added.csv). DOI [10.5281/zenodo.25318874](https://doi.org/10.5281/zenodo.25318874).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-coastline. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-coastline. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -922,7 +922,7 @@ Man-made islands and reclaimed shores. One row per man-made island or reclaimed 
 
 - Rows: 16. File: [`docs/data/islands.parquet`](docs/data/islands.parquet) (12,699 bytes).
 - Source: [dubai-islands](https://github.com/taza-ae/dubai-islands) v1.0.1, [`data/islands.csv`](https://github.com/taza-ae/dubai-islands/blob/v1.0.1/data/islands.csv). DOI [10.5281/zenodo.25319046](https://doi.org/10.5281/zenodo.25319046).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-islands. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-islands. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -958,7 +958,7 @@ How each island rose, year by year. Share of each island's 2026 outline that was
 
 - Rows: 832. File: [`docs/data/islands_rise.parquet`](docs/data/islands_rise.parquet) (4,884 bytes).
 - Source: [dubai-islands](https://github.com/taza-ae/dubai-islands) v1.0.1, [`data/rise.csv`](https://github.com/taza-ae/dubai-islands/blob/v1.0.1/data/rise.csv). DOI [10.5281/zenodo.25319046](https://doi.org/10.5281/zenodo.25319046).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-islands. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-islands. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -974,7 +974,7 @@ Green area seen from space, by year. One row per dry season, 1984 and 1986-2026:
 
 - Rows: 42. File: [`docs/data/green_by_year.parquet`](docs/data/green_by_year.parquet) (4,637 bytes).
 - Source: [dubai-from-space](https://github.com/taza-ae/dubai-from-space) v1.0.2, [`data/green_by_year.csv`](https://github.com/taza-ae/dubai-from-space/blob/v1.0.2/data/green_by_year.csv). DOI [10.5281/zenodo.25318870](https://doi.org/10.5281/zenodo.25318870).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1000,7 +1000,7 @@ Built-up surface, 1975 to 2030. Built-up surface of the same region from GHSL GH
 
 - Rows: 12. File: [`docs/data/built_by_epoch.parquet`](docs/data/built_by_epoch.parquet) (1,599 bytes).
 - Source: [dubai-from-space](https://github.com/taza-ae/dubai-from-space) v1.0.2, [`data/built_by_epoch.csv`](https://github.com/taza-ae/dubai-from-space/blob/v1.0.2/data/built_by_epoch.csv). DOI [10.5281/zenodo.25318870](https://doi.org/10.5281/zenodo.25318870).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1016,7 +1016,7 @@ Weather of every day since 1940. The same measures per point and local day (UTC+
 
 - Rows: 126,980. File: [`docs/data/climate_daily.parquet`](docs/data/climate_daily.parquet) (2,584,510 bytes).
 - Source: [dubai-climate](https://github.com/taza-ae/dubai-climate) v1.0.4, [`data/daily.csv.gz`](https://github.com/taza-ae/dubai-climate/blob/v1.0.4/data/daily.csv.gz). DOI [10.5281/zenodo.25318298](https://doi.org/10.5281/zenodo.25318298).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1052,7 +1052,7 @@ Climate by month since 1940. One row per point and month since January 1940: tem
 
 - Rows: 4,172. File: [`docs/data/climate_monthly.parquet`](docs/data/climate_monthly.parquet) (167,424 bytes).
 - Source: [dubai-climate](https://github.com/taza-ae/dubai-climate) v1.0.4, [`data/monthly.csv`](https://github.com/taza-ae/dubai-climate/blob/v1.0.4/data/monthly.csv). DOI [10.5281/zenodo.25318298](https://doi.org/10.5281/zenodo.25318298).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1100,7 +1100,7 @@ Climate by year since 1940. The monthly measures per point and complete year.
 
 - Rows: 344. File: [`docs/data/climate_yearly.parquet`](docs/data/climate_yearly.parquet) (26,523 bytes).
 - Source: [dubai-climate](https://github.com/taza-ae/dubai-climate) v1.0.4, [`data/yearly.csv`](https://github.com/taza-ae/dubai-climate/blob/v1.0.4/data/yearly.csv). DOI [10.5281/zenodo.25318298](https://doi.org/10.5281/zenodo.25318298).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1148,7 +1148,7 @@ Climate normals by month. 1991-2020 normals beside the last ten complete years, 
 
 - Rows: 48. File: [`docs/data/climate_normals.parquet`](docs/data/climate_normals.parquet) (10,005 bytes).
 - Source: [dubai-climate](https://github.com/taza-ae/dubai-climate) v1.0.4, [`data/normals.csv`](https://github.com/taza-ae/dubai-climate/blob/v1.0.4/data/normals.csv). DOI [10.5281/zenodo.25318298](https://doi.org/10.5281/zenodo.25318298).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1188,7 +1188,7 @@ Climate by decade. Decade means of the yearly table.
 
 - Rows: 36. File: [`docs/data/climate_decades.parquet`](docs/data/climate_decades.parquet) (4,360 bytes).
 - Source: [dubai-climate](https://github.com/taza-ae/dubai-climate) v1.0.4, [`data/decades.csv`](https://github.com/taza-ae/dubai-climate/blob/v1.0.4/data/decades.csv). DOI [10.5281/zenodo.25318298](https://doi.org/10.5281/zenodo.25318298).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1214,7 +1214,7 @@ Sunrise, sunset and day length, every day. One row per day of 2027 for central D
 
 - Rows: 365. File: [`docs/data/sun_daily.parquet`](docs/data/sun_daily.parquet) (4,771 bytes).
 - Source: [dubai-sunlight](https://github.com/taza-ae/dubai-sunlight) v1.0.3, [`data/sun-daily.csv`](https://github.com/taza-ae/dubai-sunlight/blob/v1.0.3/data/sun-daily.csv). DOI [10.5281/zenodo.25564696](https://doi.org/10.5281/zenodo.25564696).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-sunlight
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-sunlight
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1233,7 +1233,7 @@ Sun on a wall, by direction and month. Month and 16 wall directions: hours of di
 
 - Rows: 192. File: [`docs/data/wall_sun_monthly.parquet`](docs/data/wall_sun_monthly.parquet) (5,062 bytes).
 - Source: [dubai-sunlight](https://github.com/taza-ae/dubai-sunlight) v1.0.3, [`data/wall-sun-monthly.csv`](https://github.com/taza-ae/dubai-sunlight/blob/v1.0.3/data/wall-sun-monthly.csv). DOI [10.5281/zenodo.25564696](https://doi.org/10.5281/zenodo.25564696).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-sunlight
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-sunlight
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1254,7 +1254,7 @@ Clear-sky sun energy, by month. One row per month: day length, the clear-sky inp
 
 - Rows: 12. File: [`docs/data/sky_monthly.parquet`](docs/data/sky_monthly.parquet) (1,713 bytes).
 - Source: [dubai-sunlight](https://github.com/taza-ae/dubai-sunlight) v1.0.3, [`data/sky-monthly.csv`](https://github.com/taza-ae/dubai-sunlight/blob/v1.0.3/data/sky-monthly.csv). DOI [10.5281/zenodo.25564696](https://doi.org/10.5281/zenodo.25564696).
-- Licence: CC BY 4.0. Credit: Source: Taza (https://taza.ae), dubai-sunlight
+- Licence: CC BY 4.0. Credit line: Source: Taza (https://taza.ae), dubai-sunlight
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1275,7 +1275,7 @@ Dubai areas in English and Arabic. Every area of the Dubai Land Department list 
 
 - Rows: 301. File: [`docs/data/area_names.parquet`](docs/data/area_names.parquet) (9,962 bytes).
 - Source: [dubai-area-names](https://github.com/taza-ae/dubai-area-names) v1.1.1, [`data/areas.csv`](https://github.com/taza-ae/dubai-area-names/blob/v1.1.1/data/areas.csv). DOI [10.5281/zenodo.25318857](https://doi.org/10.5281/zenodo.25318857).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-area-names
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-area-names
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1295,7 +1295,7 @@ Code lists of the Dubai Land Department files. The code lists of the Dubai Land 
 
 - Rows: 618. File: [`docs/data/dld_codes.parquet`](docs/data/dld_codes.parquet) (7,523 bytes).
 - Source: [dubai-property-codes](https://github.com/taza-ae/dubai-property-codes) v1.1.1, [`codes/`](https://github.com/taza-ae/dubai-property-codes/tree/v1.1.1/codes/). DOI [10.5281/zenodo.25319159](https://doi.org/10.5281/zenodo.25319159).
-- Licence: Dubai Open Data Licence. Credit: Source: Dubai Land Department open data (https://data.dubai/), arranged by Taza (https://taza.ae), dubai-property-codes. Dubai Open Data Licence.
+- Licence: Dubai Open Data Licence. Credit line: Source: Dubai Land Department open data (https://data.dubai/), arranged by Taza (https://taza.ae), dubai-property-codes. Dubai Open Data Licence.
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1310,7 +1310,7 @@ Datasets of the Dubai Data portal. One row per open dataset or statistics table 
 
 - Rows: 645. File: [`docs/data/open_data_catalog.parquet`](docs/data/open_data_catalog.parquet) (88,964 bytes).
 - Source: [dubai-open-data-catalog](https://github.com/taza-ae/dubai-open-data-catalog) v1.1.1, [`catalog.csv`](https://github.com/taza-ae/dubai-open-data-catalog/blob/v1.1.1/catalog.csv). DOI [10.5281/zenodo.25319139](https://doi.org/10.5281/zenodo.25319139).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-open-data-catalog, CC BY 4.0
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-open-data-catalog, CC BY 4.0
 
 | Column | Type | Meaning |
 |---|---|---|
@@ -1343,7 +1343,7 @@ Columns of the Dubai Data portal datasets. One row per column of a Dubai Data po
 
 - Rows: 2,470. File: [`docs/data/open_data_columns.parquet`](docs/data/open_data_columns.parquet) (47,694 bytes).
 - Source: [dubai-open-data-catalog](https://github.com/taza-ae/dubai-open-data-catalog) v1.1.1, [`columns.csv`](https://github.com/taza-ae/dubai-open-data-catalog/blob/v1.1.1/columns.csv). DOI [10.5281/zenodo.25319139](https://doi.org/10.5281/zenodo.25319139).
-- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit: Source: Taza (https://taza.ae), dubai-open-data-catalog, CC BY 4.0
+- Licence: CC BY 4.0 and Dubai Open Data Licence. Credit line: Source: Taza (https://taza.ae), dubai-open-data-catalog, CC BY 4.0
 
 | Column | Type | Meaning |
 |---|---|---|

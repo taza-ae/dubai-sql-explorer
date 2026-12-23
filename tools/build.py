@@ -288,7 +288,7 @@ def markdown_docs(catalog):
                   f"- Rows: {t['rows']:,}. File: [`docs/{t['file']}`](docs/{t['file']}) ({t['bytes']:,} bytes).",
                   f"- Source: [{t['source']}](https://github.com/{OWNER}/{t['source']}) {s['tag']}, "
                   f"[`{t['files'][0]['path']}`]({t['files'][0]['url']}). DOI [{s['doi']}](https://doi.org/{s['doi']}).",
-                  f"- Licence: {catalog['licences'][t['licence']]['name']}. Credit: {s['credit']}", "",
+                  f"- Licence: {catalog['licences'][t['licence']]['name']}. Credit line: {s['credit']}", "",
                   "| Column | Type | Meaning |", "|---|---|---|"]
             d += [f"| `{c['name']}` | {c['type']} | {c['desc'].replace('|', chr(92) + '|')} |" for c in t["columns"]]
             d.append("")

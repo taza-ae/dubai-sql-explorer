@@ -3,7 +3,7 @@
 import { Engine } from './engine.js';
 import { drawChart, autoSpec, fmtNum } from './chart.js';
 
-const HOME = 'https://taza-ae.github.io/dubai-sql-explorer/';
+const HOME = location.origin + location.pathname; // links and citations name the address the page is served from
 const SHOWN_ROWS = 500;
 const MAX_LINK = 6000;     // longer queries are not put into the address
 const MAX_SHARED = 200000; // bytes of SQL a link may unpack to
@@ -92,6 +92,7 @@ function status(s) {
     ui.progress.hidden = false;
     ui.progress.value = Math.round(s.share * 100);
     ui.engine.textContent = `Loading the SQL engine: ${Math.round(s.share * 100)}% (about 8 MB, once)`;
+    if (!state.last && !ui.note.classList.contains('bad')) say('The SQL engine is on its way: about 8 MB, once. Your browser keeps it for the next visit. The query runs as soon as it is here.');
     return;
   }
   ui.progress.hidden = true;
@@ -363,7 +364,7 @@ function insertName(name) {
 // Put a query into the box and make the box as tall as the query, within reason.
 function fill(sql) {
   ui.sql.value = sql;
-  ui.sql.rows = Math.min(16, Math.max(5, sql.split('\n').length + 1));
+  ui.sql.rows = Math.min(9, Math.max(5, sql.split('\n').length + 1));
   ui.sql.scrollTop = 0;
 }
 

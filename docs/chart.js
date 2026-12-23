@@ -129,10 +129,10 @@ class Tip {
   hide() { this.node.hidden = true; }
 }
 
-function head(figure, spec, series) {
+function head(figure, spec, series, named) {
   figure.replaceChildren();
   if (spec.label) figure.append(html('figcaption', '', spec.label));
-  if (series.length > 1) {
+  if (series.length > 1 && !named) {
     const legend = html('div', spec.type === 'line' ? 'legend' : 'legend bars');
     series.forEach((s, i) => { const item = html('span'); item.append(html('i', `c${i}`), document.createTextNode(words(s))); legend.append(item); });
     figure.append(legend);
@@ -157,12 +157,15 @@ function drawLine(figure, result, spec, tip) {
   const all = pts.flatMap((p) => p.ys).filter((v) => typeof v === 'number' && Number.isFinite(v));
   if (pts.length < 2 || !all.length) return 'No chart: fewer than two points to join.';
 
-  head(figure, spec, series);
   const W = frame(figure), H = Math.round(Math.min(360, Math.max(220, W * 0.42)));
+  head(figure, spec, series, series.length > 1 && W >= 560);
   const lo = Math.min(...all), hi = Math.max(...all);
   const lifted = lo > 0 && lo / hi > 0.6; // a narrow band far from zero is drawn on its own range
   const ys = niceScale(lifted ? lo : Math.min(0, lo), lifted ? hi : Math.max(0, hi), 5);
-  const left = Math.max(...ys.ticks.map((t) => tick(t).length)) * 7 + 12, right = 14, top = 8, bottom = 24;
+  // Lines are named at their right ends when there is room; the legend above stays for narrow screens.
+  const named = series.length > 1 && W >= 560;
+  const left = Math.max(...ys.ticks.map((t) => tick(t).length)) * 7 + 12, top = 8, bottom = 24;
+  const right = named ? Math.max(...series.map((n) => words(n).length)) * 6.4 + 22 : 14;
   const x0 = pts[0].x, x1 = pts[pts.length - 1].x;
   const px = (v) => left + ((v - x0) / (x1 - x0 || 1)) * (W - left - right);
   const py = (v) => top + (1 - (v - ys.from) / (ys.to - ys.from)) * (H - top - bottom);
@@ -192,6 +195,21 @@ function drawLine(figure, result, spec, tip) {
     root.append(svg('path', { class: `ln l${s}`, d }));
     for (const p of lone) root.append(svg('circle', { class: `f${s}`, cx: px(p.x), cy: py(p.ys[s]), r: 2.5 }));
   });
+  if (named) {
+    const ends = series.map((n, s) => {
+      const last = [...pts].reverse().find((p) => typeof p.ys[s] === 'number');
+      return last ? { n, s, x: px(last.x), y: py(last.ys[s]), at: py(last.ys[s]) } : null;
+    }).filter(Boolean).sort((a, b) => a.at - b.at);
+    for (let i = 1; i < ends.length; i++) ends[i].at = Math.max(ends[i].at, ends[i - 1].at + 15);
+    const over = ends.length ? ends[ends.length - 1].at - (H - bottom) : 0;
+    if (over > 0) for (const e of ends) e.at -= over;
+    for (let i = ends.length - 2; i >= 0; i--) ends[i].at = Math.min(ends[i].at, ends[i + 1].at - 15);
+    for (const e of ends) {
+      root.append(svg('path', { class: `lead l${e.s}`, d: `M${e.x + 3} ${e.y}L${e.x + 10} ${e.at}` }));
+      root.append(svg('circle', { class: `f${e.s}`, cx: e.x + 13, cy: e.at, r: 3 }));
+      root.append(svg('text', { class: 'cat', x: e.x + 20, y: e.at + 4 }, words(e.n)));
+    }
+  }
   const cross = svg('line', { class: 'cross', y1: top, y2: H - bottom, visibility: 'hidden' });
   const dots = series.map((_, s) => svg('circle', { class: `dot f${s}`, r: 4, visibility: 'hidden' }));
   const hit = svg('rect', { class: 'hit', x: left, y: top, width: W - left - right, height: H - top - bottom });
