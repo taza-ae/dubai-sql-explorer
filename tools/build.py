@@ -5,6 +5,7 @@
     python tools/build.py --lock          # the same, and record the hash of every downloaded file in catalog/lock.json
     python tools/build.py --upstream DIR  # read from local clones DIR/<repo>/ instead of downloading
     python tools/build.py --latest        # move every source to its newest release tag first (then --lock)
+    python tools/build.py --page          # only write the page again, after a change to the questions or the template
 
 Every table is one file of a public taza-ae repository at a release tag (catalog/sources.json, catalog/tables.json).
 Nothing is added, joined or computed here: the Parquet file holds the same rows and columns as the source file.
@@ -23,6 +24,8 @@ import sys
 import urllib.request
 
 import duckdb
+
+import page as page_writer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OWNER = "taza-ae"
@@ -314,13 +317,30 @@ def markdown_docs(catalog):
     return "\n".join(d), "\n".join(s)
 
 
+def check_quotes(fetch, questions):
+    """Every ready question quotes the line of the source repository that states its answer. The line must still be
+    there at the pinned tag; if a new release changed the figure, the build stops here."""
+    squash = lambda t: re.sub(r"\s+", " ", t)
+    for q in questions:
+        for quote in q["quotes"]:
+            text = fetch.get(quote["source"], quote["file"]).decode("utf-8")
+            if squash(quote["text"]) not in squash(text):
+                raise SystemExit(f"question {q['id']}: {quote['source']}/{quote['file']} no longer says: {quote['text']}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--upstream", help="folder of local clones, one per repository, checked out at the pinned tags")
     ap.add_argument("--cache", default=os.path.join(ROOT, ".cache"))
     ap.add_argument("--lock", action="store_true", help="write catalog/lock.json from what was downloaded")
     ap.add_argument("--latest", action="store_true", help="move every source to its newest release tag")
+    ap.add_argument("--page", action="store_true", help="only write docs/index.html and docs/questions.json again from the catalogue on disk")
     a = ap.parse_args()
+    if a.page:
+        html_page, questions_json = page_writer.render(ROOT, read_json("docs", "catalog.json"), read_json("catalog", "questions.json"))
+        write_text(os.path.join(ROOT, "docs", "index.html"), html_page)
+        write_text(os.path.join(ROOT, "docs", "questions.json"), questions_json)
+        return
 
     sources_all = read_json("catalog", "sources.json")
     sources = {k: v for k, v in sources_all.items() if not k.startswith("_")}
@@ -343,6 +363,11 @@ def main():
         tables.append(build_table(con, fetch, sources, t))
         print(f"{t['name']:36s} {tables[-1]['rows']:>8,} rows {tables[-1]['bytes']:>9,} bytes")
     used = {t["source"] for t in tables}
+    for k in used:  # the year of the release, for citations
+        cff = fetch.get(k, "CITATION.cff", optional=True)
+        m = re.search(r"^date-released:\s*['\"]?(\d{4})", cff.decode("utf-8"), re.M) if cff else None
+        if m:
+            sources[k]["year"] = int(m.group(1))
     catalog = {
         "about": "Catalogue of dubai-sql-explorer: every table, its columns, source, licence and credit line. "
                  "Made by tools/build.py.",
@@ -355,6 +380,12 @@ def main():
         "tables": [{k: v for k, v in t.items() if k != "inputs"} for t in tables],
     }
     write_text(os.path.join(ROOT, "docs", "catalog.json"), json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n")
+    questions = read_json("catalog", "questions.json")
+    check_quotes(fetch, questions)
+    html_page, questions_json = page_writer.render(ROOT, catalog, questions)
+    write_text(os.path.join(ROOT, "docs", "index.html"), html_page)
+    write_text(os.path.join(ROOT, "docs", "questions.json"), questions_json)
+    write_text(os.path.join(ROOT, "docs", ".nojekyll"), "")
     dictionary, sources_md = markdown_docs(catalog)
     write_text(os.path.join(ROOT, "DATA-DICTIONARY.md"), dictionary)
     write_text(os.path.join(ROOT, "SOURCES.md"), sources_md)

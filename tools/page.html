@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Dubai SQL Explorer: run SQL on open tables about Dubai, in your browser</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="{{HOME}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dubai SQL Explorer">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{HOME}}">
+<meta property="og:image" content="{{HOME}}cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B334F">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-main">
+    <h1><a href="./">Dubai SQL Explorer</a></h1>
+    <p class="lede">{{TABLES}} open tables about Dubai, {{ROWS}} rows. Ask them anything in SQL. The query runs inside your browser: nothing you type is sent anywhere.</p>
+  </div>
+  <nav class="top-links" aria-label="About">
+    <a href="https://taza.ae/open-data/">Open data by Taza</a>
+    <a href="{{REPO}}">Source on GitHub</a>
+    <button type="button" id="open-tables" class="ghost narrow-only" aria-controls="tables" aria-expanded="false">Tables</button>
+  </nav>
+</header>
+
+<div class="layout">
+<aside id="tables" class="side" aria-label="Tables">
+  <div class="side-head">
+    <h2>Tables</h2>
+    <button type="button" id="close-tables" class="ghost narrow-only">Close</button>
+  </div>
+  <label class="find"><span class="sr">Find a table or a column</span>
+    <input type="search" id="find" placeholder="Find a table or a column" autocomplete="off" spellcheck="false"></label>
+  <p id="find-none" class="muted" hidden>No table or column has that text.</p>
+{{CATALOGUE}}
+  <p class="muted side-foot">Every table is a file that Taza has already published, copied column for column. The full list with every column is in the <a href="{{REPO}}/blob/main/DATA-DICTIONARY.md">data dictionary</a>.</p>
+</aside>
+
+<main>
+  <section class="qs" aria-labelledby="qs-h">
+    <h2 id="qs-h">{{QCOUNT}} questions, one click each</h2>
+    <ol id="questions">
+{{QUESTIONS}}
+    </ol>
+  </section>
+
+  <section class="editor" aria-labelledby="sql-h">
+    <div class="editor-head">
+      <h2 id="sql-h"><label for="sql">Your query</label></h2>
+      <span id="engine" class="engine" role="status">The SQL engine loads after the page.</span>
+    </div>
+    <progress id="progress" max="100" value="0" hidden>Loading the SQL engine</progress>
+    <textarea id="sql" rows="12" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-describedby="sql-hint"></textarea>
+    <div class="bar">
+      <button type="button" id="run" class="primary">Run</button>
+      <button type="button" id="stop" class="ghost" hidden>Stop</button>
+      <span id="sql-hint" class="muted wide-only">Ctrl + Enter runs it. Table names are in the list on the left; the dialect is DuckDB.</span>
+    </div>
+  </section>
+
+  <section id="out" class="out" aria-labelledby="out-h" aria-live="polite">
+    <h2 id="out-h" class="sr">Result</h2>
+    <div id="out-head" class="out-head" hidden>
+      <p id="out-title" class="out-title"></p>
+      <p id="out-meta" class="muted"></p>
+      <div class="out-actions">
+        <button type="button" id="csv" class="ghost">Download CSV</button>
+        <button type="button" id="link" class="ghost">Copy link</button>
+        <button type="button" id="cite" class="ghost">Cite this result</button>
+        <label class="pick"><span>Chart</span>
+          <select id="chart-kind">
+            <option value="auto">Auto</option>
+            <option value="line">Line</option>
+            <option value="bar">Bars</option>
+            <option value="none">None</option>
+          </select></label>
+      </div>
+    </div>
+    <p id="note" class="note">Pick a question above, or write your own query. The first one runs by itself as soon as the engine is ready.</p>
+    <figure id="chart" class="chart" hidden></figure>
+    <p id="says" class="says" hidden></p>
+    <div id="grid" class="grid" hidden tabindex="0" role="region" aria-label="Result table"></div>
+    <p id="more" class="muted" hidden></p>
+  </section>
+</main>
+</div>
+
+<footer class="foot">
+  <div>
+    <h2>How to credit</h2>
+    <p>Name the table's own source, as written beside each table and in “Cite this result”. For the explorer itself: <span class="credit">{{CREDIT}}</span>.</p>
+  </div>
+  <div>
+    <h2>Licences</h2>
+    <p>Each table keeps the licence of its source: CC BY 4.0, or the Dubai Open Data Licence for tables adapted from the Dubai Data portal. It is shown beside every table. The code is under the MIT licence.</p>
+  </div>
+  <div>
+    <h2>How it works</h2>
+    <p>The tables are small Parquet files on this site. <a href="https://duckdb.org/docs/api/wasm/overview">DuckDB-WASM</a>, an open-source SQL engine, reads them inside the page. The page is not allowed to contact any other address.</p>
+  </div>
+  <div>
+    <h2>From Taza</h2>
+    <p><a href="https://taza.ae">Taza</a> works with Dubai property data. These tables come from its <a href="https://taza.ae/open-data/">open data library</a>: studies and datasets, each with its method and sources.</p>
+  </div>
+</footer>
+
+<dialog id="cite-box" aria-labelledby="cite-h">
+  <form method="dialog" class="cite-form">
+    <div class="cite-head">
+      <h2 id="cite-h">Cite this result</h2>
+      <button type="submit" class="ghost" value="close">Close</button>
+    </div>
+    <label for="cite-text">Text</label>
+    <textarea id="cite-text" rows="9" readonly spellcheck="false"></textarea>
+    <p><button type="button" id="cite-copy" class="ghost" data-copy="cite-text">Copy the text</button></p>
+    <label for="cite-bib">BibTeX</label>
+    <textarea id="cite-bib" rows="7" readonly spellcheck="false" wrap="off"></textarea>
+    <p><button type="button" id="bib-copy" class="ghost" data-copy="cite-bib">Copy the BibTeX</button></p>
+  </form>
+</dialog>
+
+<div id="tip" class="tip" hidden></div>
+<noscript><p class="noscript">The table list above works without JavaScript. Running a query needs JavaScript and WebAssembly.</p></noscript>
+</body>
+</html>
