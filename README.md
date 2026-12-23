@@ -18,9 +18,9 @@ and the page is not allowed to contact any other address.
   <a href="https://taza-ae.github.io/dubai-sql-explorer/"><img src="img/explorer.gif" alt="Six of the ready questions answered one after another: a query, a chart, the line the source states, the table" width="100%"></a>
 </p>
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Over
-the past weeks it has published its city tables as separate datasets. This page puts them behind one query box, so a
-question that needs two of them is one `JOIN` away.
+Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Its
+city tables are published as separate datasets. This page puts them behind one query box, so a question that needs two
+of them is one `JOIN` away.
 
 ## Ten questions, one click each
 

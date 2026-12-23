@@ -269,6 +269,11 @@ function drawBars(figure, result, spec, tip) {
   head(figure, spec, series);
   const W = frame(figure);
   const scale = niceScale(Math.min(0, ...all), Math.max(0, ...all), horizontal ? Math.max(2, Math.floor(W / 150)) : 5);
+  if (horizontal && Math.min(...all) >= 0 && Math.max(...all) > 0) {
+    // Every bar carries its value, so the axis may end at the longest bar instead of the next round number.
+    scale.to = Math.max(...all);
+    scale.ticks = scale.ticks.filter((t) => t <= scale.to);
+  }
   const tipFor = (r) => (ev) => tip.show(label(r), series.map((n, s) => ({ cls: series.length > 1 ? `c${s}` : '', name: words(n), value: typeof r[yi[s]] === 'number' ? fmtNum(r[yi[s]], n) : 'no value' })), ev.clientX, ev.clientY);
   let root;
 
