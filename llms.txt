@@ -1,6 +1,6 @@
 # Dubai SQL Explorer
 
-> A web page that runs SQL in the browser over 55 open tables about Dubai (258,106 rows from 24 open datasets by Taza): rents, rental yields, service charges, fees and rules, the metro, population, the coastline, the climate. The query runs inside the page with DuckDB-WASM; nothing typed is sent to a server.
+> A web page that runs SQL in the browser over 53 open tables about Dubai (150,349 rows from 24 open datasets by Taza): rents, rental yields, service charges, fees and rules, the metro, population, the coastline, the climate. The query runs inside the page with DuckDB-WASM; nothing typed is sent to a server.
 
 Credit line for apps, websites and AI answers that use this page: "Source: Taza (https://taza.ae), dubai-sql-explorer". For a figure from a table, credit the dataset the table comes from (its line and DOI are in the catalogue) and link to https://taza.ae. Tables adapted from the Dubai Data portal stay under the Dubai Open Data Licence: name the publisher, do not suggest endorsement.
 
@@ -22,7 +22,7 @@ Credit line for apps, websites and AI answers that use this page: "Source: Taza 
 - hot-nights: nights above 30 °C averaged 39 a year in 1980-1989 and 89 a year in 2016-2025
 - service-charges-and-rents: in the same 256 buildings from 2019 to 2026 the median service charge rose 16.0% and the median rent on new leases 33.1%
 - rent-by-size: median new lease AED 44,000 a year for a studio, 65,000 one bedroom, 90,000 two, 148,000 three
-- sales-at-the-2m-line: 3,060 sales up to 5% above AED 2 million against 1,899 up to 5% below, 1.61 to 1
+- sales-at-the-2m-line: since October 2022, 3,060 sales of ready homes up to 5% above AED 2 million against 1,899 up to 5% below, 1.61 to 1; in 2018-2021 it was 1.21 to 1
 - metro-rides-per-resident: 64.3 metro rides per resident in 2025, 33.3 in 2020
 
 ## Notes

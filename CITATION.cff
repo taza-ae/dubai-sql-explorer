@@ -3,7 +3,7 @@ message: "If you use this page, please credit it as: Source: Taza (https://taza.
 type: software
 title: "Dubai SQL Explorer: open tables about Dubai, queried in the browser"
 abstract: >-
-  A static web page that runs SQL in the browser, with DuckDB-WASM, over 55 open tables about Dubai: rents, rental
+  A static web page that runs SQL in the browser, with DuckDB-WASM, over 53 open tables about Dubai: rents, rental
   yields, service charges, fees and rules, the metro, population, the coastline and the climate. Each table is a file
   already published in one of 24 open datasets by Taza, copied column for column into Parquet, with its source,
   licence and DOI in a catalogue. Ten ready questions are checked against the figures their sources state. Nothing

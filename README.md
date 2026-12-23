@@ -4,8 +4,8 @@
 
 # Dubai SQL Explorer
 
-**Run SQL in your browser on 55 open tables about Dubai.** Rents, rental yields, service charges, fees and rules,
-the metro, population, the coastline, the climate: 258,106 rows from 24 open datasets, each with its source, its
+**Run SQL in your browser on 53 open tables about Dubai.** Rents, rental yields, service charges, fees and rules,
+the metro, population, the coastline, the climate: 150,349 rows from 24 open datasets, each with its source, its
 licence and its DOI beside it. The query runs inside the page with DuckDB-WASM. Nothing you type is sent to a server,
 and the page is not allowed to contact any other address.
 
@@ -58,7 +58,7 @@ The last one joins tables of two datasets. That is the point of having them in o
 
 | Group | Tables | Examples |
 |---|---|---|
-| Homes, prices and rents | 19 | `rental_yields_areas`, `official_indices`, `city_rents`, `service_charges_vs_rents`, `sales_by_price_band` |
+| Homes, prices and rents | 17 | `rental_yields_areas`, `official_indices`, `city_rents`, `service_charges_vs_rents`, `golden_visa_line_by_quarter` |
 | Rules, fees and running costs | 10 | `property_rules`, `move_in_costs`, `running_costs`, `fuel_prices`, `property_law_timeline` |
 | City and transport | 9 | `metro_stations`, `metro_ridership_monthly`, `population_by_community`, `building_permits_by_year` |
 | Land, sea and sky | 13 | `coastline_land_added`, `islands`, `climate_daily`, `sun_daily`, `green_by_year` |
@@ -68,7 +68,7 @@ Every column of every table: [`DATA-DICTIONARY.md`](DATA-DICTIONARY.md). Where e
 under which licence: [`SOURCES.md`](SOURCES.md). The same as JSON for programs: [`docs/catalog.json`](docs/catalog.json).
 
 Each table is a file that is already public in a release of its own repository, copied column for column into
-Parquet. All 55 together are 3.5 MB.
+Parquet. All 53 together are 3.3 MB.
 
 ## How it works
 
@@ -77,7 +77,7 @@ catalog/sources.json     24 source repositories, each pinned to a release tag
 catalog/tables.json      which file becomes which table
         │  tools/build.py
         ▼
-docs/data/*.parquet      55 tables, 3.5 MB together
+docs/data/*.parquet      53 tables, 3.3 MB together
 docs/catalog.json        tables, columns, sources, licences, credit lines
 docs/index.html          the page, with the table list already in it
 docs/vendor/duckdb/      DuckDB-WASM and its Parquet reader, served from the same origin
@@ -119,10 +119,11 @@ tables.
 
 ## What the tests check
 
-- **Tables**: each of the 55 tables equals its source file cell by cell, and the catalogue names a source, a licence
+- **Tables**: each of the 53 tables equals its source file cell by cell, and the catalogue names a source, a licence
   and a credit line for each.
 - **Questions**: each of the ten returns the figures its source states, and the line that states them is still in the
   source at the pinned release. If a new release changes the figure, the build stops until a person has read it.
+- **Grain**: no table has rows of narrow price bands or monthly counts of sales.
 - **The page**, in headless Chrome: every question answers and draws its chart, the link round-trips, the CSV
   downloads, the citation names the right sources, outside addresses are blocked, a wrong query shows its error and
   the next one works, a long result is cut to 500 drawn rows, and at 390 px nothing scrolls sideways.
@@ -163,6 +164,8 @@ Not on the page: it reads only the tables in its list. Clone the repository, or 
 
 - Nothing about a single building, a single unit or a single deal. Every table is a city or area figure or a
   reference list.
+- No sales counted by narrow price bands, and no sales counted by month: rows that fine come close to single deals. The
+  build refuses such a table and a test checks every table on the page ([`tools/grain.py`](tools/grain.py)).
 - No table that is not already public in a release of a Taza repository.
 - No boundaries, shapes or map layers. The tables are flat.
 - No tracking, no analytics, no cookies, no fonts or scripts from other addresses.
