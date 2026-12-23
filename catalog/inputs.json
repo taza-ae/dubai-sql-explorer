@@ -1,0 +1,348 @@
+{
+ "rental_yields_city": {
+  "source": "dubai-net-rental-yields",
+  "files": [
+   "data/city.csv"
+  ]
+ },
+ "rental_yields_areas": {
+  "source": "dubai-net-rental-yields",
+  "files": [
+   "data/areas.csv"
+  ]
+ },
+ "rental_yields_city_levels": {
+  "source": "dubai-net-rental-yields",
+  "files": [
+   "data/city-levels.csv"
+  ]
+ },
+ "rental_yields_areas_levels": {
+  "source": "dubai-net-rental-yields",
+  "files": [
+   "data/areas-levels.csv"
+  ]
+ },
+ "resale_and_rent_index_monthly": {
+  "source": "dubai-net-rental-yields",
+  "files": [
+   "data/index-monthly.csv"
+  ]
+ },
+ "official_indices": {
+  "source": "dubai-official-indices",
+  "files": [
+   "data/indices_long.csv"
+  ]
+ },
+ "official_indices_rebased": {
+  "source": "dubai-official-indices",
+  "files": [
+   "data/indices_rebased.csv"
+  ]
+ },
+ "official_index_series": {
+  "source": "dubai-official-indices",
+  "files": [
+   "data/series.csv"
+  ]
+ },
+ "city_rents": {
+  "source": "dubai-rent-and-salary",
+  "files": [
+   "data/city_rents.csv"
+  ]
+ },
+ "city_rent_percentiles": {
+  "source": "dubai-rent-and-salary",
+  "files": [
+   "data/city_rent_percentiles.csv"
+  ]
+ },
+ "city_rents_by_year": {
+  "source": "dubai-rent-and-salary",
+  "files": [
+   "data/by_year.csv"
+  ]
+ },
+ "pay_needed_for_rent": {
+  "source": "dubai-rent-and-salary",
+  "files": [
+   "data/pay_needed.csv"
+  ]
+ },
+ "service_charges_vs_rents": {
+  "source": "dubai-service-charges-vs-rents",
+  "files": [
+   "data/city_lines.csv"
+  ]
+ },
+ "service_charges_vs_rents_summary": {
+  "source": "dubai-service-charges-vs-rents",
+  "files": [
+   "data/summary.csv"
+  ]
+ },
+ "sales_by_price_band": {
+  "source": "dubai-golden-visa-line",
+  "files": [
+   "data/sales_by_price_month.csv"
+  ]
+ },
+ "golden_visa_line_by_quarter": {
+  "source": "dubai-golden-visa-line",
+  "files": [
+   "results/by_quarter.csv"
+  ]
+ },
+ "homes_finished_by_year": {
+  "source": "dubai-homes-pipeline",
+  "files": [
+   "data/finished_by_year.csv"
+  ]
+ },
+ "homes_scheduled_outcome": {
+  "source": "dubai-homes-pipeline",
+  "files": [
+   "data/scheduled_year_outcome.csv"
+  ]
+ },
+ "homes_unfinished_by_due_year": {
+  "source": "dubai-homes-pipeline",
+  "files": [
+   "data/unfinished_by_due_year_status.csv"
+  ]
+ },
+ "property_rules": {
+  "source": "dubai-property-rules",
+  "files": [
+   "rules.csv"
+  ]
+ },
+ "emirates_property_rules": {
+  "source": "uae-emirates-property-rules",
+  "files": [
+   "rules.csv"
+  ]
+ },
+ "buying_costs_compared": {
+  "source": "buying-in-dubai-compared",
+  "files": [
+   "data/records.csv"
+  ]
+ },
+ "buying_example_usd_1m": {
+  "source": "buying-in-dubai-compared",
+  "files": [
+   "data/example-usd-1m.csv"
+  ]
+ },
+ "move_in_costs": {
+  "source": "dubai-move-in-costs",
+  "files": [
+   "records.csv"
+  ]
+ },
+ "running_costs": {
+  "source": "dubai-home-running-costs",
+  "files": [
+   "records.csv"
+  ]
+ },
+ "dewa_fuel_surcharge": {
+  "source": "dubai-home-running-costs",
+  "files": [
+   "tables/dewa_fuel_surcharge.csv"
+  ]
+ },
+ "fuel_prices": {
+  "source": "uae-fuel-prices",
+  "files": [
+   "data/prices.csv"
+  ]
+ },
+ "property_law_timeline": {
+  "source": "dubai-property-law-timeline",
+  "files": [
+   "data/timeline.csv"
+  ]
+ },
+ "property_glossary": {
+  "source": "dubai-property-glossary",
+  "files": [
+   "data/glossary.csv"
+  ]
+ },
+ "metro_stations": {
+  "source": "dubai-metro",
+  "files": [
+   "network/stations.csv"
+  ]
+ },
+ "metro_ridership_monthly": {
+  "source": "dubai-metro",
+  "files": [
+   "ridership/ridership_monthly.csv"
+  ]
+ },
+ "metro_ridership_annual": {
+  "source": "dubai-metro",
+  "files": [
+   "ridership/ridership_annual.csv"
+  ]
+ },
+ "metro_rta_totals": {
+  "source": "dubai-metro",
+  "files": [
+   "ridership/rta_published_totals.csv"
+  ]
+ },
+ "metro_events": {
+  "source": "dubai-metro",
+  "files": [
+   "network/events.csv"
+  ]
+ },
+ "population_by_community": {
+  "source": "dubai-growth",
+  "files": [
+   "data/population_by_community.csv"
+  ]
+ },
+ "population_totals": {
+  "source": "dubai-growth",
+  "files": [
+   "data/population_totals.csv"
+  ]
+ },
+ "building_permits_by_year": {
+  "source": "dubai-growth",
+  "files": [
+   "data/permits_by_year.csv"
+  ]
+ },
+ "building_permits_by_community": {
+  "source": "dubai-growth",
+  "files": [
+   "data/permits_by_community_year.csv"
+  ]
+ },
+ "coastline_land_added": {
+  "source": "dubai-coastline",
+  "files": [
+   "land_added.csv"
+  ]
+ },
+ "islands": {
+  "source": "dubai-islands",
+  "files": [
+   "data/islands.csv"
+  ]
+ },
+ "islands_rise": {
+  "source": "dubai-islands",
+  "files": [
+   "data/rise.csv"
+  ]
+ },
+ "green_by_year": {
+  "source": "dubai-from-space",
+  "files": [
+   "data/green_by_year.csv"
+  ]
+ },
+ "built_by_epoch": {
+  "source": "dubai-from-space",
+  "files": [
+   "data/built_by_epoch.csv"
+  ]
+ },
+ "climate_daily": {
+  "source": "dubai-climate",
+  "files": [
+   "data/daily.csv.gz"
+  ]
+ },
+ "climate_monthly": {
+  "source": "dubai-climate",
+  "files": [
+   "data/monthly.csv"
+  ]
+ },
+ "climate_yearly": {
+  "source": "dubai-climate",
+  "files": [
+   "data/yearly.csv"
+  ]
+ },
+ "climate_normals": {
+  "source": "dubai-climate",
+  "files": [
+   "data/normals.csv"
+  ]
+ },
+ "climate_decades": {
+  "source": "dubai-climate",
+  "files": [
+   "data/decades.csv"
+  ]
+ },
+ "sun_daily": {
+  "source": "dubai-sunlight",
+  "files": [
+   "data/sun-daily.csv"
+  ]
+ },
+ "wall_sun_monthly": {
+  "source": "dubai-sunlight",
+  "files": [
+   "data/wall-sun-monthly.csv"
+  ]
+ },
+ "sky_monthly": {
+  "source": "dubai-sunlight",
+  "files": [
+   "data/sky-monthly.csv"
+  ]
+ },
+ "area_names": {
+  "source": "dubai-area-names",
+  "files": [
+   "data/areas.csv"
+  ]
+ },
+ "dld_codes": {
+  "source": "dubai-property-codes",
+  "files": [
+   "codes/contract_reg_type.csv",
+   "codes/dm_building_usage.csv",
+   "codes/ejari_bus_property_type.csv",
+   "codes/ejari_property_sub_type.csv",
+   "codes/ejari_property_type.csv",
+   "codes/land_type.csv",
+   "codes/parking_allocation_type.csv",
+   "codes/procedure.csv",
+   "codes/property_sub_type.csv",
+   "codes/property_type.csv",
+   "codes/reg_type.csv",
+   "codes/rooms.csv",
+   "codes/service_category.csv",
+   "codes/service_charge_usage.csv",
+   "codes/tenant_type.csv",
+   "codes/trans_group.csv",
+   "codes/zoning_authority.csv"
+  ]
+ },
+ "open_data_catalog": {
+  "source": "dubai-open-data-catalog",
+  "files": [
+   "catalog.csv"
+  ]
+ },
+ "open_data_columns": {
+  "source": "dubai-open-data-catalog",
+  "files": [
+   "columns.csv"
+  ]
+ }
+}
