@@ -75,23 +75,6 @@
    "desc": "Area yields at last winter's level and at today's, with the change in rents on new contracts and renewals, resale prices and the service charge. One row per area."
   },
   {
-   "name": "resale_and_rent_index_monthly",
-   "group": "homes",
-   "source": "dubai-net-rental-yields",
-   "path": "data/index-monthly.csv",
-   "title": "Resale price and rent indices, monthly",
-   "desc": "Same-building indices of resale price, rent on new contracts and rent on renewals, month by month; the average of December 2025 to February 2026 is 100.",
-   "describe": {
-    "month": "Month, YYYY-MM",
-    "resale_price_index": "Resale price per sq ft of finished flats; average of December 2025 to February 2026 = 100, every building and bedroom size compared with itself",
-    "resale_sales": "Sales in the month that enter the index",
-    "new_contract_rent_index": "Rent on new contracts, same base and method",
-    "new_contracts": "New contracts in the month that enter the index",
-    "renewal_rent_index": "Rent on renewals, same base and method",
-    "renewals": "Renewals in the month that enter the index"
-   }
-  },
-  {
    "name": "official_indices",
    "group": "homes",
    "source": "dubai-official-indices",
@@ -153,13 +136,6 @@
    "source": "dubai-service-charges-vs-rents",
    "path": "data/summary.csv",
    "title": "Service charges and rents, base year to now"
-  },
-  {
-   "name": "sales_by_price_band",
-   "group": "homes",
-   "source": "dubai-golden-visa-line",
-   "path": "data/sales_by_price_month.csv",
-   "title": "Home sales by month and price band"
   },
   {
    "name": "golden_visa_line_by_quarter",

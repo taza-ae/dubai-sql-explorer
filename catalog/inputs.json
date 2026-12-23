@@ -23,12 +23,6 @@
    "data/areas-levels.csv"
   ]
  },
- "resale_and_rent_index_monthly": {
-  "source": "dubai-net-rental-yields",
-  "files": [
-   "data/index-monthly.csv"
-  ]
- },
  "official_indices": {
   "source": "dubai-official-indices",
   "files": [
@@ -81,12 +75,6 @@
   "source": "dubai-service-charges-vs-rents",
   "files": [
    "data/summary.csv"
-  ]
- },
- "sales_by_price_band": {
-  "source": "dubai-golden-visa-line",
-  "files": [
-   "data/sales_by_price_month.csv"
   ]
  },
  "golden_visa_line_by_quarter": {
