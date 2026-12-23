@@ -25,6 +25,7 @@ import urllib.request
 
 import duckdb
 
+import grain
 import page as page_writer
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -230,6 +231,9 @@ def build_table(con, fetch, sources, t):
         files = [t["path"]]
         table_desc, col_desc = source_descriptions(fetch, repo, source, t["path"])
     col_desc.update(t.get("describe", {}))
+    too_fine = grain.problems(con, f'"{name}"')
+    if too_fine:
+        raise SystemExit(f"{name} may not be served (tools/grain.py): " + "; ".join(too_fine))
     columns = []
     for col, typ, *_ in con.execute(f'DESCRIBE "{name}"').fetchall():
         if typ not in ALLOWED_TYPES:
@@ -362,6 +366,11 @@ def main():
             raise SystemExit(f"bad table name {t['name']}")
         tables.append(build_table(con, fetch, sources, t))
         print(f"{t['name']:36s} {tables[-1]['rows']:>8,} rows {tables[-1]['bytes']:>9,} bytes")
+    names = {t["name"] for t in tables}
+    for f in os.listdir(os.path.join(ROOT, "docs", "data")):  # a table taken out of the list leaves the site too
+        if f.endswith(".parquet") and f[:-8] not in names:
+            os.remove(os.path.join(ROOT, "docs", "data", f))
+            print(f"{f}: not in catalog/tables.json, removed")
     used = {t["source"] for t in tables}
     for k in used:  # the year of the release, for citations
         cff = fetch.get(k, "CITATION.cff", optional=True)
