@@ -12,7 +12,7 @@ authors:
   - name: "Taza"
     website: "https://taza.ae/"
     email: "info@taza.ae"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-24"
 url: "https://taza-ae.github.io/dubai-sql-explorer/"
 repository-code: "https://github.com/taza-ae/dubai-sql-explorer"

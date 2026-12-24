@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.1
+
+- `rental_yields_areas` no longer gives the lowest and the highest building of an area, since each of those was the
+  figure of one building. The middle half of the area's buildings takes their place: `service_charge_p25_aed_sqft`,
+  `service_charge_p75_aed_sqft`.
+- Tables rebuilt from the newest releases of their sources. No figure in a ready question moved.
+- The release is archived on Zenodo, so that this work can be cited by DOI.
+
 ## 1.1.0
 
 - New tables from eight more datasets: EIBOR, the UAE Base Rate and home-loan rules; electricity and water tariffs of

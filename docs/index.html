@@ -63,10 +63,10 @@
      <li><code>rental_contracts</code> <span class="ty">integer</span> <span class="cd">Rental contracts behind the rents</span></li>
      <li><code>period</code> <span class="ty">text</span> <span class="cd">Period of the records, start/end</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.3">dubai-net-rental-yields v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.4">dubai-net-rental-yields v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
    </details>
    <details class="t" data-table="rental_yields_areas">
-    <summary><code>rental_yields_areas</code><span class="t-title">Rental yield of apartments, by area</span><span class="t-meta">26 rows · 23 columns · CC BY 4.0</span></summary>
+    <summary><code>rental_yields_areas</code><span class="t-title">Rental yield of apartments, by area</span><span class="t-meta">26 rows · 21 columns · CC BY 4.0</span></summary>
     <p class="t-desc">Gross and net rental yield of apartments for each market area with 5 or more buildings and 100 or more rental contracts, with the service charge that separates the two. One row per area.</p>
     <p class="t-act"><button type="button" class="ghost" data-preview="rental_yields_areas">Preview rows</button> <button type="button" class="ghost" data-insert="rental_yields_areas">Put the name in the query</button></p>
     <ul class="cols">
@@ -78,23 +78,21 @@
      <li><code>service_charge_drag_points</code> <span class="ty">number</span> <span class="cd">Gross minus net, percentage points</span></li>
      <li><code>service_charge_share_of_rent_pct</code> <span class="ty">number</span> <span class="cd">Service charge ÷ rent, weighted</span></li>
      <li><code>service_charge_median_aed_sqft</code> <span class="ty">number</span> <span class="cd">Median service charge among the area&#x27;s buildings, AED per sq ft a year</span></li>
-     <li><code>service_charge_min_aed_sqft</code> <span class="ty">number</span> <span class="cd">Lowest building charge in the area, AED per sq ft a year</span></li>
-     <li><code>service_charge_max_aed_sqft</code> <span class="ty">number</span> <span class="cd">Highest building charge in the area, AED per sq ft a year</span></li>
+     <li><code>service_charge_p25_aed_sqft</code> <span class="ty">number</span> <span class="cd">Building charge a quarter of the area&#x27;s buildings are below, AED per sq ft a year</span></li>
+     <li><code>service_charge_p75_aed_sqft</code> <span class="ty">number</span> <span class="cd">Building charge a quarter of the area&#x27;s buildings are above, AED per sq ft a year</span></li>
      <li><code>price_aed_sqft</code> <span class="ty">integer</span> <span class="cd">Weighted registered price, AED per sq ft</span></li>
      <li><code>rent_aed_sqft</code> <span class="ty">number</span> <span class="cd">Weighted rent, AED per sq ft a year</span></li>
      <li><code>buildings</code> <span class="ty">integer</span> <span class="cd">Buildings behind the row</span></li>
      <li><code>building_size_pairs</code> <span class="ty">integer</span> <span class="cd">Building-and-size pairs behind the row</span></li>
      <li><code>sales</code> <span class="ty">integer</span> <span class="cd">Registered sales behind the prices</span></li>
      <li><code>rental_contracts</code> <span class="ty">integer</span> <span class="cd">Rental contracts behind the rents</span></li>
-     <li><code>building_net_min_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the lowest building in the area, percent a year</span></li>
      <li><code>building_net_p25_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the lower quarter of buildings in the area, percent a year</span></li>
      <li><code>building_net_median_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the middle building in the area, percent a year</span></li>
      <li><code>building_net_p75_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the upper quarter of buildings in the area, percent a year</span></li>
-     <li><code>building_net_max_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the highest building in the area, percent a year</span></li>
      <li><code>period</code> <span class="ty">text</span> <span class="cd">Period of the records, start/end</span></li>
      <li><code>taza_url</code> <span class="ty">text</span> <span class="cd">The area&#x27;s page on taza.ae</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.3">dubai-net-rental-yields v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.4">dubai-net-rental-yields v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
    </details>
    <details class="t" data-table="rental_yields_city_levels">
     <summary><code>rental_yields_city_levels</code><span class="t-title">Rental yield last winter and now, city</span><span class="t-meta">5 rows · 17 columns · CC BY 4.0</span></summary>
@@ -119,7 +117,7 @@
      <li><code>sales</code> <span class="ty">integer</span> <span class="cd">Registered sales behind the prices</span></li>
      <li><code>contracts</code> <span class="ty">integer</span> <span class="cd">Rental contracts behind the rents</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.3">dubai-net-rental-yields v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.4">dubai-net-rental-yields v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
    </details>
    <details class="t" data-table="rental_yields_areas_levels">
     <summary><code>rental_yields_areas_levels</code><span class="t-title">Rental yield last winter and now, by area</span><span class="t-meta">26 rows · 38 columns · CC BY 4.0</span></summary>
@@ -165,7 +163,7 @@
      <li><code>check_gap_points</code> <span class="ty">number</span> <span class="cd">Gap between net_now and net_now_check; above 0.15 treat net_now as approximate</span></li>
      <li><code>taza_url</code> <span class="ty">text</span> <span class="cd">The area&#x27;s page</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.3">dubai-net-rental-yields v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.4">dubai-net-rental-yields v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
    </details>
    <details class="t" data-table="official_indices">
     <summary><code>official_indices</code><span class="t-title">Official price and rent indices, every value</span><span class="t-meta">1,712 rows · 20 columns · Dubai Open Data Licence</span></summary>
@@ -359,7 +357,7 @@
      <li><code>perm_p</code> <span class="ty">number</span> <span class="cd">(placebos_far_as_high + 1) / (placebos_far + 1)</span></li>
      <li><code>placebo_median_change</code> <span class="ty">number</span> <span class="cd">Median change among placebos_far</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-golden-visa-line/releases/tag/v1.0.2">dubai-golden-visa-line v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25318885">DOI 10.5281/zenodo.25318885</a>. Licence: <a href="https://github.com/taza-ae/dubai-golden-visa-line/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-golden-visa-line.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-golden-visa-line/releases/tag/v1.1.0">dubai-golden-visa-line v1.1.0</a> · <a href="https://doi.org/10.5281/zenodo.25318885">DOI 10.5281/zenodo.25318885</a>. Licence: <a href="https://github.com/taza-ae/dubai-golden-visa-line/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-golden-visa-line.</p>
    </details>
    <details class="t" data-table="homes_finished_by_year">
     <summary><code>homes_finished_by_year</code><span class="t-title">Homes finished, by year</span><span class="t-meta">17 rows · 7 columns · Dubai Open Data Licence</span></summary>
@@ -746,7 +744,7 @@
      <li><code>checked</code> <span class="ty">date</span> <span class="cd">The day a person last read the figure on the page</span></li>
      <li><code>note</code> <span class="ty">text</span> <span class="cd">Conditions and doubts</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/uae-utility-tariffs/releases/tag/v1.1.0">uae-utility-tariffs v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/uae-utility-tariffs/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-utility-tariffs.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/uae-utility-tariffs/releases/tag/v1.1.1">uae-utility-tariffs v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/uae-utility-tariffs/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-utility-tariffs.</p>
    </details>
    <details class="t" data-table="utility_tariff_history">
     <summary><code>utility_tariff_history</code><span class="t-title">Electricity and water tariffs, past and present</span><span class="t-meta">66 rows · 17 columns · CC BY 4.0</span></summary>
@@ -771,7 +769,7 @@
      <li><code>checked</code> <span class="ty">date</span> <span class="cd">The day a person last read the figure on the page</span></li>
      <li><code>note</code> <span class="ty">text</span> <span class="cd">Conditions and doubts</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/uae-utility-tariffs/releases/tag/v1.1.0">uae-utility-tariffs v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/uae-utility-tariffs/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-utility-tariffs.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/uae-utility-tariffs/releases/tag/v1.1.1">uae-utility-tariffs v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/uae-utility-tariffs/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-utility-tariffs.</p>
    </details>
    <details class="t" data-table="utility_bills_compared">
     <summary><code>utility_bills_compared</code><span class="t-title">The same home&#x27;s utility bill in each emirate</span><span class="t-meta">24 rows · 13 columns · CC BY 4.0</span></summary>
@@ -792,7 +790,7 @@
      <li><code>fee_on_rent_aed</code> <span class="ty">number</span> <span class="cd">A twelfth of the yearly fee on the example rent, AED</span></li>
      <li><code>total_aed</code> <span class="ty">number</span> <span class="cd">Everything, AED</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/uae-utility-tariffs/releases/tag/v1.1.0">uae-utility-tariffs v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/uae-utility-tariffs/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-utility-tariffs.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/uae-utility-tariffs/releases/tag/v1.1.1">uae-utility-tariffs v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/uae-utility-tariffs/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-utility-tariffs.</p>
    </details>
    <details class="t" data-table="gulf_property_rules">
     <summary><code>gulf_property_rules</code><span class="t-title">Property rules of six Gulf countries for a foreign buyer</span><span class="t-meta">53 rows · 16 columns · CC BY 4.0</span></summary>
@@ -1080,7 +1078,7 @@
      <li><code>sources</code> <span class="ty">text</span> <span class="cd">Ids of the sources, separated by spaces; see SOURCES.md</span></li>
      <li><code>note</code> <span class="ty">text</span> <span class="cd">What to know about this record</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-salik-parkin/releases/tag/v1.1.0">dubai-salik-parkin v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-salik-parkin/blob/v1.1.0/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-salik-parkin.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-salik-parkin/releases/tag/v1.1.1">dubai-salik-parkin v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-salik-parkin/blob/v1.1.1/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-salik-parkin.</p>
    </details>
    <details class="t" data-table="salik_history">
     <summary><code>salik_history</code><span class="t-title">What changed in the Salik toll since 2006</span><span class="t-meta">19 rows · 5 columns · CC BY 4.0</span></summary>
@@ -1093,7 +1091,7 @@
      <li><code>sources</code> <span class="ty">text</span> <span class="cd">Ids of the sources, separated by spaces; see SOURCES.md</span></li>
      <li><code>note</code> <span class="ty">text</span> <span class="cd">What to know about this record</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-salik-parkin/releases/tag/v1.1.0">dubai-salik-parkin v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-salik-parkin/blob/v1.1.0/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-salik-parkin.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-salik-parkin/releases/tag/v1.1.1">dubai-salik-parkin v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-salik-parkin/blob/v1.1.1/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-salik-parkin.</p>
    </details>
    <details class="t" data-table="parking_tariffs">
     <summary><code>parking_tariffs</code><span class="t-title">Public parking fees by zone type and hours</span><span class="t-meta">42 rows · 5 columns · CC BY 4.0</span></summary>
@@ -1106,7 +1104,7 @@
      <li><code>peak_aed</code> <span class="ty">integer</span> <span class="cd">Fee at peak hours, AED before 5% VAT</span></li>
      <li><code>sources</code> <span class="ty">text</span> <span class="cd">Ids of the sources, separated by spaces; see SOURCES.md</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-salik-parkin/releases/tag/v1.1.0">dubai-salik-parkin v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-salik-parkin/blob/v1.1.0/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-salik-parkin.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-salik-parkin/releases/tag/v1.1.1">dubai-salik-parkin v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-salik-parkin/blob/v1.1.1/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-salik-parkin.</p>
    </details>
    <details class="t" data-table="uae_holidays">
     <summary><code>uae_holidays</code><span class="t-title">UAE public holidays as announced</span><span class="t-meta">137 rows · 26 columns · CC BY 4.0</span></summary>
@@ -1140,7 +1138,7 @@
      <li><code>source_type</code> <span class="ty">text</span> <span class="cd">`official` or `press`</span></li>
      <li><code>source_url</code> <span class="ty">text</span> <span class="cd">Address of the page the row rests on</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/uae-holidays-announced/releases/tag/v1.1.0">uae-holidays-announced v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/uae-holidays-announced/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-holidays-announced.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/uae-holidays-announced/releases/tag/v1.1.1">uae-holidays-announced v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/uae-holidays-announced/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-holidays-announced.</p>
    </details>
    <details class="t" data-table="uae_holidays_by_year">
     <summary><code>uae_holidays_by_year</code><span class="t-title">Days off a year, public and private sector</span><span class="t-meta">22 rows · 12 columns · CC BY 4.0</span></summary>
@@ -1160,7 +1158,7 @@
      <li><code>lunar_as_calendar</code> <span class="ty">integer</span> <span class="cd">Of them, how many were exactly on the calendar days</span></li>
      <li><code>median_notice_days</code> <span class="ty">number</span> <span class="cd">Median days of notice for the Hijri holidays</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/uae-holidays-announced/releases/tag/v1.1.0">uae-holidays-announced v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/uae-holidays-announced/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-holidays-announced.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/uae-holidays-announced/releases/tag/v1.1.1">uae-holidays-announced v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/uae-holidays-announced/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-holidays-announced.</p>
    </details>
   </section>
   <section class="group" data-group="land">
@@ -1514,7 +1512,7 @@
      <li><code>forecast_days_pm10_over_150</code> <span class="ty">number</span> <span class="cd">Days with modelled PM10 above 150 µg/m³</span></li>
      <li><code>monitor_pm25_mean</code> <span class="ty">number</span> <span class="cd">Ground monitor: PM2.5 (µg/m³), months with 20 or more good days</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.0">dubai-air v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.1">dubai-air v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="air_by_year">
     <summary><code>air_by_year</code><span class="t-title">Haze, dust and fine particles by year</span><span class="t-meta">47 rows · 21 columns · CC BY 4.0</span></summary>
@@ -1543,7 +1541,7 @@
      <li><code>monitor_pm25</code> <span class="ty">number</span> <span class="cd">Ground monitor: mean PM2.5 of those days (µg/m³)</span></li>
      <li><code>monitor_days_pm25_over_15</code> <span class="ty">integer</span> <span class="cd">Good days above 15 µg/m³ (WHO guideline)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.0">dubai-air v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.1">dubai-air v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="air_haze_daily">
     <summary><code>air_haze_daily</code><span class="t-title">Haze over Dubai by day since 2001</span><span class="t-meta">9,403 rows · 2 columns · CC BY 4.0</span></summary>
@@ -1553,7 +1551,7 @@
      <li><code>date</code> <span class="ty">date</span> <span class="cd">Local solar day</span></li>
      <li><code>aod</code> <span class="ty">number</span> <span class="cd">Aerosol optical depth: how strongly particles in the air column dim sunlight</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.0">dubai-air v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.1">dubai-air v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="air_pm25_daily">
     <summary><code>air_pm25_daily</code><span class="t-title">PM2.5 at one ground monitor by day</span><span class="t-meta">2,321 rows · 5 columns · CC BY 4.0</span></summary>
@@ -1566,7 +1564,7 @@
      <li><code>pm25_peak_hour</code> <span class="ty">integer</span> <span class="cd">Highest hour (µg/m³)</span></li>
      <li><code>flag</code> <span class="ty">text</span> <span class="cd">ok, short day (fewer than 18 hours) or suspect (April to December 2022)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.0">dubai-air v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.1">dubai-air v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="airport_dust_monthly">
     <summary><code>airport_dust_monthly</code><span class="t-title">Dust, haze and visibility at the airport by month</span><span class="t-meta">528 rows · 13 columns · CC BY 4.0</span></summary>
@@ -1587,7 +1585,7 @@
      <li><code>days_in_month</code> <span class="ty">integer</span> <span class="cd">Calendar days</span></li>
      <li><code>complete</code> <span class="ty">text</span> <span class="cd">yes when the month can be compared: from 2013 on it needs four fifths of its days well observed and with three-hourly reports</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.0">dubai-air v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-air/releases/tag/v1.1.1">dubai-air v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-air/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-air. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="night_lights_by_year">
     <summary><code>night_lights_by_year</code><span class="t-title">Light at night by year since 2012</span><span class="t-meta">13 rows · 14 columns · CC BY 4.0</span></summary>
@@ -1609,7 +1607,7 @@
      <li><code>sum_open</code> <span class="ty">integer</span> <span class="cd">Part from all other squares: roads, ports, airports, sites, parks, desert</span></li>
      <li><code>brightest_square</code> <span class="ty">number</span> <span class="cd">Mean radiance of the brightest 1 km square (nW/cm²/sr)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-night-lights/releases/tag/v1.1.0">dubai-night-lights v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-night-lights/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-night-lights. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-night-lights/releases/tag/v1.1.1">dubai-night-lights v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-night-lights/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-night-lights. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="night_glow_by_year">
     <summary><code>night_glow_by_year</code><span class="t-title">Land under the city&#x27;s glow since 1992</span><span class="t-meta">33 rows · 10 columns · CC BY 4.0</span></summary>
@@ -1627,7 +1625,7 @@
      <li><code>sum_built_2000_2020</code> <span class="ty">integer</span> <span class="cd">Part from squares built up between 2000 and 2020</span></li>
      <li><code>sum_open</code> <span class="ty">integer</span> <span class="cd">Part from all other squares</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-night-lights/releases/tag/v1.1.0">dubai-night-lights v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-night-lights/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-night-lights. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-night-lights/releases/tag/v1.1.1">dubai-night-lights v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-night-lights/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-night-lights. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="night_lights_and_roofs">
     <summary><code>night_lights_and_roofs</code><span class="t-title">Light at night against built-up ground</span><span class="t-meta">6 rows · 13 columns · CC BY 4.0</span></summary>
@@ -1648,7 +1646,7 @@
      <li><code>viirs_per_built_km2</code> <span class="ty">integer</span> <span class="cd">VIIRS sum divided by built-up km²</span></li>
      <li><code>rank_correlation_viirs</code> <span class="ty">number</span> <span class="cd">Spearman correlation of VIIRS radiance and built-up surface across squares</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-night-lights/releases/tag/v1.1.0">dubai-night-lights v1.1.0</a>. Licence: <a href="https://github.com/taza-ae/dubai-night-lights/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-night-lights. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-night-lights/releases/tag/v1.1.1">dubai-night-lights v1.1.1</a>. Licence: <a href="https://github.com/taza-ae/dubai-night-lights/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-night-lights. CC BY 4.0..</p>
    </details>
   </section>
   <section class="group" data-group="reference">
