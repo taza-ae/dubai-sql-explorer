@@ -4,6 +4,8 @@
 
 # Dubai SQL Explorer
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25604803.svg)](https://doi.org/10.5281/zenodo.25604803)
+
 **Run SQL in your browser on 80 open tables about Dubai: a free online SQL playground with real city data.** Rents
 and rental yields, service charges, EIBOR and the Base Rate, school fees, electricity and water tariffs, Salik toll
 gates, public holidays, the metro, population, the coastline, air and climate: 165,722 rows from 32 open datasets,
@@ -22,6 +24,8 @@ DuckDB-WASM; nothing you type is sent to a server.
 Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. Its
 city tables are published as separate datasets. This page puts them behind one query box, so a question that needs two
 of them is one `JOIN` away.
+
+**Also on:** [Zenodo](https://doi.org/10.5281/zenodo.25604803)
 
 ## Seventeen questions, one click each
 
@@ -210,7 +214,7 @@ the publisher shown beside it and do not suggest it endorses your work. Nothing 
 
 ## How to cite
 
-> Taza, "Dubai SQL Explorer: open tables about Dubai, queried in the browser", https://github.com/taza-ae/dubai-sql-explorer.
+> Taza, "Dubai SQL Explorer: open tables about Dubai, queried in the browser", https://github.com/taza-ae/dubai-sql-explorer, https://doi.org/10.5281/zenodo.25604803.
 
 The citation is also in [`CITATION.cff`](CITATION.cff). GitHub's **Cite this repository** button in the sidebar gives
 it in APA and BibTeX. To cite a figure, cite its dataset by the DOI the page shows.
@@ -221,6 +225,7 @@ it in APA and BibTeX. To cite a figure, cite its dataset by the DOI the page sho
   title        = {Dubai SQL Explorer: open tables about Dubai, queried in the browser},
   year         = {2026},
   howpublished = {\url{https://github.com/taza-ae/dubai-sql-explorer}},
+  doi          = {10.5281/zenodo.25604803},
   note         = {Source: Taza (https://taza.ae), dubai-sql-explorer}
 }
 ```
