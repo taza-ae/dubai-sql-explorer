@@ -1,8 +1,12 @@
 name: Refresh tables
 
-# Once a week: look for new releases of the source repositories, rebuild the tables from them, run every test,
-# and commit only when something changed and everything is green. A question whose source figure moved stops the run:
-# the answer on the page is never changed without a person reading the new source line.
+# Once a week: look for new releases (vX.Y.Z) of the source repositories, rebuild the tables from them, run every test,
+# and commit only when something changed and everything is green. If a figure that a question quotes has moved, that
+# one source keeps its old release, the others go ahead, and the last step turns red with the reason: the answer on
+# the page is never changed without a person reading the new source line.
+#
+# The page shows the day the releases were last checked. When nothing moved, that day is written once in four weeks.
+# It also keeps this schedule on: GitHub switches a schedule off after 60 days without a commit.
 
 on:
   schedule:
@@ -11,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  pages: write        # to ask for a new build of the page
 
 concurrency:
   group: refresh
@@ -36,14 +41,33 @@ jobs:
         run: python -m pytest tests -q
       - name: The page in a browser
         run: node tests/browser.test.mjs
-      - name: Commit if the tables changed
+      - name: Commit if something changed
         run: |
-          if git diff --quiet -- catalog docs DATA-DICTIONARY.md SOURCES.md; then
+          git add catalog docs DATA-DICTIONARY.md SOURCES.md README.md llms.txt CITATION.cff .zenodo.json
+          if git diff --cached --quiet; then
             echo "No new releases."
             exit 0
           fi
+          if git diff --cached --quiet -- catalog/sources.json; then
+            message="Source releases checked, nothing new"
+          else
+            message="Tables rebuilt from new releases of their sources"
+          fi
           git config user.name "Taza"
           git config user.email "info@taza.ae"
-          git add catalog docs DATA-DICTIONARY.md SOURCES.md
-          git commit -m "Tables rebuilt from new releases of their sources"
+          git commit -m "$message"
           git push
+          echo "PUSHED=yes" >> "$GITHUB_ENV"
+      - name: Build the page again
+        # GitHub Pages does not start a build for a commit that a workflow pushed with its own token
+        if: env.PUSHED == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Releases that wait for a person
+        run: |
+          if [ -s .cache/held.txt ]; then
+            while read -r line; do echo "::error::$line"; done < .cache/held.txt
+            cat .cache/held.txt >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi

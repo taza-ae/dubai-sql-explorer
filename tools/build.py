@@ -4,15 +4,22 @@
     python tools/build.py                 # rebuild docs/data/*.parquet and docs/catalog.json from the pinned tags
     python tools/build.py --lock          # the same, and record the hash of every downloaded file in catalog/lock.json
     python tools/build.py --upstream DIR  # read from local clones DIR/<repo>/ instead of downloading
-    python tools/build.py --latest        # move every source to its newest release tag first (then --lock)
+    python tools/build.py --latest        # move every source to its newest vX.Y.Z release first (then --lock)
     python tools/build.py --page          # only write the page again, after a change to the questions or the template
 
 Every table is one file of a public taza-ae repository at a release tag (catalog/sources.json, catalog/tables.json).
-Nothing is added, joined or computed here: the Parquet file holds the same rows and columns as the source file.
+Nothing is added, joined or computed here: the Parquet file holds the same rows and columns as the source file. The
+one exception is written in catalog/tables.json: "leave_out" names columns and "keep_rows" a condition for rows that
+are not served, with the reason in "why".
+
+--latest takes the newest release of each source, builds its tables and asks the ready questions again. If a table no
+longer builds, or a figure that a question quotes has moved, that one source stays at the release it had, the others
+move, and .cache/held.txt says which source waits for a person and why.
 Descriptions come from the source repository's own column list or data dictionary.
 """
 import argparse
 import csv
+import datetime
 import gzip
 import hashlib
 import io
@@ -22,11 +29,13 @@ import re
 import subprocess
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 import duckdb
 
 import grain
 import page as page_writer
+import texts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OWNER = "taza-ae"
@@ -51,7 +60,15 @@ LICENCES = {
         "text": "Taza's work is under CC BY 4.0; the publisher's records in it stay under the Dubai Open Data "
                 "Licence: credit both, do not suggest endorsement.",
     },
+    "CC-BY-4.0+KHDA": {
+        "name": "CC BY 4.0 and KHDA open data conditions",
+        "url": "https://web.khda.gov.ae/en/Resources/KHDA-data-statistics",
+        "text": "Statistics computed by Taza, CC BY 4.0, from open data of the Knowledge and Human Development Authority, "
+                "whose conditions continue to apply: name KHDA as the source, do not alter its data, not for profit.",
+    },
 }
+RELEASE = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
+CHECK_AGAIN_DAYS = 28
 
 
 def read_json(*parts):
@@ -230,6 +247,10 @@ def build_table(con, fetch, sources, t):
         load_csv(con, fetch.get(repo, t["path"]), name)
         files = [t["path"]]
         table_desc, col_desc = source_descriptions(fetch, repo, source, t["path"])
+    if "keep_rows" in t:
+        con.execute(f'DELETE FROM "{name}" WHERE NOT ({t["keep_rows"]})')
+    for col in t.get("leave_out", []):
+        con.execute(f'ALTER TABLE "{name}" DROP COLUMN "{col}"')
     col_desc.update(t.get("describe", {}))
     too_fine = grain.problems(con, f'"{name}"')
     if too_fine:
@@ -253,7 +274,7 @@ def build_table(con, fetch, sources, t):
     return {
         "name": name, "group": t["group"], "title": t["title"], "desc": desc,
         "rows": rows, "bytes": os.path.getsize(out), "file": f"data/{name}.parquet",
-        "columns": columns, "source": repo, "licence": licence,
+        "columns": columns, "source": repo, "licence": licence, **({"left_out": t["why"]} if "why" in t else {}),
         "files": [{"path": p, "url": BLOB.format(owner=OWNER, repo=repo, tag=tag, path=p)} for p in files[:1]]
                  if "union" not in t else
                  [{"path": t["union"]["prefix"], "url": f"https://github.com/{OWNER}/{repo}/tree/{tag}/{t['union']['prefix']}"}],
@@ -261,18 +282,34 @@ def build_table(con, fetch, sources, t):
     }
 
 
-def latest_tags(sources):
-    for repo, s in sources.items():
-        out = subprocess.run(["git", "ls-remote", "--tags", "--refs", f"https://github.com/{OWNER}/{repo}.git"],
-                             capture_output=True, text=True, check=True).stdout
-        tags = [l.split("refs/tags/")[1] for l in out.splitlines() if "refs/tags/" in l]
+def version(tag):
+    m = RELEASE.fullmatch(tag)
+    return tuple(int(x) for x in m.groups()) if m else None
 
-        def key(tag):
-            return [int(x) for x in re.findall(r"\d+", tag)]
-        newest = max(tags, key=key)
-        if newest != s["tag"]:
+
+def newest_release(tags):
+    """The newest tag of the form vX.Y.Z, or None. Tags of any other form (a month such as 2026.12, a draft such as
+    v2.0.0-rc1) name something else than a release of the data and are not read."""
+    return max((t for t in tags if version(t)), key=version, default=None)
+
+
+def remote_tags(repo):
+    out = subprocess.run(["git", "ls-remote", "--tags", "--refs", f"https://github.com/{OWNER}/{repo}.git"],
+                         capture_output=True, text=True, check=True).stdout
+    return [line.split("refs/tags/")[1] for line in out.splitlines() if "refs/tags/" in line]
+
+
+def latest_tags(sources, tags_of=remote_tags):
+    """Move every source to its newest release, never back. Returns {repository: the tag it had}."""
+    with ThreadPoolExecutor(8) as pool:
+        found = dict(zip(sources, pool.map(tags_of, sources)))
+    moved = {}
+    for repo, s in sources.items():
+        newest = newest_release(found[repo])
+        if newest and version(newest) > (version(s["tag"]) or (0, 0, 0)):
             print(f"{repo}: {s['tag']} -> {newest}")
-            s["tag"] = newest
+            moved[repo], s["tag"] = s["tag"], newest
+    return moved
 
 
 def markdown_docs(catalog):
@@ -282,8 +319,8 @@ def markdown_docs(catalog):
          "Generated by `tools/build.py` from `docs/catalog.json`. Do not edit by hand.", "",
          f"{len(catalog['tables'])} tables, {sum(t['rows'] for t in catalog['tables']):,} rows, "
          f"{sum(len(t['columns']) for t in catalog['tables'])} columns. Each table is one file of a public "
-         "repository at a release tag, converted to Parquet with the same rows and columns. The meanings are the "
-         "source repository's own.", ""]
+         "repository at a release tag, converted to Parquet with the same rows and columns; where something is left "
+         "out, the table says what and why. The meanings are the source repository's own.", ""]
     for gid, gtitle in groups.items():
         d += [f"## {gtitle}", ""]
         for t in [t for t in catalog["tables"] if t["group"] == gid]:
@@ -291,8 +328,10 @@ def markdown_docs(catalog):
             d += [f"### `{t['name']}`", "", f"{t['title']}. {t['desc']}", "",
                   f"- Rows: {t['rows']:,}. File: [`docs/{t['file']}`](docs/{t['file']}) ({t['bytes']:,} bytes).",
                   f"- Source: [{t['source']}](https://github.com/{OWNER}/{t['source']}) {s['tag']}, "
-                  f"[`{t['files'][0]['path']}`]({t['files'][0]['url']}). DOI [{s['doi']}](https://doi.org/{s['doi']}).",
-                  f"- Licence: {catalog['licences'][t['licence']]['name']}. Credit line: {s['credit']}", "",
+                  f"[`{t['files'][0]['path']}`]({t['files'][0]['url']})."
+                  + (f" DOI [{s['doi']}](https://doi.org/{s['doi']})." if s.get("doi") else ""),
+                  f"- Licence: {catalog['licences'][t['licence']]['name']}. Credit line: {s['credit']}",
+                  *([f"- Left out: {t['left_out']}"] if t.get("left_out") else []), "",
                   "| Column | Type | Meaning |", "|---|---|---|"]
             d += [f"| `{c['name']}` | {c['type']} | {c['desc'].replace('|', chr(92) + '|')} |" for c in t["columns"]]
             d.append("")
@@ -306,12 +345,12 @@ def markdown_docs(catalog):
         names = ", ".join(f"`{t['name']}`" for t in catalog["tables"] if t["source"] == repo)
         lic = sorted({catalog["licences"][t["licence"]]["name"] for t in catalog["tables"] if t["source"] == repo})
         s.append(f"| [{repo}](https://github.com/{OWNER}/{repo}) | [{src['tag']}](https://github.com/{OWNER}/{repo}/releases/tag/{src['tag']}) "
-                 f"| [{src['doi']}](https://doi.org/{src['doi']}) | {'; '.join(lic)} | {names} |")
+                 f"| {('[' + src['doi'] + '](https://doi.org/' + src['doi'] + ')') if src.get('doi') else ''} | {'; '.join(lic)} | {names} |")
     s += ["", "## Credit lines", "", "Use the line of each source whose table your query reads. The page builds it "
           "for you under \"Cite this result\".", ""]
     for repo, src in catalog["sources"].items():
-        s += [f"- **{repo}**: {src['credit']} {src['also']}"]
-    s += ["", "## The three licences", ""]
+        s += [f"- **{repo}**: {src['credit'].rstrip('.')}. {src['also']}"]
+    s += ["", "## The licences", ""]
     for lic in catalog["licences"].values():
         s.append(f"- **{lic['name']}** ({lic['url']}): {lic['text']}")
     s += ["", "## The engine", "",
@@ -321,15 +360,88 @@ def markdown_docs(catalog):
     return "\n".join(d), "\n".join(s)
 
 
-def check_quotes(fetch, questions):
-    """Every ready question quotes the line of the source repository that states its answer. The line must still be
-    there at the pinned tag; if a new release changed the figure, the build stops here."""
-    squash = lambda t: re.sub(r"\s+", " ", t)
+def body(sql):
+    return sql.strip().rstrip(";")
+
+
+def question_trouble(fetch, con, q):
+    """What no longer fits a ready question at the releases in use: [(source or None, what)].
+    Every question quotes the line of the source repository that states its answer, and that line must still be there;
+    its checks compare the result with the figures of that line."""
+    def squash(text):
+        return re.sub(r"\s+", " ", text)
+    found = []
+    for quote in q["quotes"]:
+        text = fetch.get(quote["source"], quote["file"], optional=True)
+        if text is None or squash(quote["text"]) not in squash(text.decode("utf-8")):
+            found.append((quote["source"], f"question {q['id']}: {quote['file']} no longer says: {quote['text']}"))
+    for c in q["checks"]:
+        try:
+            got = con.execute(f"WITH result AS ({body(q['sql'])}) {c['sql']}").fetchone()[0]
+        except duckdb.Error as e:
+            found.append((None, f"question {q['id']}: {str(e).splitlines()[0]}"))
+            break
+        want = c["equals"]
+        same = got == want if isinstance(want, str) else got is not None and abs(float(got) - float(want)) < 1e-9
+        if not same:
+            found.append((None, f"question {q['id']}: {c['what']}: the table gives {got!r}, the page says {want!r}"))
+    return found
+
+
+def build_all(con, fetch, sources, config, questions, moved):
+    """Every table, in the order of the configuration, and {source: reason} for the sources held at their old release."""
+    built, held = {}, {}
+
+    def build_source(repo):
+        for t in [t for t in config["tables"] if t["source"] == repo]:
+            built[t["name"]] = build_table(con, fetch, sources, t)
+            print(f"{t['name']:36s} {built[t['name']]['rows']:>8,} rows {built[t['name']]['bytes']:>9,} bytes")
+
+    def hold(repo, why):
+        print(f"{repo}: stays at {moved[repo]}, {sources[repo]['tag']} waits for a person: {why}")
+        held[repo] = f"{repo} {sources[repo]['tag']} was not taken, the page keeps {moved[repo]}. {why}"
+        sources[repo]["tag"] = moved[repo]
+        build_source(repo)
+
+    for repo in dict.fromkeys(t["source"] for t in config["tables"]):
+        try:
+            build_source(repo)
+        except SystemExit as e:
+            if repo not in moved:
+                raise
+            hold(repo, str(e))
+    of_table = {t["name"]: t["source"] for t in config["tables"]}
     for q in questions:
-        for quote in q["quotes"]:
-            text = fetch.get(quote["source"], quote["file"]).decode("utf-8")
-            if squash(quote["text"]) not in squash(text):
-                raise SystemExit(f"question {q['id']}: {quote['source']}/{quote['file']} no longer says: {quote['text']}")
+        trouble = question_trouble(fetch, con, q)
+        if not trouble:
+            continue
+        reads = {of_table[w] for w in set(re.findall(r"[a-z_][a-z0-9_]*", q["sql"].lower())) if w in of_table}
+        for repo in sorted({r for source, _ in trouble for r in ([source] if source else reads)}):
+            if repo in moved and repo not in held:
+                hold(repo, "; ".join(what for source, what in trouble if source in (None, repo)))
+        trouble = question_trouble(fetch, con, q)
+        if trouble:
+            raise SystemExit("\n".join(what for _, what in trouble))
+    return [built[t["name"]] for t in config["tables"]], held
+
+
+def record_check(changed, today):
+    """The day the releases were last looked at, shown on the page. Written when something moved, and otherwise once
+    in four weeks, so that a reader sees that a quiet page is still looked after."""
+    try:
+        last = datetime.date.fromisoformat(read_json("catalog", "checked.json")["releases_checked"])
+    except FileNotFoundError:
+        last = datetime.date.min
+    if changed or (today - last).days >= CHECK_AGAIN_DAYS:
+        write_text(os.path.join(ROOT, "catalog", "checked.json"), json.dumps({"releases_checked": today.isoformat()}) + "\n")
+
+
+def write_page(catalog, questions):
+    html_page, questions_json = page_writer.render(ROOT, catalog, questions)
+    write_text(os.path.join(ROOT, "docs", "index.html"), html_page)
+    write_text(os.path.join(ROOT, "docs", "questions.json"), questions_json)
+    for name, text in texts.stamped(ROOT, catalog, questions).items():
+        write_text(os.path.join(ROOT, name), text)
 
 
 def main():
@@ -337,63 +449,64 @@ def main():
     ap.add_argument("--upstream", help="folder of local clones, one per repository, checked out at the pinned tags")
     ap.add_argument("--cache", default=os.path.join(ROOT, ".cache"))
     ap.add_argument("--lock", action="store_true", help="write catalog/lock.json from what was downloaded")
-    ap.add_argument("--latest", action="store_true", help="move every source to its newest release tag")
-    ap.add_argument("--page", action="store_true", help="only write docs/index.html and docs/questions.json again from the catalogue on disk")
+    ap.add_argument("--latest", action="store_true", help="move every source to its newest vX.Y.Z release")
+    ap.add_argument("--page", action="store_true", help="only write the page and the counts in the texts again, from the catalogue on disk")
     a = ap.parse_args()
     if a.page:
-        html_page, questions_json = page_writer.render(ROOT, read_json("docs", "catalog.json"), read_json("catalog", "questions.json"))
-        write_text(os.path.join(ROOT, "docs", "index.html"), html_page)
-        write_text(os.path.join(ROOT, "docs", "questions.json"), questions_json)
+        write_page(read_json("docs", "catalog.json"), read_json("catalog", "questions.json"))
         return
+    if a.latest and a.upstream:
+        ap.error("--latest reads the releases from GitHub; it does not go with --upstream")
 
     sources_all = read_json("catalog", "sources.json")
     sources = {k: v for k, v in sources_all.items() if not k.startswith("_")}
-    if a.latest:
-        latest_tags(sources)
-        write_text(os.path.join(ROOT, "catalog", "sources.json"), json.dumps(sources_all, indent=2, ensure_ascii=False) + "\n")
-        a.lock = True
+    moved = latest_tags(sources) if a.latest else {}
     config = read_json("catalog", "tables.json")
     try:
         lock = read_json("catalog", "lock.json")
     except FileNotFoundError:
         lock = {}
-    fetch = Fetcher(sources, a.upstream, a.cache, lock, a.lock)
-
-    con = duckdb.connect()
-    tables = []
+    fetch = Fetcher(sources, a.upstream, a.cache, lock, a.lock or a.latest)
+    questions = read_json("catalog", "questions.json")
     for t in config["tables"]:
         if not re.fullmatch(r"[a-z][a-z0-9_]*", t["name"]):
             raise SystemExit(f"bad table name {t['name']}")
-        tables.append(build_table(con, fetch, sources, t))
-        print(f"{t['name']:36s} {tables[-1]['rows']:>8,} rows {tables[-1]['bytes']:>9,} bytes")
+    con = duckdb.connect()
+    tables, held = build_all(con, fetch, sources, config, questions, moved)
     names = {t["name"] for t in tables}
     for f in os.listdir(os.path.join(ROOT, "docs", "data")):  # a table taken out of the list leaves the site too
         if f.endswith(".parquet") and f[:-8] not in names:
             os.remove(os.path.join(ROOT, "docs", "data", f))
             print(f"{f}: not in catalog/tables.json, removed")
     used = {t["source"] for t in tables}
-    for k in used:  # the year of the release, for citations
-        cff = fetch.get(k, "CITATION.cff", optional=True)
-        m = re.search(r"^date-released:\s*['\"]?(\d{4})", cff.decode("utf-8"), re.M) if cff else None
+    years = {}
+    for k in used:  # the year of the release, for citations, and a DOI that the source has received since
+        cff = (fetch.get(k, "CITATION.cff", optional=True) or b"").decode("utf-8")
+        m = re.search(r"^date-released:\s*['\"]?(\d{4})", cff, re.M)
         if m:
-            sources[k]["year"] = int(m.group(1))
+            years[k] = int(m.group(1))
+        m = re.search(r"^doi:\s*['\"]?(10\.5281/zenodo\.\d+)", cff, re.M)
+        if m and not sources[k].get("doi"):
+            sources[k]["doi"] = m.group(1)
+    if a.latest:
+        write_text(os.path.join(ROOT, "catalog", "sources.json"), json.dumps(sources_all, indent=2, ensure_ascii=False) + "\n")
+        record_check(any(repo not in held for repo in moved), datetime.datetime.now(datetime.timezone.utc).date())
+    os.makedirs(os.path.join(ROOT, ".cache"), exist_ok=True)
+    with open(os.path.join(ROOT, ".cache", "held.txt"), "w", encoding="utf-8") as f:
+        f.write("".join(line + "\n" for line in held.values()))
     catalog = {
         "about": "Catalogue of dubai-sql-explorer: every table, its columns, source, licence and credit line. "
                  "Made by tools/build.py.",
         "credit": "Source: Taza (https://taza.ae), dubai-sql-explorer",
         "groups": config["groups"],
         "licences": LICENCES,
-        "sources": {k: {**v, "url": f"https://github.com/{OWNER}/{k}", "release": f"https://github.com/{OWNER}/{k}/releases/tag/{v['tag']}",
-                        "licence_url": f"https://github.com/{OWNER}/{k}/blob/{v['tag']}/" + ("LICENSE-DATA.md" if k == "dubai-sunlight" else "LICENSE.md")}
+        "sources": {k: {**v, **({"year": years[k]} if k in years else {}), "url": f"https://github.com/{OWNER}/{k}", "release": f"https://github.com/{OWNER}/{k}/releases/tag/{v['tag']}",
+                        "licence_url": f"https://github.com/{OWNER}/{k}/blob/{v['tag']}/" + ("LICENSE-DATA.md" if k in ("dubai-sunlight", "dubai-salik-parkin") else "LICENSE.md")}
                     for k, v in sources.items() if k in used},
         "tables": [{k: v for k, v in t.items() if k != "inputs"} for t in tables],
     }
     write_text(os.path.join(ROOT, "docs", "catalog.json"), json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + "\n")
-    questions = read_json("catalog", "questions.json")
-    check_quotes(fetch, questions)
-    html_page, questions_json = page_writer.render(ROOT, catalog, questions)
-    write_text(os.path.join(ROOT, "docs", "index.html"), html_page)
-    write_text(os.path.join(ROOT, "docs", "questions.json"), questions_json)
+    write_page(catalog, questions)
     write_text(os.path.join(ROOT, "docs", ".nojekyll"), "")
     dictionary, sources_md = markdown_docs(catalog)
     write_text(os.path.join(ROOT, "DATA-DICTIONARY.md"), dictionary)
@@ -401,8 +514,10 @@ def main():
     # which source file became which table: read by the tests
     write_text(os.path.join(ROOT, "catalog", "inputs.json"),
                json.dumps({t["name"]: {"source": t["source"], "files": t["inputs"]} for t in tables}, indent=1) + "\n")
-    if a.lock:
-        write_text(os.path.join(ROOT, "catalog", "lock.json"), json.dumps(dict(sorted(fetch.seen.items())), indent=1) + "\n")
+    if a.lock or a.latest:
+        current = {f"{repo}@{s['tag']}" for repo, s in sources.items()}
+        seen = {k: v for k, v in sorted(fetch.seen.items()) if k.split("/")[0] in current}
+        write_text(os.path.join(ROOT, "catalog", "lock.json"), json.dumps(seen, indent=1) + "\n")
     total = sum(t["bytes"] for t in tables)
     print(f"{len(tables)} tables, {sum(t['rows'] for t in tables):,} rows, {total:,} bytes of Parquet")
 
