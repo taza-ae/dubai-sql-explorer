@@ -224,16 +224,14 @@ A short machine-readable summary is in [`llms.txt`](llms.txt).
 
 ## More open data from Taza
 
-- [Dubai net rental yields](https://github.com/taza-ae/dubai-net-rental-yields): the yield of apartments before and
-  after the service charge, for the city and 26 areas
-- [Dubai Metro and Tram](https://github.com/taza-ae/dubai-metro): the network since 2009 and monthly trips at every
-  station
-- [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year by
-  year
-- [Dubai open data catalogue](https://github.com/taza-ae/dubai-open-data-catalog): what the Dubai Data portal
-  publishes, as a searchable list
-- [Small live maps of Dubai](https://github.com/taza-ae/taza-demos): Makani finder, the coastline through time and the
-  metro as it grew
+- [Dubai net rental yields](https://github.com/taza-ae/dubai-net-rental-yields): rental yield of apartments by
+  area, before and after the building service charge
+- [Dubai growth](https://github.com/taza-ae/dubai-growth): residents and building permits of every community, year
+  by year
+- [Dubai Metro and Tram](https://github.com/taza-ae/dubai-metro): lines and stations as GeoJSON, every station name
+  with its dates, monthly trips per station
+- [Dubai open data catalogue](https://github.com/taza-ae/dubai-open-data-catalog): the datasets of the Dubai Data
+  portal: who publishes them, what is in them, where they moved
 - [All open data and tools from Taza](https://taza.ae/open-data/), also on [GitHub](https://github.com/taza-ae)
 
 On the map at taza.ae: [areas and buildings of Dubai](https://taza.ae/dubai/).
