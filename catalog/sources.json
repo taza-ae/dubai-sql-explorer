@@ -58,7 +58,7 @@
     "also": "Read from official sources named on each row. None of them has reviewed or endorsed this work. Not legal, financial or tax advice."
   },
   "uae-emirates-property-rules": {
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "title": "Property rules of the seven emirates",
     "doi": "10.5281/zenodo.25319452",
     "licence": "CC-BY-4.0",
@@ -66,7 +66,7 @@
     "also": "Read from the laws, gazettes and official pages named on each row. None of their publishers has reviewed or endorsed this work. Not legal advice."
   },
   "dubai-home-running-costs": {
-    "tag": "v1.0.1",
+    "tag": "v1.1.0",
     "title": "Dubai home running costs",
     "doi": "10.5281/zenodo.25319040",
     "licence": "CC-BY-4.0",
@@ -114,7 +114,7 @@
     "also": "Prices are set and announced by the UAE Fuel Price Committee."
   },
   "dubai-metro": {
-    "tag": "v1.0.1",
+    "tag": "v1.1.0",
     "title": "Dubai Metro and Tram",
     "doi": "10.5281/zenodo.25319056",
     "licence": "CC-BY-4.0+Dubai-ODL",
@@ -194,7 +194,7 @@
     "also": "Metadata of the datasets (titles, publishers, descriptions, frequencies, column names and descriptions) comes from the Dubai Data portal, https://data.dubai/, under its Open Data Licence. Digital Dubai and the issuing entities have not reviewed or endorsed this catalogue."
   },
   "uae-eibor": {
-    "tag": "v1.0.2",
+    "tag": "v1.1.0",
     "title": "EIBOR and the UAE Base Rate",
     "doi": "10.5281/zenodo.25594603",
     "licence": "CC-BY-4.0",
@@ -202,14 +202,14 @@
     "also": "EIBOR fixings 2009 to 2016: Central Bank of the UAE through the Bayanat portal, CC BY 4.0. The Central Bank of the UAE has not reviewed or endorsed this work. Reference figures, not financial advice."
   },
   "uae-utility-tariffs": {
-    "tag": "v1.0.1",
+    "tag": "v1.1.0",
     "title": "UAE utility tariffs",
     "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), uae-utility-tariffs",
     "also": "Read from the official pages named on each row. None of the utilities has reviewed or endorsed this work. Information, not advice."
   },
   "gulf-property-rules": {
-    "tag": "v1.0.2",
+    "tag": "v1.1.0",
     "title": "Gulf property rules for a foreign buyer",
     "doi": "10.5281/zenodo.25594609",
     "licence": "CC-BY-4.0",
@@ -217,35 +217,35 @@
     "also": "Read from the laws and official pages named on each row. None of their publishers has reviewed or endorsed this work. Not legal, tax or financial advice."
   },
   "dubai-school-fees": {
-    "tag": "v1.0.0",
+    "tag": "v1.1.0",
     "title": "Dubai school fees",
     "licence": "CC-BY-4.0+KHDA",
     "credit": "Source: Taza (https://taza.ae), dubai-school-fees. Data: KHDA open data.",
     "also": "Computed from the open data of the Knowledge and Human Development Authority (KHDA), whose conditions continue to apply. KHDA has not reviewed or endorsed this work. Not advice on choosing a school."
   },
   "dubai-salik-parkin": {
-    "tag": "v1.0.0",
+    "tag": "v1.1.0",
     "title": "Salik and parking in Dubai",
     "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-salik-parkin",
     "also": "Read from the laws and announcements named on each row. Salik and Parkin have not reviewed or endorsed this work."
   },
   "uae-holidays-announced": {
-    "tag": "v1.0.0",
+    "tag": "v1.1.0",
     "title": "UAE public holidays as announced",
     "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), uae-holidays-announced",
     "also": "Compiled from official announcements; each row links to its source. No government body has reviewed or endorsed this work. Not legal or employment advice."
   },
   "dubai-air": {
-    "tag": "v1.0.1",
+    "tag": "v1.1.0",
     "title": "Dubai air",
     "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-air. CC BY 4.0.",
     "also": "Data: NASA MERRA-2 GMI; NASA POWER (CERES SYN1deg); NOAA Integrated Surface Database; US Department of State monitor through OpenAQ. Contains modified Copernicus Atmosphere Monitoring Service information 2022-2026, read through Open-Meteo (CC BY 4.0). None of them has reviewed or endorsed this work."
   },
   "dubai-night-lights": {
-    "tag": "v1.0.1",
+    "tag": "v1.1.0",
     "title": "Dubai night lights",
     "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-night-lights. CC BY 4.0.",

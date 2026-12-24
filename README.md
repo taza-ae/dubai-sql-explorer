@@ -6,7 +6,7 @@
 
 **Run SQL in your browser on 80 open tables about Dubai: a free online SQL playground with real city data.** Rents
 and rental yields, service charges, EIBOR and the Base Rate, school fees, electricity and water tariffs, Salik toll
-gates, public holidays, the metro, population, the coastline, air and climate: 165,680 rows from 32 open datasets,
+gates, public holidays, the metro, population, the coastline, air and climate: 165,722 rows from 32 open datasets,
 each with its source and licence beside it. Nothing to install and no account. The query runs inside the page with
 DuckDB-WASM; nothing you type is sent to a server.
 

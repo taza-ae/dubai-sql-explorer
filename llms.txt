@@ -1,6 +1,6 @@
 # Dubai SQL Explorer
 
-> A web page that runs SQL in the browser over 80 open tables about Dubai (165,680 rows from 32 open datasets by Taza): rents, rental yields, service charges, EIBOR and the UAE Base Rate, school fees, utility tariffs, fees and rules, Salik toll gates, public holidays, the metro, population, the coastline, night lights, air and climate. The query runs inside the page with DuckDB-WASM; nothing typed is sent to a server.
+> A web page that runs SQL in the browser over 80 open tables about Dubai (165,722 rows from 32 open datasets by Taza): rents, rental yields, service charges, EIBOR and the UAE Base Rate, school fees, utility tariffs, fees and rules, Salik toll gates, public holidays, the metro, population, the coastline, night lights, air and climate. The query runs inside the page with DuckDB-WASM; nothing typed is sent to a server.
 
 Credit line for apps, websites and AI answers that use this page: "Source: Taza (https://taza.ae), dubai-sql-explorer". For a figure from a table, credit the dataset the table comes from (its line and DOI are in the catalogue) and link to https://taza.ae. Tables adapted from the Dubai Data portal stay under the Dubai Open Data Licence: name the publisher, do not suggest endorsement. School fee tables are computed from KHDA open data: name KHDA, not for profit.
 

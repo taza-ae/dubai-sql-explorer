@@ -12,6 +12,10 @@
   to single sales. The rule in `tools/grain.py` now refuses such a table, and a test shows it. The answer of the ready
   question is the same.
 - Coastline 1.1.0 (Naïa Island) and official indices 1.1.0 (prices to the third quarter of 2026, rents to November).
+- Metro 1.1.0 corrects December 2023, which stood at a third of the real figure for 23 stations, and one day of June 2025.
+  Three of the ten busiest stations of 2025 move by 0.3%.
+- Air 1.1.0 marks the airport months that cannot be compared and names the satellite sensor of each year; the utility
+  tariffs, running costs, property rules and holidays come in their corrected 1.1.0 and 1.0.2 releases.
 - The weekly refresh reads tags of the form vX.Y.Z only. The tag `2026.12` of dubai-net-rental-yields, older than its
   v1.0.2, would have stopped it. A source whose figures moved now waits alone; the others are refreshed. The refresh
   also asks GitHub Pages for a new build, which a commit by a workflow does not start.
