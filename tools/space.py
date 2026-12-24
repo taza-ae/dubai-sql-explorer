@@ -104,6 +104,7 @@ def main():
         if html.count(old) != 1:
             raise SystemExit(f"space.py: expected exactly one {old!r} in docs/index.html")
         html = html.replace(old, new)
+    html = html.replace("utm_source=github&amp;utm_medium=pages", "utm_source=huggingface&amp;utm_medium=space")
     with open(page, "w", encoding="utf-8", newline="\n") as f:
         f.write(html)
     datasets = "\n".join(f"  - taza-ae/{k}" for k in catalog["sources"] if k not in NOT_ON_HF)

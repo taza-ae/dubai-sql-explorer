@@ -96,7 +96,7 @@ def test_page_shows_the_table_list_without_scripts(catalog):
         assert f'data-q="{q["id"]}"' in page
     assert "Dubai Open Data Licence" in page
     assert "https://taza.ae" in page
-    assert '<p class="brand"><a href="https://taza.ae/">taza.ae</a></p>' in page
+    assert '<p class="brand"><a href="https://taza.ae/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=dubai-sql-explorer">taza.ae</a></p>' in page
     assert not re.search(r"\sstyle=", page), "inline styles are not allowed by the page's content policy"
     assert not re.search(r"<script(?![^>]*(src=|application/ld\+json))", page), "inline scripts are not allowed"
     assert not re.search(r'(src|href)="https?://[^"]+\.(js|css|wasm|woff2?)"', page), "no script, style or font from another site"
