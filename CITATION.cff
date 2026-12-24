@@ -3,17 +3,17 @@ message: "If you use this page, please credit it as: Source: Taza (https://taza.
 type: software
 title: "Dubai SQL Explorer: open tables about Dubai, queried in the browser"
 abstract: >-
-  A static web page that runs SQL in the browser, with DuckDB-WASM, over 53 open tables about Dubai: rents, rental
-  yields, service charges, fees and rules, the metro, population, the coastline and the climate. Each table is a file
-  already published in one of 24 open datasets by Taza, copied column for column into Parquet, with its source,
-  licence and DOI in a catalogue. Ten ready questions are checked against the figures their sources state. Nothing
-  typed into the page is sent to a server.
+  A static web page that runs SQL in the browser, with DuckDB-WASM, over 80 open tables about Dubai: rents, rental
+  yields, service charges, interest rates, school fees, utility tariffs, fees and rules, the metro, population, public
+  holidays, the coastline, air and climate. Each table is a file already published in one of 32 open datasets by Taza,
+  copied column for column into Parquet, with its source and licence in a catalogue. Seventeen ready questions are checked
+  against the figures their sources state. Nothing typed into the page is sent to a server.
 authors:
   - name: "Taza"
     website: "https://taza.ae/"
     email: "info@taza.ae"
-version: "1.0.0"
-date-released: "2026-12-23"
+version: "1.1.0"
+date-released: "2026-12-24"
 url: "https://taza-ae.github.io/dubai-sql-explorer/"
 repository-code: "https://github.com/taza-ae/dubai-sql-explorer"
 license: MIT
@@ -27,4 +27,7 @@ keywords:
   - open data
   - real estate
   - rental yield
+  - EIBOR
+  - school fees
+  - SQL playground
   - data explorer

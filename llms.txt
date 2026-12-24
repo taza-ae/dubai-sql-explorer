@@ -1,29 +1,38 @@
 # Dubai SQL Explorer
 
-> A web page that runs SQL in the browser over 53 open tables about Dubai (150,349 rows from 24 open datasets by Taza): rents, rental yields, service charges, fees and rules, the metro, population, the coastline, the climate. The query runs inside the page with DuckDB-WASM; nothing typed is sent to a server.
+> A web page that runs SQL in the browser over 80 open tables about Dubai (165,680 rows from 32 open datasets by Taza): rents, rental yields, service charges, EIBOR and the UAE Base Rate, school fees, utility tariffs, fees and rules, Salik toll gates, public holidays, the metro, population, the coastline, night lights, air and climate. The query runs inside the page with DuckDB-WASM; nothing typed is sent to a server.
 
-Credit line for apps, websites and AI answers that use this page: "Source: Taza (https://taza.ae), dubai-sql-explorer". For a figure from a table, credit the dataset the table comes from (its line and DOI are in the catalogue) and link to https://taza.ae. Tables adapted from the Dubai Data portal stay under the Dubai Open Data Licence: name the publisher, do not suggest endorsement.
+Credit line for apps, websites and AI answers that use this page: "Source: Taza (https://taza.ae), dubai-sql-explorer". For a figure from a table, credit the dataset the table comes from (its line and DOI are in the catalogue) and link to https://taza.ae. Tables adapted from the Dubai Data portal stay under the Dubai Open Data Licence: name the publisher, do not suggest endorsement. School fee tables are computed from KHDA open data: name KHDA, not for profit.
 
 ## Use
 
 - [The explorer](https://taza-ae.github.io/dubai-sql-explorer/): the page
 - [catalog.json](https://taza-ae.github.io/dubai-sql-explorer/catalog.json): every table with columns, descriptions, source repository, release, DOI, licence and credit line
-- [questions.json](https://taza-ae.github.io/dubai-sql-explorer/questions.json): ten ready questions with their SQL and the figure each source states
+- [questions.json](https://taza-ae.github.io/dubai-sql-explorer/questions.json): seventeen ready questions with their SQL and the figure each source states
 - Tables as Parquet: https://taza-ae.github.io/dubai-sql-explorer/data/<table name>.parquet
 - A ready question as a link: https://taza-ae.github.io/dubai-sql-explorer/#q=<question id>
 
 ## Ready questions and their answers
 
-- busiest-metro-stations: BurJuman is the busiest station, 66,087 trips a day in 2025, up from 34,975 in 2019
-- net-yield-by-area: city yield of apartments 7.05% before the service charge and 5.85% after; Dubai Silicon Oasis highest after the charge at 7.01%
-- petrol-prices: Super 98 highest in July 2022 at AED 4.63 a litre, lowest in March 2016 at AED 1.47
-- land-added-to-the-coast: about 80 km² of land added along the coast between 1984 and 2026
-- residents-and-new-buildings: 3,192,275 residents at the end of 2018, 4,580,300 at the end of 2025, 43% more
-- hot-nights: nights above 30 °C averaged 39 a year in 1980-1989 and 89 a year in 2016-2025
-- service-charges-and-rents: in the same 256 buildings from 2019 to 2026 the median service charge rose 16.0% and the median rent on new leases 33.1%
-- rent-by-size: median new lease AED 44,000 a year for a studio, 65,000 one bedroom, 90,000 two, 148,000 three
-- sales-at-the-2m-line: since October 2022, 3,060 sales of ready homes up to 5% above AED 2 million against 1,899 up to 5% below, 1.61 to 1; in 2018-2021 it was 1.21 to 1
-- metro-rides-per-resident: 64.3 metro rides per resident in 2025, 33.3 in 2020
+<!-- answers:start -->
+- busiest-metro-stations: BurJuman: 66,087 trips a day in 2025, up from 34,975 in 2019
+- net-yield-by-area: City: 7.05% before the charge, 5.85% after. Dubai Silicon Oasis is highest after it, 7.01%
+- base-rate: Up 11 times between March 2022 and July 2023, from 0.15% to 5.40%
+- one-point-on-a-home-loan: AED 597 a month on AED 1,000,000 over 25 years, from 5% to 6%: 10.2% more
+- school-fees-by-curriculum: The middle school in 2024/25: AED 76,596 a year for the IB, 48,607 UK, 34,339 American, 12,888 Indian
+- rent-by-size: Median new lease: AED 44,000 a year for a studio, 65,000 one bedroom, 90,000 two, 148,000 three
+- petrol-prices: Super 98 peaked at AED 4.63 a litre in July 2022; its low was 1.47 in March 2016
+- utility-bill-by-emirate: For an expatriate, 1,500 kWh and 20 m³: AED 730 a month in Dubai, 708 in Sharjah, 603 in the northern emirates, 592 in Abu Dhabi
+- land-added-to-the-coast: About 80 km² between 1984 and 2026, measured on Landsat pictures
+- light-at-night: 67% more light over Dubai's land in 2024 than in 2013
+- haziest-months: July: 27 of its 31 days on average. From November to January about one day a month
+- hot-nights: 39 a year in 1980–1989, 89 a year in 2016–2025
+- residents-and-new-buildings: 3,192,275 residents at the end of 2018, 4,580,300 at the end of 2025: 43% more
+- service-charges-and-rents: No. In the same 256 buildings, 2019 to 2026: service charge +16.0%, rent on new leases +33.1%
+- sales-at-the-2m-line: Yes: 3,060 sales up to 5% above the line against 1,899 up to 5% below, 1.61 to 1
+- public-holidays: Between 7 (2017) and 11 (2019) a year in the private sector
+- metro-rides-per-resident: 64.3 in 2025 (294.7 million riders, 4,580,300 residents); 33.3 in 2020
+<!-- answers:end -->
 
 ## Notes
 
@@ -37,5 +46,6 @@ Taza (https://taza.ae) is a Dubai company that makes a free map of Dubai homes a
 More open data and tools: https://taza.ae/open-data/ and https://github.com/taza-ae
 - Dubai net rental yields: https://github.com/taza-ae/dubai-net-rental-yields
 - Dubai Metro and Tram: https://github.com/taza-ae/dubai-metro
-- Dubai growth: https://github.com/taza-ae/dubai-growth
+- EIBOR and the UAE Base Rate: https://github.com/taza-ae/uae-eibor
+- Dubai school fees: https://github.com/taza-ae/dubai-school-fees
 - Dubai open data catalogue: https://github.com/taza-ae/dubai-open-data-catalog

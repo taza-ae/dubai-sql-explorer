@@ -15,18 +15,18 @@ const done = (page) => page.waitForFunction(() => !document.getElementById('run'
 const pick = async (page, id) => {
   await page.click(`#questions button[data-q="${id}"]`);
   await page.waitForFunction((q) => !document.getElementById('run').disabled && document.querySelector('#questions button[aria-pressed="true"]')?.dataset.q === q, id, { timeout: 90000 });
-  await page.evaluate(() => window.scrollTo(0, document.getElementById('qs-h').getBoundingClientRect().top + window.scrollY - 24));
+  await page.evaluate(() => window.scrollTo(0, document.getElementById('sql-h').getBoundingClientRect().top + window.scrollY - 24));
   await page.waitForTimeout(250);
 };
 try {
   for (const scheme of ['light', 'dark']) {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 1180 }, deviceScaleFactor: 2, colorScheme: scheme });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 940 }, deviceScaleFactor: 2, colorScheme: scheme });
     const page = await ctx.newPage();
     await page.goto(server.url);
     await done(page);
     if (scheme === 'light') {
       let n = 0;
-      for (const id of ['busiest-metro-stations', 'petrol-prices', 'hot-nights', 'sales-at-the-2m-line', 'land-added-to-the-coast', 'rent-by-size']) {
+      for (const id of ['busiest-metro-stations', 'petrol-prices', 'hot-nights', 'sales-at-the-2m-line', 'one-point-on-a-home-loan', 'school-fees-by-curriculum']) {
         await pick(page, id);
         await page.screenshot({ path: join(out, `frame-${String(++n).padStart(2, '0')}.png`) });
       }
