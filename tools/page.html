@@ -22,6 +22,7 @@
 <body>
 <header class="top">
   <div class="top-main">
+    <p class="brand"><a href="https://taza.ae/">taza.ae</a></p>
     <h1><a href="./">Dubai SQL Explorer</a></h1>
     <p class="lede">{{TABLES}} open tables about Dubai, {{ROWS}} rows. Ask them anything in SQL. The query runs inside your browser: nothing you type is sent anywhere.</p>
   </div>
@@ -42,7 +43,7 @@
     <input type="search" id="find" placeholder="Find a table or a column" autocomplete="off" spellcheck="false"></label>
   <p id="find-none" class="muted" hidden>No table or column has that text.</p>
 {{CATALOGUE}}
-  <p class="muted side-foot">Every table is a file that Taza has already published, copied column for column. The full list with every column is in the <a href="{{REPO}}/blob/main/DATA-DICTIONARY.md">data dictionary</a>.</p>
+  <p class="muted side-foot">Every table is a file that Taza has already published, copied column for column. If a part of a file is left out, the table says which. The full list with every column is in the <a href="{{REPO}}/blob/main/DATA-DICTIONARY.md">data dictionary</a>.</p>
 </aside>
 
 <main>
@@ -76,6 +77,7 @@
         <button type="button" id="csv" class="ghost">Download CSV</button>
         <button type="button" id="link" class="ghost">Copy link</button>
         <button type="button" id="cite" class="ghost">Cite this result</button>
+        <button type="button" id="to-questions" class="ghost">All questions</button>
         <label class="pick"><span>Chart</span>
           <select id="chart-kind">
             <option value="auto">Auto</option>
@@ -101,15 +103,16 @@
   </div>
   <div>
     <h2>Licences</h2>
-    <p>Each table keeps the licence of its source: CC BY 4.0, or the Dubai Open Data Licence for tables adapted from the Dubai Data portal. It is shown beside every table. The code is under the MIT licence.</p>
+    <p>Each table keeps the licence of its source: CC BY 4.0, or the Dubai Open Data Licence for tables adapted from the Dubai Data portal. School figures also keep the conditions of KHDA, the schools authority. The licence is shown beside every table. The code is under the MIT licence.</p>
   </div>
   <div>
     <h2>How it works</h2>
     <p>The tables are small Parquet files on this site. <a href="https://duckdb.org/docs/api/wasm/overview">DuckDB-WASM</a>, an open-source SQL engine, reads them inside the page. The page is not allowed to contact any other address.</p>
+    <p>The releases of the source datasets were last checked on {{CHECKED}}.</p>
   </div>
   <div>
     <h2>From Taza</h2>
-    <p><a href="https://taza.ae">Taza</a> works with Dubai property data. These tables come from its <a href="https://taza.ae/open-data/">open data library</a>: studies and datasets, each with its method and sources.</p>
+    <p><a href="https://taza.ae">Taza</a> makes a free <a href="https://taza.ae/dubai/">map of Dubai homes</a>. These tables come from its <a href="https://taza.ae/open-data/">open data library</a>: studies and datasets, each with its method and sources.</p>
   </div>
 </footer>
 

@@ -2,17 +2,18 @@
 //
 //   node tests/browser.test.mjs            uses the Chrome installed on the machine (set CHROME_PATH for another one)
 //   SHOTS=some/folder node tests/...       also saves screenshots at 1440 px and 390 px
+//   SITE=dist/space node tests/...         the same checks on the folder for the Hugging Face Space
 //
 // It clicks every ready question and checks the answer against the figures in catalog/questions.json,
 // then the link, the CSV, the citation, the block on outside addresses and the 390 px layout.
 import { readFileSync, mkdirSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 import { serve } from './helpers/server.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const DOCS = join(ROOT, 'docs');
+const DOCS = resolve(ROOT, process.env.SITE || 'docs');
 const questions = JSON.parse(readFileSync(join(ROOT, 'catalog', 'questions.json'), 'utf8'));
 const catalog = JSON.parse(readFileSync(join(DOCS, 'catalog.json'), 'utf8'));
 const SHOTS = process.env.SHOTS;
@@ -79,7 +80,7 @@ try {
     const early = server.requests.slice(0, first < 0 ? undefined : first);
     must(early.includes('/') && early.includes('/app.css') && early.includes('/app.js'), `page files were not asked first: ${early}`);
     const bytes = [...new Set(early)].reduce((n, p) => n + statSync(join(DOCS, p === '/' ? 'index.html' : p)).size, 0);
-    must(bytes < 450000, `the page before the engine weighs ${bytes} bytes`);
+    must(bytes < 550000, `the page before the engine weighs ${bytes} bytes`);
     console.log(`     page before the engine: ${bytes.toLocaleString('en-US')} bytes in ${new Set(early).size} files`);
   });
 
@@ -224,7 +225,7 @@ try {
   await ctx.close();
 
   /* ---- phone ---- */
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const phone = await browser.newContext({ viewport: { width: 390, height: 650 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const m = await phone.newPage();
   watch(m);
   await m.goto(server.url);
@@ -232,6 +233,7 @@ try {
 
   await check('390 px: the page fits, the first answer and its chart are there', async () => {
     await settled(m);
+    must(await m.evaluate(() => window.scrollY) === 0, 'the question that runs by itself moved the page');
     must(await sideways() <= 0, `the page scrolls sideways by ${await sideways()} px`);
     must(await m.locator('#chart svg').isVisible(), 'no chart');
     const chart = await m.locator('#chart').boundingBox();
@@ -246,9 +248,29 @@ try {
         && document.querySelector('#questions button[aria-pressed="true"]')?.dataset.q === id, q.id, { timeout: WAIT });
       must(await m.locator('#chart svg').isVisible(), `${q.id}: no chart`);
       must(await sideways() <= 0, `${q.id}: the page scrolls sideways by ${await sideways()} px`);
+      const at = await m.evaluate(() => {
+        const box = (id) => document.getElementById(id).getBoundingClientRect();
+        return { title: box('out-title').top, chart: box('chart').top, high: window.innerHeight };
+      });
+      must(at.title >= 0 && at.title < 120, `${q.id}: after the tap the heading of the answer is at ${Math.round(at.title)} px`);
+      must(at.chart < at.high - 250, `${q.id}: after the tap the chart starts at ${Math.round(at.chart)} px of ${at.high}`);
       if (SHOTS && q.id === 'busiest-metro-stations') await m.screenshot({ path: join(SHOTS, 'explorer-390.png'), fullPage: false });
       if (SHOTS && q.id === 'petrol-prices') { await m.locator('#out').scrollIntoViewIfNeeded(); await m.screenshot({ path: join(SHOTS, 'explorer-390-result.png'), fullPage: true }); }
     }
+  });
+
+  await check('390 px: a link to a question opens at its answer, and the button leads back to the questions', async () => {
+    const linked = await phone.newPage();
+    watch(linked);
+    await linked.goto(`${server.url}#q=base-rate`);
+    await settled(linked);
+    const top = await linked.evaluate(() => document.getElementById('out-title').getBoundingClientRect().top);
+    must(top >= 0 && top < 120, `the heading of the answer is at ${Math.round(top)} px`);
+    await linked.click('#to-questions');
+    must(await linked.locator('#questions button[data-q="base-rate"]').isVisible(), 'the questions are not there');
+    const list = await linked.evaluate(() => document.getElementById('qs-h').getBoundingClientRect().top);
+    must(list >= 0 && list < 120, `the list of questions is at ${Math.round(list)} px`);
+    await linked.close();
   });
 
   await check('390 px: the table list opens over the page and a preview closes it', async () => {

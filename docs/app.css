@@ -33,6 +33,10 @@ button { cursor: pointer; }
 .top { display: flex; gap: 24px; align-items: flex-end; justify-content: space-between; padding: 22px 28px 18px; border-bottom: 1px solid var(--line); }
 .top h1 { font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
 .top h1 a { color: var(--ink); text-decoration: none; }
+.brand { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; margin-bottom: 8px; }
+.brand a { color: var(--accent); text-decoration: none; }
+.brand a:hover { text-decoration: underline; }
+.out, .qs { scroll-margin-top: 10px; }
 .lede { max-width: 68ch; margin-top: 6px; color: var(--muted); }
 .top-links { display: flex; gap: 18px; align-items: center; white-space: nowrap; font-size: 14px; }
 
@@ -130,6 +134,7 @@ progress::-moz-progress-bar { background: var(--accent); }
 
 .foot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 26px 28px 40px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
 .foot h2 { margin-bottom: 6px; }
+.foot p + p { margin-top: 6px; }
 .credit { color: var(--text); font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
 .noscript { padding: 12px 28px; }
 
@@ -145,6 +150,7 @@ dialog::backdrop { background: rgba(8, 20, 30, 0.5); }
 @media (min-width: 640px) { :root[data-hf] .top { padding-right: 170px; } }
 @media (max-width: 639px) { :root[data-hf] .foot { padding-bottom: 84px; } }
 
+@media (min-width: 1320px) { #questions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1080px) {
   .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .layout { grid-template-columns: 300px minmax(0, 1fr); }

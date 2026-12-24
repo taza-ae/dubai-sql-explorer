@@ -16,7 +16,7 @@ const ui = {
   openSide: $('open-tables'), tip: $('tip'), citeBox: $('cite-box'),
 };
 
-const state = { catalog: null, questions: [], engine: null, last: null, runId: 0, running: false, pending: null, hash: '' };
+const state = { asked: false, catalog: null, questions: [], engine: null, last: null, runId: 0, running: false, pending: null, hash: '' };
 
 if (window !== window.parent && location.hostname.endsWith('.hf.space')) document.documentElement.dataset.hf = '';
 
@@ -81,6 +81,15 @@ async function copy(text, button, source) {
   setTimeout(() => { button.textContent = was; }, 1800);
 }
 
+// Bring the answer to the reader: on a phone, and on a low window, it starts below the questions and the query box.
+// The first question, which runs by itself, moves nothing.
+function reveal() {
+  const top = $('out').getBoundingClientRect().top;
+  const seen = !ui.chart.hidden ? ui.chart.getBoundingClientRect().bottom : top + 200;
+  if (top >= 0 && seen <= window.innerHeight) return;
+  $('out').scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+
 const sameSql = (a, b) => a.replace(/\s+/g, ' ').trim() === b.replace(/\s+/g, ' ').trim();
 const questionFor = (sql) => state.questions.find((q) => sameSql(q.sql, sql)) || null;
 
@@ -132,18 +141,21 @@ function cleanError(err) {
   return text;
 }
 
-async function run(sql) {
+async function run(sql, asked = true) {
   sql = sql.trim();
+  if (asked) state.asked = true;
   if (!sql) { say('Write a query first, or pick one of the questions.'); return; }
   if (state.running) return;
   if (!state.engine) { state.pending = sql; return; }
   const id = ++state.runId;
   busy(true);
+  if (asked && !state.last) reveal(); // the engine is still loading: show where the answer will be
   try {
     const result = await state.engine.run(sql);
     if (id !== state.runId) return;
     state.last = { sql, result, question: questionFor(sql) };
     show();
+    if (state.asked) reveal();
     remember(state.last);
   } catch (err) {
     if (id !== state.runId) return;
@@ -152,8 +164,9 @@ async function run(sql) {
     say(cleanError(err), true);
     ui.head.hidden = ui.chart.hidden = ui.says.hidden = ui.grid.hidden = ui.more.hidden = true;
     state.last = null;
+    if (state.asked) reveal();
   } finally {
-    if (id === state.runId) busy(false);
+    if (id === state.runId) { busy(false); state.asked = false; }
   }
 }
 
@@ -337,13 +350,22 @@ function sidePanel(open) {
   ui.openSide.setAttribute('aria-expanded', String(open));
 }
 
+const found = new Map(); // the text of each table's entry, read from the page once
+function findText(entry) {
+  if (!found.has(entry)) {
+    const parts = [...entry.querySelectorAll('summary, .t-desc, .cols li, .t-src a:first-child')].map((n) => n.textContent);
+    found.set(entry, parts.join(' ').replace(/\s+/g, ' ').toLowerCase());
+  }
+  return found.get(entry);
+}
+
 function filterTables() {
   const q = $('find').value.trim().toLowerCase();
   let any = false;
   for (const group of document.querySelectorAll('.group')) {
     let shown = 0;
     for (const t of group.querySelectorAll('.t')) {
-      const hit = !q || t.dataset.find.includes(q);
+      const hit = !q || findText(t).includes(q);
       t.hidden = !hit;
       if (hit) shown++;
     }
@@ -380,6 +402,7 @@ ui.kind.addEventListener('change', drawNow);
 $('csv').addEventListener('click', download);
 $('link').addEventListener('click', (ev) => copy(shareUrl(), ev.currentTarget));
 $('cite').addEventListener('click', cite);
+$('to-questions').addEventListener('click', () => { $('qs-h').scrollIntoView({ block: 'start' }); $('questions').querySelector('button[aria-pressed="true"]')?.focus({ preventScroll: true }); });
 for (const b of document.querySelectorAll('[data-copy]')) b.addEventListener('click', () => copy($(b.dataset.copy).value, b, $(b.dataset.copy)));
 $('find').addEventListener('input', filterTables);
 ui.openSide.addEventListener('click', () => sidePanel(!ui.side.classList.contains('open')));
@@ -388,7 +411,7 @@ document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') sidePane
 ui.side.addEventListener('click', (ev) => {
   const b = ev.target.closest('button');
   if (!b) return;
-  if (b.dataset.preview) { sidePanel(false); setQuery(`SELECT *\nFROM ${b.dataset.preview}\nLIMIT 100;`); ui.sql.scrollIntoView({ block: 'nearest' }); }
+  if (b.dataset.preview) { sidePanel(false); setQuery(`SELECT *\nFROM ${b.dataset.preview}\nLIMIT 100;`); }
   if (b.dataset.insert) { sidePanel(false); insertName(b.dataset.insert); }
 });
 $('questions').addEventListener('click', async (ev) => {
@@ -431,7 +454,7 @@ const ready = Promise.all([json('catalog.json'), json('questions.json')]).then(a
     return;
   }
   // Let the page paint first, then bring the engine in and answer the first question.
-  requestAnimationFrame(() => setTimeout(() => run(questions[0].sql), 0));
+  requestAnimationFrame(() => setTimeout(() => run(questions[0].sql, false), 0));
 }).catch((err) => {
   say(`The page could not load its table list: ${cleanError(err)}`, true);
 });
