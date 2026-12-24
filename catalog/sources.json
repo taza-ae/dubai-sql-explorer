@@ -1,7 +1,7 @@
 {
   "_about": "The public repositories this explorer reads, each pinned to a release tag. tools/build.py downloads only from these tags. licence: CC-BY-4.0, Dubai-ODL (Dubai Open Data Licence), CC-BY-4.0+Dubai-ODL or CC-BY-4.0+KHDA. doi is filled in by the build from the source's CITATION.cff. credit is the line the source repository asks for; also holds the notices that must travel with the data.",
   "dubai-net-rental-yields": {
-    "tag": "v1.0.2",
+    "tag": "v1.0.3",
     "title": "Dubai net rental yields",
     "doi": "10.5281/zenodo.25164676",
     "licence": "CC-BY-4.0",
@@ -26,7 +26,7 @@
     "also": "Source of the records: Dubai Land Department rent contracts open data (data.dubai), also subject to the Dubai Open Data Licence. The Dubai Land Department has not reviewed or endorsed this work."
   },
   "dubai-service-charges-vs-rents": {
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "title": "Dubai service charges vs rents",
     "doi": "10.5281/zenodo.25319439",
     "licence": "CC-BY-4.0",
@@ -50,7 +50,7 @@
     "also": "The Dubai Land Department has not reviewed or endorsed this work."
   },
   "dubai-property-rules": {
-    "tag": "v1.0.2",
+    "tag": "v1.0.3",
     "title": "Dubai property rules",
     "doi": "10.5281/zenodo.25564694",
     "licence": "CC-BY-4.0",
@@ -74,7 +74,7 @@
     "also": "Read from official sources named on each row. None of them has reviewed or endorsed this work. Not financial advice."
   },
   "dubai-move-in-costs": {
-    "tag": "v1.0.2",
+    "tag": "v1.0.3",
     "title": "Dubai move-in costs",
     "doi": "10.5281/zenodo.25564692",
     "licence": "CC-BY-4.0",
@@ -90,7 +90,7 @@
     "also": "Read from laws and official pages named on each row. None of their publishers has reviewed or endorsed this work. Reference information, not tax, legal or investment advice."
   },
   "dubai-property-law-timeline": {
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "title": "Dubai property law timeline",
     "doi": "10.5281/zenodo.25319327",
     "licence": "CC-BY-4.0",
@@ -106,7 +106,7 @@
     "also": "The Arabic terms are quoted from the laws of Dubai and from Dubai Land Department services and open data, as named on each row. Neither the Government of Dubai nor the Dubai Land Department has reviewed or endorsed this work."
   },
   "uae-fuel-prices": {
-    "tag": "v1.0.1",
+    "tag": "v1.0.2",
     "title": "UAE fuel prices",
     "doi": "10.5281/zenodo.25319456",
     "licence": "CC-BY-4.0",
@@ -130,7 +130,7 @@
     "also": "The Dubai Statistics Center, Dubai Municipality and the Dubai Land Department have not reviewed or endorsed this work."
   },
   "dubai-coastline": {
-    "tag": "v1.1.0",
+    "tag": "v1.1.1",
     "title": "Dubai's coastline",
     "doi": "10.5281/zenodo.25318874",
     "licence": "CC-BY-4.0",
@@ -146,7 +146,7 @@
     "also": "Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017-2026)."
   },
   "dubai-from-space": {
-    "tag": "v1.0.2",
+    "tag": "v1.0.3",
     "title": "Dubai from space",
     "doi": "10.5281/zenodo.25318870",
     "licence": "CC-BY-4.0",
@@ -154,7 +154,7 @@
     "also": "Landsat imagery courtesy of the U.S. Geological Survey. Built-up surface: GHSL GHS-BUILT-S R2023A, (c) European Union, CC BY 4.0."
   },
   "dubai-climate": {
-    "tag": "v1.0.4",
+    "tag": "v1.0.5",
     "title": "Dubai climate at home",
     "doi": "10.5281/zenodo.25318298",
     "licence": "CC-BY-4.0",
@@ -162,7 +162,7 @@
     "also": "Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains."
   },
   "dubai-sunlight": {
-    "tag": "v1.0.3",
+    "tag": "v1.0.4",
     "title": "Dubai sunlight",
     "doi": "10.5281/zenodo.25564696",
     "licence": "CC-BY-4.0",
@@ -170,7 +170,7 @@
     "also": "The clear-sky tables use Copernicus Atmosphere Monitoring Service information 2023-2025 and modified Copernicus Climate Change Service information 2023-2025, read through Open-Meteo (CC BY 4.0)."
   },
   "dubai-area-names": {
-    "tag": "v1.1.1",
+    "tag": "v1.1.2",
     "title": "Dubai area names",
     "doi": "10.5281/zenodo.25318857",
     "licence": "CC-BY-4.0+Dubai-ODL",
@@ -178,7 +178,7 @@
     "also": "The names and official ids come from open data of the Dubai Land Department and Dubai Municipality and stay under the Dubai Open Data Licence. Neither has reviewed or endorsed this work."
   },
   "dubai-property-codes": {
-    "tag": "v1.1.1",
+    "tag": "v1.1.2",
     "title": "Dubai property codes",
     "doi": "10.5281/zenodo.25319159",
     "licence": "Dubai-ODL",

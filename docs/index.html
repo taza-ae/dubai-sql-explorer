@@ -61,9 +61,9 @@
      <li><code>building_size_pairs</code> <span class="ty">integer</span> <span class="cd">Pairs behind the row</span></li>
      <li><code>sales</code> <span class="ty">integer</span> <span class="cd">Registered sales behind the prices</span></li>
      <li><code>rental_contracts</code> <span class="ty">integer</span> <span class="cd">Rental contracts behind the rents</span></li>
-     <li><code>period</code> <span class="ty">text</span> <span class="cd">Period of the records</span></li>
+     <li><code>period</code> <span class="ty">text</span> <span class="cd">Period of the records, start/end</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.2">dubai-net-rental-yields v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.3">dubai-net-rental-yields v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
    </details>
    <details class="t" data-table="rental_yields_areas">
     <summary><code>rental_yields_areas</code><span class="t-title">Rental yield of apartments, by area</span><span class="t-meta">26 rows · 23 columns · CC BY 4.0</span></summary>
@@ -71,30 +71,30 @@
     <p class="t-act"><button type="button" class="ghost" data-preview="rental_yields_areas">Preview rows</button> <button type="button" class="ghost" data-insert="rental_yields_areas">Put the name in the query</button></p>
     <ul class="cols">
      <li><code>area</code> <span class="ty">text</span> <span class="cd">Name of the area</span></li>
-     <li><code>rank_net</code> <span class="ty">integer</span> <span class="cd">Place among the 26 areas by net yield, 1 = highest</span></li>
-     <li><code>rank_gross</code> <span class="ty">integer</span> <span class="cd">Place by gross yield</span></li>
-     <li><code>gross_yield_pct</code> <span class="ty">number</span> <span class="cd">Weighted over the area&#x27;s pairs</span></li>
-     <li><code>net_yield_pct</code> <span class="ty">number</span> <span class="cd">Weighted over the area&#x27;s pairs</span></li>
+     <li><code>rank_net</code> <span class="ty">integer</span> <span class="cd">Place among the areas by net yield; 1 is the highest</span></li>
+     <li><code>rank_gross</code> <span class="ty">integer</span> <span class="cd">Place among the areas by gross yield; 1 is the highest</span></li>
+     <li><code>gross_yield_pct</code> <span class="ty">number</span> <span class="cd">Yield before the service charge, percent a year, weighted by rental contracts</span></li>
+     <li><code>net_yield_pct</code> <span class="ty">number</span> <span class="cd">Yield after the service charge, percent a year, weighted by rental contracts</span></li>
      <li><code>service_charge_drag_points</code> <span class="ty">number</span> <span class="cd">Gross minus net, percentage points</span></li>
      <li><code>service_charge_share_of_rent_pct</code> <span class="ty">number</span> <span class="cd">Service charge ÷ rent, weighted</span></li>
      <li><code>service_charge_median_aed_sqft</code> <span class="ty">number</span> <span class="cd">Median service charge among the area&#x27;s buildings, AED per sq ft a year</span></li>
-     <li><code>service_charge_min_aed_sqft</code> <span class="ty">number</span> <span class="cd">Lowest and highest building charge in the area</span></li>
-     <li><code>service_charge_max_aed_sqft</code> <span class="ty">number</span> <span class="cd">Lowest and highest building charge in the area</span></li>
-     <li><code>price_aed_sqft</code> <span class="ty">integer</span> <span class="cd">Weighted price and yearly rent per sq ft</span></li>
-     <li><code>rent_aed_sqft</code> <span class="ty">number</span> <span class="cd">Weighted price and yearly rent per sq ft</span></li>
-     <li><code>buildings</code> <span class="ty">integer</span> <span class="cd">Sample behind the row</span></li>
-     <li><code>building_size_pairs</code> <span class="ty">integer</span> <span class="cd">Sample behind the row</span></li>
-     <li><code>sales</code> <span class="ty">integer</span> <span class="cd">Sample behind the row</span></li>
-     <li><code>rental_contracts</code> <span class="ty">integer</span> <span class="cd">Sample behind the row</span></li>
-     <li><code>building_net_min_pct</code> <span class="ty">number</span> <span class="cd">Spread of net yield among the area&#x27;s buildings</span></li>
-     <li><code>building_net_p25_pct</code> <span class="ty">number</span> <span class="cd">Spread of net yield among the area&#x27;s buildings</span></li>
-     <li><code>building_net_median_pct</code> <span class="ty">number</span> <span class="cd">Spread of net yield among the area&#x27;s buildings</span></li>
-     <li><code>building_net_p75_pct</code> <span class="ty">number</span> <span class="cd">Spread of net yield among the area&#x27;s buildings</span></li>
-     <li><code>building_net_max_pct</code> <span class="ty">number</span> <span class="cd">Spread of net yield among the area&#x27;s buildings</span></li>
-     <li><code>period</code> <span class="ty">text</span> <span class="cd">Period of the records</span></li>
+     <li><code>service_charge_min_aed_sqft</code> <span class="ty">number</span> <span class="cd">Lowest building charge in the area, AED per sq ft a year</span></li>
+     <li><code>service_charge_max_aed_sqft</code> <span class="ty">number</span> <span class="cd">Highest building charge in the area, AED per sq ft a year</span></li>
+     <li><code>price_aed_sqft</code> <span class="ty">integer</span> <span class="cd">Weighted registered price, AED per sq ft</span></li>
+     <li><code>rent_aed_sqft</code> <span class="ty">number</span> <span class="cd">Weighted rent, AED per sq ft a year</span></li>
+     <li><code>buildings</code> <span class="ty">integer</span> <span class="cd">Buildings behind the row</span></li>
+     <li><code>building_size_pairs</code> <span class="ty">integer</span> <span class="cd">Building-and-size pairs behind the row</span></li>
+     <li><code>sales</code> <span class="ty">integer</span> <span class="cd">Registered sales behind the prices</span></li>
+     <li><code>rental_contracts</code> <span class="ty">integer</span> <span class="cd">Rental contracts behind the rents</span></li>
+     <li><code>building_net_min_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the lowest building in the area, percent a year</span></li>
+     <li><code>building_net_p25_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the lower quarter of buildings in the area, percent a year</span></li>
+     <li><code>building_net_median_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the middle building in the area, percent a year</span></li>
+     <li><code>building_net_p75_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the upper quarter of buildings in the area, percent a year</span></li>
+     <li><code>building_net_max_pct</code> <span class="ty">number</span> <span class="cd">Net yield of the highest building in the area, percent a year</span></li>
+     <li><code>period</code> <span class="ty">text</span> <span class="cd">Period of the records, start/end</span></li>
      <li><code>taza_url</code> <span class="ty">text</span> <span class="cd">The area&#x27;s page on taza.ae</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.2">dubai-net-rental-yields v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.3">dubai-net-rental-yields v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
    </details>
    <details class="t" data-table="rental_yields_city_levels">
     <summary><code>rental_yields_city_levels</code><span class="t-title">Rental yield last winter and now, city</span><span class="t-meta">5 rows · 17 columns · CC BY 4.0</span></summary>
@@ -119,7 +119,7 @@
      <li><code>sales</code> <span class="ty">integer</span> <span class="cd">Registered sales behind the prices</span></li>
      <li><code>contracts</code> <span class="ty">integer</span> <span class="cd">Rental contracts behind the rents</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.2">dubai-net-rental-yields v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.3">dubai-net-rental-yields v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
    </details>
    <details class="t" data-table="rental_yields_areas_levels">
     <summary><code>rental_yields_areas_levels</code><span class="t-title">Rental yield last winter and now, by area</span><span class="t-meta">26 rows · 38 columns · CC BY 4.0</span></summary>
@@ -127,45 +127,45 @@
     <p class="t-act"><button type="button" class="ghost" data-preview="rental_yields_areas_levels">Preview rows</button> <button type="button" class="ghost" data-insert="rental_yields_areas_levels">Put the name in the query</button></p>
     <ul class="cols">
      <li><code>area</code> <span class="ty">text</span> <span class="cd">Market area as named on taza.ae</span></li>
-     <li><code>dld_area_name</code> <span class="ty">text</span> <span class="cd">The name the Dubai Land Department&#x27;s register uses for the same place (up to two)</span></li>
-     <li><code>rank_net_now</code> <span class="ty">integer</span> <span class="cd">Place among the 26 by yield after the service charge, now and last winter</span></li>
-     <li><code>rank_net_before</code> <span class="ty">integer</span> <span class="cd">Place among the 26 by yield after the service charge, now and last winter</span></li>
-     <li><code>net_now</code> <span class="ty">number</span> <span class="cd">Yield after the service charge at today&#x27;s level and at last winter&#x27;s level. Quote to one decimal</span></li>
-     <li><code>net_before</code> <span class="ty">number</span> <span class="cd">Yield after the service charge at today&#x27;s level and at last winter&#x27;s level. Quote to one decimal</span></li>
-     <li><code>net_change_points</code> <span class="ty">number</span> <span class="cd">net_now minus net_before</span></li>
-     <li><code>gross_now</code> <span class="ty">number</span> <span class="cd">Yield before the service charge, same two levels</span></li>
-     <li><code>gross_before</code> <span class="ty">number</span> <span class="cd">Yield before the service charge, same two levels</span></li>
-     <li><code>net_12m</code> <span class="ty">number</span> <span class="cd">The 12-month figures published on 12 December 2026 (unchanged)</span></li>
-     <li><code>gross_12m</code> <span class="ty">number</span> <span class="cd">The 12-month figures published on 12 December 2026 (unchanged)</span></li>
-     <li><code>rent_new_chg</code> <span class="ty">number</span> <span class="cd">Rent on new contracts, now against last winter, same-building index of the area; contracts behind each side</span></li>
-     <li><code>rent_new_n_before</code> <span class="ty">integer</span> <span class="cd">Rent on new contracts, now against last winter, same-building index of the area; contracts behind each side</span></li>
-     <li><code>rent_new_n_now</code> <span class="ty">integer</span> <span class="cd">Rent on new contracts, now against last winter, same-building index of the area; contracts behind each side</span></li>
-     <li><code>rent_renew_chg</code> <span class="ty">number</span> <span class="cd">The same for renewals</span></li>
-     <li><code>rent_renew_n_before</code> <span class="ty">integer</span> <span class="cd">The same for renewals</span></li>
-     <li><code>rent_renew_n_now</code> <span class="ty">integer</span> <span class="cd">The same for renewals</span></li>
-     <li><code>price_chg</code> <span class="ty">number</span> <span class="cd">Resale price per sq ft of finished flats, the same; sales behind each side</span></li>
-     <li><code>price_n_before</code> <span class="ty">integer</span> <span class="cd">Resale price per sq ft of finished flats, the same; sales behind each side</span></li>
-     <li><code>price_n_now</code> <span class="ty">integer</span> <span class="cd">Resale price per sq ft of finished flats, the same; sales behind each side</span></li>
-     <li><code>sc_share_before</code> <span class="ty">number</span> <span class="cd">Service charge as a share of the rent</span></li>
-     <li><code>sc_share_now</code> <span class="ty">number</span> <span class="cd">Service charge as a share of the rent</span></li>
-     <li><code>years_before</code> <span class="ty">number</span> <span class="cd">Price divided by a year&#x27;s gross rent</span></li>
-     <li><code>years_now</code> <span class="ty">number</span> <span class="cd">Price divided by a year&#x27;s gross rent</span></li>
-     <li><code>tenant_pairs</code> <span class="ty">integer</span> <span class="cd">Building-and-size pairs with 5+ new contracts and 5+ renewals in both periods (shown from 10 pairs)</span></li>
-     <li><code>new_cheaper_share_before</code> <span class="ty">number</span> <span class="cd">Share of those pairs where the median new contract is below the median renewal</span></li>
-     <li><code>new_cheaper_share_now</code> <span class="ty">number</span> <span class="cd">Share of those pairs where the median new contract is below the median renewal</span></li>
-     <li><code>new_vs_renewal_gap_pct_before</code> <span class="ty">number</span> <span class="cd">Median gap, new contract against renewal</span></li>
-     <li><code>new_vs_renewal_gap_pct_now</code> <span class="ty">number</span> <span class="cd">Median gap, new contract against renewal</span></li>
-     <li><code>new_vs_renewal_gap_aed_now</code> <span class="ty">number</span> <span class="cd">Median gap, new contract against renewal</span></li>
-     <li><code>sc_aed_sqft_median</code> <span class="ty">number</span> <span class="cd">Registered service charge, AED per sq ft a year: the middle building of the area and the middle half</span></li>
-     <li><code>sc_aed_sqft_p25</code> <span class="ty">number</span> <span class="cd">Registered service charge, AED per sq ft a year: the middle building of the area and the middle half</span></li>
-     <li><code>sc_aed_sqft_p75</code> <span class="ty">number</span> <span class="cd">Registered service charge, AED per sq ft a year: the middle building of the area and the middle half</span></li>
-     <li><code>buildings</code> <span class="ty">integer</span> <span class="cd">Buildings and building-and-size pairs behind the yields</span></li>
-     <li><code>pairs</code> <span class="ty">integer</span> <span class="cd">Buildings and building-and-size pairs behind the yields</span></li>
-     <li><code>net_now_check</code> <span class="ty">number</span> <span class="cd">The same yield from the live map&#x27;s own stored level, and the gap. Above 0.15: treat net_now as approximate</span></li>
-     <li><code>check_gap_points</code> <span class="ty">number</span> <span class="cd">The same yield from the live map&#x27;s own stored level, and the gap. Above 0.15: treat net_now as approximate</span></li>
+     <li><code>dld_area_name</code> <span class="ty">text</span> <span class="cd">Name of the same place in the Dubai Land Department register</span></li>
+     <li><code>rank_net_now</code> <span class="ty">integer</span> <span class="cd">Place among the 26 areas by net yield, now (Sep to Nov 2026); 1 is the highest</span></li>
+     <li><code>rank_net_before</code> <span class="ty">integer</span> <span class="cd">Place among the 26 areas by net yield, last winter (Dec 2025 to Feb 2026); 1 is the highest</span></li>
+     <li><code>net_now</code> <span class="ty">number</span> <span class="cd">Yield after the service charge, percent a year, now (Sep to Nov 2026)</span></li>
+     <li><code>net_before</code> <span class="ty">number</span> <span class="cd">Yield after the service charge, percent a year, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>net_change_points</code> <span class="ty">number</span> <span class="cd">net_now minus net_before, percentage points</span></li>
+     <li><code>gross_now</code> <span class="ty">number</span> <span class="cd">Yield before the service charge, percent a year, now (Sep to Nov 2026)</span></li>
+     <li><code>gross_before</code> <span class="ty">number</span> <span class="cd">Yield before the service charge, percent a year, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>net_12m</code> <span class="ty">number</span> <span class="cd">Yield after the service charge, 12 months to 30 November 2026</span></li>
+     <li><code>gross_12m</code> <span class="ty">number</span> <span class="cd">Yield before the service charge, 12 months to 30 November 2026</span></li>
+     <li><code>rent_new_chg</code> <span class="ty">number</span> <span class="cd">Change of rent on new contracts, now against last winter, percent</span></li>
+     <li><code>rent_new_n_before</code> <span class="ty">integer</span> <span class="cd">New contracts behind the rent change, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>rent_new_n_now</code> <span class="ty">integer</span> <span class="cd">New contracts behind the rent change, now (Sep to Nov 2026)</span></li>
+     <li><code>rent_renew_chg</code> <span class="ty">number</span> <span class="cd">Change of rent on renewals, now against last winter, percent</span></li>
+     <li><code>rent_renew_n_before</code> <span class="ty">integer</span> <span class="cd">Renewals behind the rent change, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>rent_renew_n_now</code> <span class="ty">integer</span> <span class="cd">Renewals behind the rent change, now (Sep to Nov 2026)</span></li>
+     <li><code>price_chg</code> <span class="ty">number</span> <span class="cd">Change of the resale price per sq ft, now against last winter, percent</span></li>
+     <li><code>price_n_before</code> <span class="ty">integer</span> <span class="cd">Resales behind the price change, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>price_n_now</code> <span class="ty">integer</span> <span class="cd">Resales behind the price change, now (Sep to Nov 2026)</span></li>
+     <li><code>sc_share_before</code> <span class="ty">number</span> <span class="cd">Service charge as a share of the rent, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>sc_share_now</code> <span class="ty">number</span> <span class="cd">Service charge as a share of the rent, now (Sep to Nov 2026)</span></li>
+     <li><code>years_before</code> <span class="ty">number</span> <span class="cd">Price divided by one year of gross rent, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>years_now</code> <span class="ty">number</span> <span class="cd">Price divided by one year of gross rent, now (Sep to Nov 2026)</span></li>
+     <li><code>tenant_pairs</code> <span class="ty">integer</span> <span class="cd">Building-and-size pairs with 5 or more new contracts and 5 or more renewals in both periods</span></li>
+     <li><code>new_cheaper_share_before</code> <span class="ty">number</span> <span class="cd">Share of building-and-size pairs where the median new contract is below the median renewal, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>new_cheaper_share_now</code> <span class="ty">number</span> <span class="cd">Share of building-and-size pairs where the median new contract is below the median renewal, now (Sep to Nov 2026)</span></li>
+     <li><code>new_vs_renewal_gap_pct_before</code> <span class="ty">number</span> <span class="cd">Median gap between a new contract and a renewal, percent, last winter (Dec 2025 to Feb 2026)</span></li>
+     <li><code>new_vs_renewal_gap_pct_now</code> <span class="ty">number</span> <span class="cd">Median gap between a new contract and a renewal, percent, now (Sep to Nov 2026)</span></li>
+     <li><code>new_vs_renewal_gap_aed_now</code> <span class="ty">number</span> <span class="cd">Median gap between a new contract and a renewal, AED a year, now (Sep to Nov 2026)</span></li>
+     <li><code>sc_aed_sqft_median</code> <span class="ty">number</span> <span class="cd">Registered service charge of the middle building, AED per sq ft a year</span></li>
+     <li><code>sc_aed_sqft_p25</code> <span class="ty">number</span> <span class="cd">Service charge, lower quarter of buildings, AED per sq ft a year</span></li>
+     <li><code>sc_aed_sqft_p75</code> <span class="ty">number</span> <span class="cd">Service charge, upper quarter of buildings, AED per sq ft a year</span></li>
+     <li><code>buildings</code> <span class="ty">integer</span> <span class="cd">Buildings behind the row</span></li>
+     <li><code>pairs</code> <span class="ty">integer</span> <span class="cd">Building-and-size pairs behind the row</span></li>
+     <li><code>net_now_check</code> <span class="ty">number</span> <span class="cd">The same yield from the stored level of the live map, for checking</span></li>
+     <li><code>check_gap_points</code> <span class="ty">number</span> <span class="cd">Gap between net_now and net_now_check; above 0.15 treat net_now as approximate</span></li>
      <li><code>taza_url</code> <span class="ty">text</span> <span class="cd">The area&#x27;s page</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.2">dubai-net-rental-yields v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-net-rental-yields/releases/tag/v1.0.3">dubai-net-rental-yields v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25164676">DOI 10.5281/zenodo.25164676</a>. Licence: <a href="https://github.com/taza-ae/dubai-net-rental-yields/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-net-rental-yields.</p>
    </details>
    <details class="t" data-table="official_indices">
     <summary><code>official_indices</code><span class="t-title">Official price and rent indices, every value</span><span class="t-meta">1,712 rows · 20 columns · Dubai Open Data Licence</span></summary>
@@ -305,7 +305,7 @@
      <li><code>rent_change_pct</code> <span class="ty">number</span> <span class="cd">Median change of the rent per sq ft from base_year to year (%)</span></li>
      <li><code>contracts_in_year</code> <span class="ty">integer</span> <span class="cd">Rental contracts of this type in these buildings that started in year</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-service-charges-vs-rents/releases/tag/v1.0.1">dubai-service-charges-vs-rents v1.0.1</a> · <a href="https://doi.org/10.5281/zenodo.25319439">DOI 10.5281/zenodo.25319439</a>. Licence: <a href="https://github.com/taza-ae/dubai-service-charges-vs-rents/blob/v1.0.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-service-charges-vs-rents.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-service-charges-vs-rents/releases/tag/v1.0.2">dubai-service-charges-vs-rents v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25319439">DOI 10.5281/zenodo.25319439</a>. Licence: <a href="https://github.com/taza-ae/dubai-service-charges-vs-rents/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-service-charges-vs-rents.</p>
    </details>
    <details class="t" data-table="service_charges_vs_rents_summary">
     <summary><code>service_charges_vs_rents_summary</code><span class="t-title">Service charges and rents, base year to now</span><span class="t-meta">21 rows · 19 columns · CC BY 4.0</span></summary>
@@ -332,7 +332,7 @@
      <li><code>charge_share_of_rent_base_pct</code> <span class="ty">number</span> <span class="cd">Median of the buildings&#x27; charge divided by rent in the base year (%)</span></li>
      <li><code>charge_share_of_rent_end_pct</code> <span class="ty">number</span> <span class="cd">Median of the buildings&#x27; charge divided by rent in 2026 (%)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-service-charges-vs-rents/releases/tag/v1.0.1">dubai-service-charges-vs-rents v1.0.1</a> · <a href="https://doi.org/10.5281/zenodo.25319439">DOI 10.5281/zenodo.25319439</a>. Licence: <a href="https://github.com/taza-ae/dubai-service-charges-vs-rents/blob/v1.0.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-service-charges-vs-rents.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-service-charges-vs-rents/releases/tag/v1.0.2">dubai-service-charges-vs-rents v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25319439">DOI 10.5281/zenodo.25319439</a>. Licence: <a href="https://github.com/taza-ae/dubai-service-charges-vs-rents/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-service-charges-vs-rents.</p>
    </details>
    <details class="t" data-table="golden_visa_line">
     <summary><code>golden_visa_line</code><span class="t-title">Sales just above and below AED 2 million</span><span class="t-meta">6 rows · 18 columns · CC BY 4.0</span></summary>
@@ -515,7 +515,7 @@
      <li><code>source_urls</code> <span class="ty">text</span> <span class="cd">Links to the official sources</span></li>
      <li><code>checked</code> <span class="ty">date</span> <span class="cd">Day we last read the source</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-property-rules/releases/tag/v1.0.2">dubai-property-rules v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25564694">DOI 10.5281/zenodo.25564694</a>. Licence: <a href="https://github.com/taza-ae/dubai-property-rules/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-property-rules/releases/tag/v1.0.3">dubai-property-rules v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25564694">DOI 10.5281/zenodo.25564694</a>. Licence: <a href="https://github.com/taza-ae/dubai-property-rules/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0.</p>
    </details>
    <details class="t" data-table="emirates_property_rules">
     <summary><code>emirates_property_rules</code><span class="t-title">Property rules of the seven emirates</span><span class="t-meta">74 rows · 18 columns · CC BY 4.0</span></summary>
@@ -612,7 +612,7 @@
      <li><code>kind</code> <span class="ty">text</span> <span class="cd">Strongest source: primary (law or official page), secondary (dated press article, for customs) or none</span></li>
      <li><code>checked</code> <span class="ty">date</span> <span class="cd">Date the sources were last read (YYYY-MM-DD)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-move-in-costs/releases/tag/v1.0.2">dubai-move-in-costs v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25564692">DOI 10.5281/zenodo.25564692</a>. Licence: <a href="https://github.com/taza-ae/dubai-move-in-costs/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-move-in-costs.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-move-in-costs/releases/tag/v1.0.3">dubai-move-in-costs v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25564692">DOI 10.5281/zenodo.25564692</a>. Licence: <a href="https://github.com/taza-ae/dubai-move-in-costs/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-move-in-costs.</p>
    </details>
    <details class="t" data-table="running_costs">
     <summary><code>running_costs</code><span class="t-title">Tariffs and fees of running a home</span><span class="t-meta">32 rows · 11 columns · CC BY 4.0</span></summary>
@@ -665,7 +665,7 @@
      <li><code>check_url</code> <span class="ty">text</span> <span class="cd">Link to the second outlet</span></li>
      <li><code>note</code> <span class="ty">text</span> <span class="cd">Conflicts between sources and weaker checks</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/uae-fuel-prices/releases/tag/v1.0.1">uae-fuel-prices v1.0.1</a> · <a href="https://doi.org/10.5281/zenodo.25319456">DOI 10.5281/zenodo.25319456</a>. Licence: <a href="https://github.com/taza-ae/uae-fuel-prices/blob/v1.0.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-fuel-prices.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/uae-fuel-prices/releases/tag/v1.0.2">uae-fuel-prices v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25319456">DOI 10.5281/zenodo.25319456</a>. Licence: <a href="https://github.com/taza-ae/uae-fuel-prices/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), uae-fuel-prices.</p>
    </details>
    <details class="t" data-table="property_law_timeline">
     <summary><code>property_law_timeline</code><span class="t-title">Dubai property laws since 2006</span><span class="t-meta">53 rows · 25 columns · CC BY 4.0</span></summary>
@@ -698,7 +698,7 @@
      <li><code>url_archive</code> <span class="ty">text</span> <span class="cd">A Wayback Machine copy of the portal page, where one exists</span></li>
      <li><code>note</code> <span class="ty">text</span> <span class="cd">What we could not settle or what to watch for</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-property-law-timeline/releases/tag/v1.0.1">dubai-property-law-timeline v1.0.1</a> · <a href="https://doi.org/10.5281/zenodo.25319327">DOI 10.5281/zenodo.25319327</a>. Licence: <a href="https://github.com/taza-ae/dubai-property-law-timeline/blob/v1.0.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-property-law-timeline, CC BY 4.0.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-property-law-timeline/releases/tag/v1.0.2">dubai-property-law-timeline v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25319327">DOI 10.5281/zenodo.25319327</a>. Licence: <a href="https://github.com/taza-ae/dubai-property-law-timeline/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-property-law-timeline, CC BY 4.0.</p>
    </details>
    <details class="t" data-table="property_glossary">
     <summary><code>property_glossary</code><span class="t-title">Property terms in English and Arabic</span><span class="t-meta">157 rows · 15 columns · CC BY 4.0</span></summary>
@@ -1177,7 +1177,7 @@
      <li><code>land_added_km2</code> <span class="ty">number</span> <span class="cd">Land minus the land of 1984, sq km; negative where water took land</span></li>
      <li><code>shoreline_source</code> <span class="ty">integer</span> <span class="cd">1 on the row whose satellite drew that year&#x27;s shoreline file</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-coastline/releases/tag/v1.1.0">dubai-coastline v1.1.0</a> · <a href="https://doi.org/10.5281/zenodo.25318874">DOI 10.5281/zenodo.25318874</a>. Licence: <a href="https://github.com/taza-ae/dubai-coastline/blob/v1.1.0/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-coastline. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-coastline/releases/tag/v1.1.1">dubai-coastline v1.1.1</a> · <a href="https://doi.org/10.5281/zenodo.25318874">DOI 10.5281/zenodo.25318874</a>. Licence: <a href="https://github.com/taza-ae/dubai-coastline/blob/v1.1.1/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-coastline. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="islands">
     <summary><code>islands</code><span class="t-title">Man-made islands and reclaimed shores</span><span class="t-meta">16 rows · 25 columns · CC BY 4.0</span></summary>
@@ -1246,7 +1246,7 @@
      <li><code>green_km2_3yr_mean</code> <span class="ty">number</span> <span class="cd">Centred three-year mean of green_km2; read this for trends (km²)</span></li>
      <li><code>note</code> <span class="ty">text</span> <span class="cd">Remarks on the year</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-from-space/releases/tag/v1.0.2">dubai-from-space v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25318870">DOI 10.5281/zenodo.25318870</a>. Licence: <a href="https://github.com/taza-ae/dubai-from-space/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-from-space/releases/tag/v1.0.3">dubai-from-space v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25318870">DOI 10.5281/zenodo.25318870</a>. Licence: <a href="https://github.com/taza-ae/dubai-from-space/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="built_by_epoch">
     <summary><code>built_by_epoch</code><span class="t-title">Built-up surface, 1975 to 2030</span><span class="t-meta">12 rows · 5 columns · CC BY 4.0</span></summary>
@@ -1259,7 +1259,7 @@
      <li><code>built_inside_2017_boundary_km2</code> <span class="ty">number</span> <span class="cd">The same inside the 2017 land boundary of the emirate, without later islands (km²)</span></li>
      <li><code>note</code> <span class="ty">text</span> <span class="cd">Remarks, such as the 1975 Jebel Ali excess</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-from-space/releases/tag/v1.0.2">dubai-from-space v1.0.2</a> · <a href="https://doi.org/10.5281/zenodo.25318870">DOI 10.5281/zenodo.25318870</a>. Licence: <a href="https://github.com/taza-ae/dubai-from-space/blob/v1.0.2/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-from-space/releases/tag/v1.0.3">dubai-from-space v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25318870">DOI 10.5281/zenodo.25318870</a>. Licence: <a href="https://github.com/taza-ae/dubai-from-space/blob/v1.0.3/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="climate_daily">
     <summary><code>climate_daily</code><span class="t-title">Weather of every day since 1940</span><span class="t-meta">126,980 rows · 25 columns · CC BY 4.0</span></summary>
@@ -1292,7 +1292,7 @@
      <li><code>cdd24</code> <span class="ty">number</span> <span class="cd">Base 24 °C: max(0, tmean_c − 24)</span></li>
      <li><code>cdd_eurostat</code> <span class="ty">number</span> <span class="cd">tmean_c − 21 if tmean_c &gt; 24, else 0</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.4">dubai-climate v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.5">dubai-climate v1.0.5</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.5/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="climate_monthly">
     <summary><code>climate_monthly</code><span class="t-title">Climate by month since 1940</span><span class="t-meta">4,172 rows · 37 columns · CC BY 4.0</span></summary>
@@ -1337,7 +1337,7 @@
      <li><code>sea_temp_c</code> <span class="ty">number</span> <span class="cd">Mean sea surface temperature at 25.25° N 55.00° E, °C, from three samples (the 5th, 15th and 25th at 12:00 UTC)</span></li>
      <li><code>sea_temp_samples</code> <span class="ty">integer</span> <span class="cd">Number of sea temperature samples in the month (3, fewer only in the last month)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.4">dubai-climate v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.5">dubai-climate v1.0.5</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.5/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="climate_yearly">
     <summary><code>climate_yearly</code><span class="t-title">Climate by year since 1940</span><span class="t-meta">344 rows · 37 columns · CC BY 4.0</span></summary>
@@ -1382,7 +1382,7 @@
      <li><code>sea_temp_months</code> <span class="ty">integer</span> <span class="cd">Months with a sea temperature (12)</span></li>
      <li><code>complete</code> <span class="ty">integer</span> <span class="cd">1 if every day of the month is present, else 0 (the last month is complete; January 1940 lacks its first day)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.4">dubai-climate v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.5">dubai-climate v1.0.5</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.5/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="climate_normals">
     <summary><code>climate_normals</code><span class="t-title">Climate normals by month</span><span class="t-meta">48 rows · 29 columns · CC BY 4.0</span></summary>
@@ -1419,7 +1419,7 @@
      <li><code>precip_mm_1991_2020</code> <span class="ty">number</span> <span class="cd">Total precipitation, mm; mean over 1991-2020</span></li>
      <li><code>precip_mm_last10</code> <span class="ty">number</span> <span class="cd">Total precipitation, mm; mean over the last ten complete years</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.4">dubai-climate v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.5">dubai-climate v1.0.5</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.5/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="climate_decades">
     <summary><code>climate_decades</code><span class="t-title">Climate by decade</span><span class="t-meta">36 rows · 15 columns · CC BY 4.0</span></summary>
@@ -1442,7 +1442,7 @@
      <li><code>cdd24</code> <span class="ty">number</span> <span class="cd">Cooling degree days, base 24 °C</span></li>
      <li><code>sea_temp_mean_c</code> <span class="ty">number</span> <span class="cd">Mean yearly sea temperature, °C</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.4">dubai-climate v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.4/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-climate/releases/tag/v1.0.5">dubai-climate v1.0.5</a> · <a href="https://doi.org/10.5281/zenodo.25318298">DOI 10.5281/zenodo.25318298</a>. Licence: <a href="https://github.com/taza-ae/dubai-climate/blob/v1.0.5/LICENSE.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0..</p>
    </details>
    <details class="t" data-table="sun_daily">
     <summary><code>sun_daily</code><span class="t-title">Sunrise, sunset and day length, every day</span><span class="t-meta">365 rows · 8 columns · CC BY 4.0</span></summary>
@@ -1458,7 +1458,7 @@
      <li><code>sunset_azimuth</code> <span class="ty">number</span> <span class="cd">Where the sun sets (270 = due west) (degrees)</span></li>
      <li><code>noon_altitude</code> <span class="ty">number</span> <span class="cd">Height of the sun above the horizon at solar noon (degrees)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-sunlight/releases/tag/v1.0.3">dubai-sunlight v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25564696">DOI 10.5281/zenodo.25564696</a>. Licence: <a href="https://github.com/taza-ae/dubai-sunlight/blob/v1.0.3/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-sunlight.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-sunlight/releases/tag/v1.0.4">dubai-sunlight v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25564696">DOI 10.5281/zenodo.25564696</a>. Licence: <a href="https://github.com/taza-ae/dubai-sunlight/blob/v1.0.4/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-sunlight.</p>
    </details>
    <details class="t" data-table="wall_sun_monthly">
     <summary><code>wall_sun_monthly</code><span class="t-title">Sun on a wall, by direction and month</span><span class="t-meta">192 rows · 10 columns · CC BY 4.0</span></summary>
@@ -1476,7 +1476,7 @@
      <li><code>clear_sky_kwh_m2_after_3pm</code> <span class="ty">number</span> <span class="cd">Energy on the wall from 15:00 to sunset (kWh/m²)</span></li>
      <li><code>peak_w_m2</code> <span class="ty">integer</span> <span class="cd">Highest minute value in the month (W/m²)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-sunlight/releases/tag/v1.0.3">dubai-sunlight v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25564696">DOI 10.5281/zenodo.25564696</a>. Licence: <a href="https://github.com/taza-ae/dubai-sunlight/blob/v1.0.3/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-sunlight.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-sunlight/releases/tag/v1.0.4">dubai-sunlight v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25564696">DOI 10.5281/zenodo.25564696</a>. Licence: <a href="https://github.com/taza-ae/dubai-sunlight/blob/v1.0.4/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-sunlight.</p>
    </details>
    <details class="t" data-table="sky_monthly">
     <summary><code>sky_monthly</code><span class="t-title">Clear-sky sun energy, by month</span><span class="t-meta">12 rows · 8 columns · CC BY 4.0</span></summary>
@@ -1492,7 +1492,7 @@
      <li><code>dni_kwh_m2_day</code> <span class="ty">number</span> <span class="cd">Modelled cloudless direct sun on a surface square to the sun, per day (kWh/m²)</span></li>
      <li><code>dhi_kwh_m2_day</code> <span class="ty">number</span> <span class="cd">Modelled cloudless sky light on flat ground, per day (kWh/m²)</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-sunlight/releases/tag/v1.0.3">dubai-sunlight v1.0.3</a> · <a href="https://doi.org/10.5281/zenodo.25564696">DOI 10.5281/zenodo.25564696</a>. Licence: <a href="https://github.com/taza-ae/dubai-sunlight/blob/v1.0.3/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-sunlight.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-sunlight/releases/tag/v1.0.4">dubai-sunlight v1.0.4</a> · <a href="https://doi.org/10.5281/zenodo.25564696">DOI 10.5281/zenodo.25564696</a>. Licence: <a href="https://github.com/taza-ae/dubai-sunlight/blob/v1.0.4/LICENSE-DATA.md">CC BY 4.0</a>. Source: Taza (https://taza.ae), dubai-sunlight.</p>
    </details>
    <details class="t" data-table="air_by_calendar_month">
     <summary><code>air_by_calendar_month</code><span class="t-title">Haze, dust and fine particles in an average year</span><span class="t-meta">12 rows · 14 columns · CC BY 4.0</span></summary>
@@ -1668,7 +1668,7 @@
      <li><code>master_community_ar</code> <span class="ty">text</span> <span class="cd">Arabic name of that master community</span></li>
      <li><code>seen_in</code> <span class="ty">text</span> <span class="cd">Registers in which the area id appears, separated by ;</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-area-names/releases/tag/v1.1.1">dubai-area-names v1.1.1</a> · <a href="https://doi.org/10.5281/zenodo.25318857">DOI 10.5281/zenodo.25318857</a>. Licence: <a href="https://github.com/taza-ae/dubai-area-names/blob/v1.1.1/LICENSE.md">CC BY 4.0 and Dubai Open Data Licence</a>. Source: Taza (https://taza.ae), dubai-area-names.</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-area-names/releases/tag/v1.1.2">dubai-area-names v1.1.2</a> · <a href="https://doi.org/10.5281/zenodo.25318857">DOI 10.5281/zenodo.25318857</a>. Licence: <a href="https://github.com/taza-ae/dubai-area-names/blob/v1.1.2/LICENSE.md">CC BY 4.0 and Dubai Open Data Licence</a>. Source: Taza (https://taza.ae), dubai-area-names.</p>
    </details>
    <details class="t" data-table="dld_codes">
     <summary><code>dld_codes</code><span class="t-title">Code lists of the Dubai Land Department files</span><span class="t-meta">618 rows · 4 columns · Dubai Open Data Licence</span></summary>
@@ -1680,7 +1680,7 @@
      <li><code>name_en</code> <span class="ty">text</span> <span class="cd">English label exactly as published</span></li>
      <li><code>name_ar</code> <span class="ty">text</span> <span class="cd">Arabic label exactly as published</span></li>
     </ul>
-    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-property-codes/releases/tag/v1.1.1">dubai-property-codes v1.1.1</a> · <a href="https://doi.org/10.5281/zenodo.25319159">DOI 10.5281/zenodo.25319159</a>. Licence: <a href="https://github.com/taza-ae/dubai-property-codes/blob/v1.1.1/LICENSE.md">Dubai Open Data Licence</a>. Source: Dubai Land Department open data (https://data.dubai/), arranged by Taza (https://taza.ae), dubai-property-codes. Dubai Open Data Licence..</p>
+    <p class="t-src">From <a href="https://github.com/taza-ae/dubai-property-codes/releases/tag/v1.1.2">dubai-property-codes v1.1.2</a> · <a href="https://doi.org/10.5281/zenodo.25319159">DOI 10.5281/zenodo.25319159</a>. Licence: <a href="https://github.com/taza-ae/dubai-property-codes/blob/v1.1.2/LICENSE.md">Dubai Open Data Licence</a>. Source: Dubai Land Department open data (https://data.dubai/), arranged by Taza (https://taza.ae), dubai-property-codes. Dubai Open Data Licence..</p>
    </details>
    <details class="t" data-table="open_data_catalog">
     <summary><code>open_data_catalog</code><span class="t-title">Datasets of the Dubai Data portal</span><span class="t-meta">645 rows · 22 columns · CC BY 4.0 and Dubai Open Data Licence</span></summary>
