@@ -6,6 +6,7 @@
   "sql": "-- The ten busiest Dubai Metro stations of 2025, with 2019 and 2022 beside them.\n-- A trip is counted at the station where the card was tapped in or out.\nSELECT station_name,\n       max(avg_daily_trips) FILTER (WHERE year = 2019) AS trips_a_day_2019,\n       max(avg_daily_trips) FILTER (WHERE year = 2022) AS trips_a_day_2022,\n       max(avg_daily_trips) FILTER (WHERE year = 2025) AS trips_a_day_2025\nFROM metro_ridership_annual\nWHERE mode = 'metro'\nGROUP BY station_name\nORDER BY trips_a_day_2025 DESC NULLS LAST\nLIMIT 10;",
   "chart": {"type": "hbar", "x": "station_name", "y": ["trips_a_day_2025"], "label": "Average trips a day, 2025"},
   "says": "BurJuman is the busiest station: 66,087 trips a day in 2025, up from 34,975 in 2019.",
+  "short": "BurJuman: 66,087 trips a day in 2025, up from 34,975 in 2019",
   "checks": [
    {"what": "busiest station of 2025", "sql": "SELECT station_name FROM result ORDER BY trips_a_day_2025 DESC LIMIT 1", "equals": "BurJuman"},
    {"what": "BurJuman, trips a day in 2025", "sql": "SELECT trips_a_day_2025 FROM result WHERE station_name = 'BurJuman'", "equals": 66087},
@@ -25,6 +26,7 @@
   "sql": "-- Rental yield of apartments before and after the service charge:\n-- 26 areas, and the whole city as one more row.\nSELECT area, gross_yield_pct, net_yield_pct, service_charge_drag_points, buildings\nFROM rental_yields_areas\nUNION ALL\nSELECT 'All of Dubai', gross_yield_pct, net_yield_pct, service_charge_drag_points, buildings\nFROM rental_yields_city\nWHERE scope = 'all sizes'\nORDER BY net_yield_pct DESC;",
   "chart": {"type": "hbar", "x": "area", "y": ["net_yield_pct"], "label": "Net yield, % a year"},
   "says": "Across the city the yield is 7.05% before the service charge and 5.85% after it. Dubai Silicon Oasis is highest after the charge, at 7.01%.",
+  "short": "City: 7.05% before the charge, 5.85% after. Dubai Silicon Oasis is highest after it, 7.01%",
   "checks": [
    {"what": "city yield before the charge", "sql": "SELECT gross_yield_pct FROM result WHERE area = 'All of Dubai'", "equals": 7.05},
    {"what": "city yield after the charge", "sql": "SELECT net_yield_pct FROM result WHERE area = 'All of Dubai'", "equals": 5.85},
@@ -41,97 +43,62 @@
   "shown": ["Dubai Silicon Oasis", "7.01", "All of Dubai", "7.05", "5.85", "Palm Jumeirah", "3.92"]
  },
  {
-  "id": "petrol-prices",
-  "title": "How has the price of petrol moved since 2015?",
-  "blurb": "The UAE pump price of each fuel, month by month, since prices were freed in August 2015.",
-  "sql": "-- UAE pump prices in AED a litre, set every month since August 2015.\nSELECT month, super98, special95, eplus91, diesel\nFROM fuel_prices\nORDER BY month;",
-  "chart": {"type": "line", "x": "month", "y": ["super98", "special95", "eplus91", "diesel"], "label": "AED a litre"},
-  "says": "Super 98 was highest in July 2022, at AED 4.63 a litre, and lowest in March 2016, at AED 1.47.",
+  "id": "base-rate",
+  "title": "How far has the UAE Base Rate moved?",
+  "blurb": "The Central Bank of the UAE's Base Rate at the end of every month since it was introduced in July 2020.",
+  "sql": "-- The Central Bank's Base Rate at the end of each month.\n-- ASOF JOIN takes the last change on or before that day.\nWITH months AS (\n  SELECT last_day(CAST(d AS DATE)) AS month_end\n  FROM generate_series(DATE '2020-07-01', (SELECT max(effective_date) FROM uae_base_rate), INTERVAL 1 MONTH) AS t(d)\n)\nSELECT strftime(m.month_end, '%Y-%m') AS month, b.rate_pct AS base_rate_pct\nFROM months m\nASOF JOIN uae_base_rate b ON m.month_end >= b.effective_date\nORDER BY month;",
+  "chart": {"type": "line", "x": "month", "y": ["base_rate_pct"], "label": "Base Rate, % a year"},
+  "says": "Between March 2022 and July 2023 the Base Rate rose 11 times, from 0.15% to 5.40%.",
+  "short": "Up 11 times between March 2022 and July 2023, from 0.15% to 5.40%",
   "checks": [
-   {"what": "month of the highest Super 98 price", "sql": "SELECT month FROM result ORDER BY super98 DESC LIMIT 1", "equals": "2022-07"},
-   {"what": "highest Super 98 price", "sql": "SELECT max(super98) FROM result", "equals": 4.63},
-   {"what": "month of the lowest Super 98 price", "sql": "SELECT month FROM result ORDER BY super98 LIMIT 1", "equals": "2016-03"},
-   {"what": "lowest Super 98 price", "sql": "SELECT min(super98) FROM result", "equals": 1.47},
-   {"what": "first month", "sql": "SELECT min(month) FROM result", "equals": "2015-08"}
+   {"what": "before the first rise, %", "sql": "SELECT base_rate_pct FROM result WHERE month = '2022-02'", "equals": 0.15},
+   {"what": "highest rate, %", "sql": "SELECT max(base_rate_pct) FROM result", "equals": 5.4},
+   {"what": "first month at the highest rate", "sql": "SELECT min(month) FROM result WHERE base_rate_pct = 5.4", "equals": "2023-07"},
+   {"what": "first month", "sql": "SELECT min(month) FROM result", "equals": "2020-07"}
   ],
   "quotes": [
-   {"source": "uae-fuel-prices", "file": "README.md", "text": "Super 98 was highest in **July 2022**, at AED 4.63 a litre"},
-   {"source": "uae-fuel-prices", "file": "README.md", "text": "2016, at AED 1.47."}
+   {"source": "uae-eibor", "file": "FACTS.md", "text": "the Base Rate rose 11 times, from 0.15% to 5.40%"}
   ],
-  "shown": ["2022-07", "4.63", "2016-03", "1.47"]
+  "shown": ["2022-02", "0.15", "2023-07", "5.4"]
  },
  {
-  "id": "land-added-to-the-coast",
-  "title": "How much land has Dubai added to its coast?",
-  "blurb": "Net land added along the whole coast since 1984, measured on Landsat pictures, with the two largest projects beside the total.",
-  "sql": "-- Net land added to the coast since 1984, in km², measured on Landsat pictures.\n-- 'all' is the whole coast; the other two are the largest single projects.\nSELECT year,\n       max(land_added_km2) FILTER (WHERE zone = 'all') AS whole_coast_km2,\n       max(land_added_km2) FILTER (WHERE zone = 'palm-jebel-ali') AS palm_jebel_ali_km2,\n       max(land_added_km2) FILTER (WHERE zone = 'dubai-islands') AS dubai_islands_km2\nFROM coastline_land_added\nWHERE source = 'Landsat'\nGROUP BY year\nORDER BY year;",
-  "chart": {"type": "line", "x": "year", "y": ["whole_coast_km2", "palm_jebel_ali_km2", "dubai_islands_km2"], "label": "km² added since 1984"},
-  "says": "About 80 km² of land was added along the whole coast between 1984 and 2026, measured on Landsat pictures.",
+  "id": "one-point-on-a-home-loan",
+  "title": "What does one point on the rate add to a home loan?",
+  "blurb": "The monthly payment of a loan of AED 1,000,000 at 5% and at 6%, for terms of 10 to 25 years.",
+  "sql": "-- A loan of AED 1,000,000: the monthly payment at 5% and at 6%, by term.\nSELECT term_years || ' years' AS term,\n       payment_aed AS payment_at_5_pct,\n       payment_one_point_higher_aed AS payment_at_6_pct,\n       difference_aed,\n       difference_pct\nFROM loan_payment_by_rate\nWHERE rate_pct = 5\nORDER BY term_years;",
+  "chart": {"type": "bar", "x": "term", "y": ["payment_at_5_pct", "payment_at_6_pct"], "label": "AED a month, loan of AED 1,000,000"},
+  "says": "Over 25 years the move from 5% to 6% raises the payment from AED 5,845.90 to AED 6,443.01 a month: AED 597.11 more, 10.2%.",
+  "short": "AED 597 a month on AED 1,000,000 over 25 years, from 5% to 6%: 10.2% more",
   "checks": [
-   {"what": "whole coast, km² added by 2026", "sql": "SELECT whole_coast_km2 FROM result WHERE year = 2026", "equals": 80.03},
-   {"what": "the same, rounded as the source states it", "sql": "SELECT round(whole_coast_km2) FROM result WHERE year = 2026", "equals": 80},
-   {"what": "whole coast in the first year", "sql": "SELECT whole_coast_km2 FROM result WHERE year = 1984", "equals": 0},
-   {"what": "Palm Jebel Ali, km² added by 2026", "sql": "SELECT palm_jebel_ali_km2 FROM result WHERE year = 2026", "equals": 17.47},
-   {"what": "Dubai Islands, km² added by 2026", "sql": "SELECT dubai_islands_km2 FROM result WHERE year = 2026", "equals": 15.4}
+   {"what": "payment at 5% over 25 years", "sql": "SELECT payment_at_5_pct FROM result WHERE term = '25 years'", "equals": 5845.9},
+   {"what": "payment at 6% over 25 years", "sql": "SELECT payment_at_6_pct FROM result WHERE term = '25 years'", "equals": 6443.01},
+   {"what": "difference, AED", "sql": "SELECT difference_aed FROM result WHERE term = '25 years'", "equals": 597.11},
+   {"what": "difference, %", "sql": "SELECT round(difference_pct, 1) FROM result WHERE term = '25 years'", "equals": 10.2},
+   {"what": "rows", "sql": "SELECT count(*) FROM result", "equals": 4}
   ],
   "quotes": [
-   {"source": "dubai-coastline", "file": "README.md", "text": "About **80 km²** net along the whole coast between 1984 and 2026, measured on Landsat pictures"}
+   {"source": "uae-eibor", "file": "FACTS.md", "text": "from AED 5,845.90 to AED 6,443.01: **AED 597.11 more a month, 10.2%**"}
   ],
-  "shown": ["2026", "80.03", "17.47", "15.4"]
+  "shown": ["25 years", "5,845.9", "6,443.01", "597.11"]
  },
  {
-  "id": "residents-and-new-buildings",
-  "title": "Are new buildings keeping up with new residents?",
-  "blurb": "Residents and permits for new buildings, both set to 100 in 2018 so that they share one scale.",
-  "sql": "-- Residents and permits for new buildings, each as an index: 2018 = 100.\n-- Two tables from one repository, joined on the year.\nSELECT p.year,\n       p.population AS residents,\n       b.new_building_permits,\n       round(100.0 * p.population / first_value(p.population) OVER w, 1) AS residents_index,\n       round(100.0 * b.new_building_permits / first_value(b.new_building_permits) OVER w, 1) AS new_building_permits_index\nFROM population_totals p\nJOIN building_permits_by_year b USING (year)\nWINDOW w AS (ORDER BY p.year)\nORDER BY p.year;",
-  "chart": {"type": "line", "x": "year", "y": ["residents_index", "new_building_permits_index"], "label": "Index, 2018 = 100"},
-  "says": "Dubai grew from 3,192,275 residents at the end of 2018 to 4,580,300 at the end of 2025: 43% more.",
+  "id": "school-fees-by-curriculum",
+  "title": "What does a private school cost, by curriculum?",
+  "blurb": "A year of tuition at Dubai's private schools in 2024/25: the middle school and the middle half, by curriculum.",
+  "sql": "-- Tuition for a year at Dubai's private schools, AED, school year 2024/25.\n-- Each school counts once, with the average of its grades.\nSELECT curriculum, schools, fee_p25, fee_median, fee_p75, students\nFROM school_fees_by_curriculum\nWHERE school_year = '2024-25'\nORDER BY fee_median DESC;",
+  "chart": {"type": "hbar", "x": "curriculum", "y": ["fee_median"], "label": "AED a year, the middle school"},
+  "says": "In 2024/25 the middle school charged AED 76,596 a year for the IB, 48,607 for the UK curriculum, 34,339 American and 12,888 Indian.",
+  "short": "The middle school in 2024/25: AED 76,596 a year for the IB, 48,607 UK, 34,339 American, 12,888 Indian",
   "checks": [
-   {"what": "residents at the end of 2018", "sql": "SELECT residents FROM result WHERE year = 2018", "equals": 3192275},
-   {"what": "residents at the end of 2025", "sql": "SELECT residents FROM result WHERE year = 2025", "equals": 4580300},
-   {"what": "growth of residents, %", "sql": "SELECT round(100.0 * max(residents) FILTER (WHERE year = 2025) / max(residents) FILTER (WHERE year = 2018) - 100) FROM result", "equals": 43},
-   {"what": "permits for new buildings in 2025", "sql": "SELECT new_building_permits FROM result WHERE year = 2025", "equals": 4717},
-   {"what": "rows", "sql": "SELECT count(*) FROM result", "equals": 8}
+   {"what": "IB, median AED a year", "sql": "SELECT fee_median FROM result WHERE curriculum = 'IB'", "equals": 76596},
+   {"what": "UK, median AED a year", "sql": "SELECT fee_median FROM result WHERE curriculum = 'UK'", "equals": 48607},
+   {"what": "American, median AED a year", "sql": "SELECT fee_median FROM result WHERE curriculum = 'American'", "equals": 34339},
+   {"what": "Indian, median AED a year", "sql": "SELECT fee_median FROM result WHERE curriculum = 'Indian'", "equals": 12888}
   ],
   "quotes": [
-   {"source": "dubai-growth", "file": "README.md", "text": "Dubai grew from **3,192,275** residents at the end of 2018 to **4,580,300** at the end of 2025: **+43%**"}
+   {"source": "dubai-school-fees", "file": "FACTS.md", "text": "IB AED 76,596, UK AED 48,607, French AED 49,834, American AED 34,339, Indian AED 12,888"}
   ],
-  "shown": ["3,192,275", "4,580,300", "143.5", "4,717"]
- },
- {
-  "id": "hot-nights",
-  "title": "How many nights a year stay above 30 °C?",
-  "blurb": "Nights on the coast whose lowest temperature was 30 °C or more, counted for every year from 1940 out of 126,980 daily records.",
-  "sql": "-- Nights that never cooled below 30 °C on Dubai's coast, by year.\n-- This one counts them from the daily table: 31,745 days at the coast point.\nSELECT year(date) AS year,\n       count(*) FILTER (WHERE tmin_c >= 30) AS nights_at_30c_or_more\nFROM climate_daily\nWHERE point = 'coast' AND year(date) <= 2025\nGROUP BY 1\nORDER BY 1;",
-  "chart": {"type": "line", "x": "year", "y": ["nights_at_30c_or_more"], "label": "Nights a year at 30 °C or more"},
-  "says": "Such nights averaged 39 a year in 1980–1989 and 89 a year in 2016–2025.",
-  "checks": [
-   {"what": "average a year in 1980–1989", "sql": "SELECT round(avg(nights_at_30c_or_more)) FROM result WHERE year BETWEEN 1980 AND 1989", "equals": 39},
-   {"what": "average a year in 2016–2025", "sql": "SELECT round(avg(nights_at_30c_or_more)) FROM result WHERE year BETWEEN 2016 AND 2025", "equals": 89},
-   {"what": "years", "sql": "SELECT count(*) FROM result", "equals": 86}
-  ],
-  "quotes": [
-   {"source": "dubai-climate", "file": "FACTS.md", "text": "nights that stay at or above 30 °C averaged 39 a year in 1980-1989 and 89 a year in 2016-2025"}
-  ],
-  "shown": ["1940", "2025"]
- },
- {
-  "id": "service-charges-and-rents",
-  "title": "Did service charges rise faster than rents?",
-  "blurb": "The median service charge and the median rent on new leases in the same 256 apartment buildings, as change since 2019.",
-  "sql": "-- The same 256 apartment buildings, followed from 2019:\n-- change of the median service charge and of the median rent on new leases, %.\nSELECT year, charge_change_pct, rent_change_pct, buildings\nFROM service_charges_vs_rents\nWHERE base_year = 2019 AND contract_type = 'new'\nORDER BY year;",
-  "chart": {"type": "line", "x": "year", "y": ["charge_change_pct", "rent_change_pct"], "label": "Change since 2019, %"},
-  "says": "From 2019 to 2026 the median service charge in the same 256 buildings rose 16.0%, and the median rent on new leases rose 33.1%.",
-  "checks": [
-   {"what": "service charge, change to 2026, %", "sql": "SELECT charge_change_pct FROM result WHERE year = 2026", "equals": 16.0},
-   {"what": "rent on new leases, change to 2026, %", "sql": "SELECT rent_change_pct FROM result WHERE year = 2026", "equals": 33.1},
-   {"what": "buildings followed", "sql": "SELECT min(buildings) FROM result", "equals": 256},
-   {"what": "rows", "sql": "SELECT count(*) FROM result", "equals": 8}
-  ],
-  "quotes": [
-   {"source": "dubai-service-charges-vs-rents", "file": "FACTS.md", "text": "the median service charge in the same 256 Dubai apartment buildings rose 16.0%, and the median rent on new leases rose 33.1%"}
-  ],
-  "shown": ["2026", "16", "33.1", "256"]
+  "shown": ["IB", "76,596", "48,607", "34,339", "12,888"]
  },
  {
   "id": "rent-by-size",
@@ -140,6 +107,7 @@
   "sql": "-- Yearly rent of new flat leases, AED: the lower quarter, the middle and the upper quarter.\nSELECT size, contracts, p25_aed_year, median_aed_year, p75_aed_year, median_aed_month\nFROM city_rents\nORDER BY median_aed_year;",
   "chart": {"type": "bar", "x": "size", "y": ["p25_aed_year", "median_aed_year", "p75_aed_year"], "label": "AED a year"},
   "says": "The median new lease was AED 44,000 a year for a studio, 65,000 for one bedroom, 90,000 for two and 148,000 for three.",
+  "short": "Median new lease: AED 44,000 a year for a studio, 65,000 one bedroom, 90,000 two, 148,000 three",
   "checks": [
    {"what": "studio, median AED a year", "sql": "SELECT median_aed_year FROM result WHERE size = 'studio'", "equals": 44000},
    {"what": "one bedroom, median AED a year", "sql": "SELECT median_aed_year FROM result WHERE size = '1br'", "equals": 65000},
@@ -154,12 +122,168 @@
   "shown": ["1br", "65,000", "44,000", "90,000", "148,000", "99,152"]
  },
  {
+  "id": "petrol-prices",
+  "title": "How has the price of petrol moved since 2015?",
+  "blurb": "The UAE pump price of each fuel, month by month, since prices were freed in August 2015.",
+  "sql": "-- UAE pump prices in AED a litre, set every month since August 2015.\nSELECT month, super98, special95, eplus91, diesel\nFROM fuel_prices\nORDER BY month;",
+  "chart": {"type": "line", "x": "month", "y": ["super98", "special95", "eplus91", "diesel"], "label": "AED a litre"},
+  "says": "Super 98 was highest in July 2022, at AED 4.63 a litre, and lowest in March 2016, at AED 1.47.",
+  "short": "Super 98 peaked at AED 4.63 a litre in July 2022; its low was 1.47 in March 2016",
+  "checks": [
+   {"what": "month of the highest Super 98 price", "sql": "SELECT month FROM result ORDER BY super98 DESC LIMIT 1", "equals": "2022-07"},
+   {"what": "highest Super 98 price", "sql": "SELECT max(super98) FROM result", "equals": 4.63},
+   {"what": "month of the lowest Super 98 price", "sql": "SELECT month FROM result ORDER BY super98 LIMIT 1", "equals": "2016-03"},
+   {"what": "lowest Super 98 price", "sql": "SELECT min(super98) FROM result", "equals": 1.47},
+   {"what": "first month", "sql": "SELECT min(month) FROM result", "equals": "2015-08"}
+  ],
+  "quotes": [
+   {"source": "uae-fuel-prices", "file": "README.md", "text": "Super 98 was highest in **July 2022**, at AED 4.63 a litre"},
+   {"source": "uae-fuel-prices", "file": "README.md", "text": "2016, at AED 1.47."}
+  ],
+  "shown": ["2022-07", "4.63", "2016-03", "1.47"]
+ },
+ {
+  "id": "utility-bill-by-emirate",
+  "title": "What does the same flat's utility bill cost in each emirate?",
+  "blurb": "Electricity, water, VAT and sewerage of one flat for an expatriate: 1,500 kWh and 20 m³ in a month, on each emirate's tariff.",
+  "sql": "-- One flat, 1,500 kWh and 20 m³ of water in a month, an expatriate's bill in AED.\n-- Fees charged on the rent are in the table too, in fee_on_rent_aed; here they are left out.\nSELECT emirate, electricity_aed, water_aed, vat_aed, sewerage_aed,\n       round(utility_total_aed + sewerage_aed) AS bill_aed\nFROM utility_bills_compared\nWHERE kwh = 1500 AND water_m3 = 20 AND customer = 'expatriate'\nORDER BY bill_aed DESC;",
+  "chart": {"type": "hbar", "x": "emirate", "y": ["bill_aed"], "label": "AED a month, fuel surcharge and VAT included"},
+  "says": "The same flat costs an expatriate AED 730 a month in Dubai, 708 in Sharjah, 603 in the four northern emirates and 592 in Abu Dhabi.",
+  "short": "For an expatriate, 1,500 kWh and 20 m³: AED 730 a month in Dubai, 708 in Sharjah, 603 in the northern emirates, 592 in Abu Dhabi",
+  "checks": [
+   {"what": "Dubai, AED a month", "sql": "SELECT bill_aed FROM result WHERE emirate = 'Dubai'", "equals": 730},
+   {"what": "Sharjah, AED a month", "sql": "SELECT bill_aed FROM result WHERE emirate = 'Sharjah'", "equals": 708},
+   {"what": "Abu Dhabi, AED a month", "sql": "SELECT bill_aed FROM result WHERE emirate = 'Abu Dhabi'", "equals": 592},
+   {"what": "northern emirates, AED a month", "sql": "SELECT bill_aed FROM result WHERE emirate LIKE 'Ajman%'", "equals": 603}
+  ],
+  "quotes": [
+   {"source": "uae-utility-tariffs", "file": "README.md", "text": "| Dubai | expatriate | 435.00 | 176.00 | 30.55 | 87.99 | **729.54** |"},
+   {"source": "uae-utility-tariffs", "file": "README.md", "text": "| Abu Dhabi | expatriate | 435.30 | 156.80 | 0.00 | 0.00 | **592.10** |"}
+  ],
+  "shown": ["Dubai", "730", "708", "603", "592"]
+ },
+ {
+  "id": "land-added-to-the-coast",
+  "title": "How much land has Dubai added to its coast?",
+  "blurb": "Net land added along the whole coast since 1984, measured on Landsat pictures, with the two largest projects beside the total.",
+  "sql": "-- Net land added to the coast since 1984, in km², measured on Landsat pictures.\n-- 'all' is the whole coast; the other two are the largest single projects.\nSELECT year,\n       max(land_added_km2) FILTER (WHERE zone = 'all') AS whole_coast_km2,\n       max(land_added_km2) FILTER (WHERE zone = 'palm-jebel-ali') AS palm_jebel_ali_km2,\n       max(land_added_km2) FILTER (WHERE zone = 'dubai-islands') AS dubai_islands_km2\nFROM coastline_land_added\nWHERE source = 'Landsat'\nGROUP BY year\nORDER BY year;",
+  "chart": {"type": "line", "x": "year", "y": ["whole_coast_km2", "palm_jebel_ali_km2", "dubai_islands_km2"], "label": "km² added since 1984"},
+  "says": "About 80 km² of land was added along the whole coast between 1984 and 2026, measured on Landsat pictures.",
+  "short": "About 80 km² between 1984 and 2026, measured on Landsat pictures",
+  "checks": [
+   {"what": "whole coast, km² added by 2026", "sql": "SELECT whole_coast_km2 FROM result WHERE year = 2026", "equals": 80.03},
+   {"what": "the same, rounded as the source states it", "sql": "SELECT round(whole_coast_km2) FROM result WHERE year = 2026", "equals": 80},
+   {"what": "whole coast in the first year", "sql": "SELECT whole_coast_km2 FROM result WHERE year = 1984", "equals": 0},
+   {"what": "Palm Jebel Ali, km² added by 2026", "sql": "SELECT palm_jebel_ali_km2 FROM result WHERE year = 2026", "equals": 17.47},
+   {"what": "Dubai Islands, km² added by 2026", "sql": "SELECT dubai_islands_km2 FROM result WHERE year = 2026", "equals": 15.4}
+  ],
+  "quotes": [
+   {"source": "dubai-coastline", "file": "README.md", "text": "About **80 km²** net along the whole coast between 1984 and 2026, measured on Landsat pictures"}
+  ],
+  "shown": ["2026", "80.03", "17.47", "15.4"]
+ },
+ {
+  "id": "light-at-night",
+  "title": "How much brighter is Dubai at night?",
+  "blurb": "The light a satellite measures over Dubai's land each year, split by when the ground was built up.",
+  "sql": "-- Light over Dubai's land seen by the VIIRS satellite sensor, by year,\n-- in nW/cm²/sr × km²; 2012 is left out because it starts in April.\nSELECT year,\n       sum_of_lights AS all_light,\n       sum_built_by_2000 AS built_up_by_2000,\n       sum_built_2000_2020 AS built_up_2000_to_2020,\n       round(100.0 * sum_of_lights / first_value(sum_of_lights) OVER (ORDER BY year) - 100) AS change_since_2013_pct\nFROM night_lights_by_year\nWHERE year >= 2013\nORDER BY year;",
+  "chart": {"type": "line", "x": "year", "y": ["all_light", "built_up_by_2000", "built_up_2000_to_2020"], "label": "Light measured from space"},
+  "says": "The light measured over Dubai's land grew by 67% between 2013 and 2024.",
+  "short": "67% more light over Dubai's land in 2024 than in 2013",
+  "checks": [
+   {"what": "light in 2013", "sql": "SELECT all_light FROM result WHERE year = 2013", "equals": 58200},
+   {"what": "light in 2024", "sql": "SELECT all_light FROM result WHERE year = 2024", "equals": 96986},
+   {"what": "change to 2024, %", "sql": "SELECT change_since_2013_pct FROM result WHERE year = 2024", "equals": 67}
+  ],
+  "quotes": [
+   {"source": "dubai-night-lights", "file": "FACTS.md", "text": "grew by 67% between 2013 and 2024, from 58,200 to 96,986"}
+  ],
+  "shown": ["2013", "58,200", "2024", "96,986", "67"]
+ },
+ {
+  "id": "haziest-months",
+  "title": "Which months are the haziest?",
+  "blurb": "The average year over Dubai: days of haze seen from space, days with dust reported at the airport, and PM2.5 at the ground monitor.",
+  "sql": "-- The average year over Dubai, month by month, from three sources:\n-- haze measured from space, dust reported at the airport, PM2.5 at one ground monitor.\nSELECT strftime(make_date(2025, month, 1), '%b') AS month,\n       round(aod_hazy_days) AS hazy_days,\n       round(airport_dust_days) AS airport_dust_days,\n       round(monitor_pm25_mean) AS pm25_ug_m3\nFROM air_by_calendar_month\nORDER BY air_by_calendar_month.month;",
+  "chart": {"type": "bar", "x": "month", "y": ["hazy_days", "airport_dust_days"], "label": "Days a month"},
+  "says": "July is the haziest month: 27 of its 31 days on average are hazy. From November to January it is about one day a month.",
+  "short": "July: 27 of its 31 days on average. From November to January about one day a month",
+  "checks": [
+   {"what": "haziest month", "sql": "SELECT month FROM result ORDER BY hazy_days DESC LIMIT 1", "equals": "Jul"},
+   {"what": "hazy days in July", "sql": "SELECT hazy_days FROM result WHERE month = 'Jul'", "equals": 27},
+   {"what": "hazy days from November to January, a month", "sql": "SELECT round(avg(hazy_days)) FROM result WHERE month IN ('Nov', 'Dec', 'Jan')", "equals": 1},
+   {"what": "rows", "sql": "SELECT count(*) FROM result", "equals": 12}
+  ],
+  "quotes": [
+   {"source": "dubai-air", "file": "FACTS.md", "text": "July is Dubai's haziest month: on average 27 of 31 days"}
+  ],
+  "shown": ["Jul", "27"]
+ },
+ {
+  "id": "hot-nights",
+  "title": "How many nights a year stay above 30 °C?",
+  "blurb": "Nights on the coast whose lowest temperature was 30 °C or more, counted for every year from 1940 out of 126,980 daily records.",
+  "sql": "-- Nights that never cooled below 30 °C on Dubai's coast, by year.\n-- This one counts them from the daily table: 31,745 days at the coast point.\nSELECT year(date) AS year,\n       count(*) FILTER (WHERE tmin_c >= 30) AS nights_at_30c_or_more\nFROM climate_daily\nWHERE point = 'coast' AND year(date) <= 2025\nGROUP BY 1\nORDER BY 1;",
+  "chart": {"type": "line", "x": "year", "y": ["nights_at_30c_or_more"], "label": "Nights a year at 30 °C or more"},
+  "says": "Such nights averaged 39 a year in 1980–1989 and 89 a year in 2016–2025.",
+  "short": "39 a year in 1980–1989, 89 a year in 2016–2025",
+  "checks": [
+   {"what": "average a year in 1980–1989", "sql": "SELECT round(avg(nights_at_30c_or_more)) FROM result WHERE year BETWEEN 1980 AND 1989", "equals": 39},
+   {"what": "average a year in 2016–2025", "sql": "SELECT round(avg(nights_at_30c_or_more)) FROM result WHERE year BETWEEN 2016 AND 2025", "equals": 89},
+   {"what": "years", "sql": "SELECT count(*) FROM result", "equals": 86}
+  ],
+  "quotes": [
+   {"source": "dubai-climate", "file": "FACTS.md", "text": "nights that stay at or above 30 °C averaged 39 a year in 1980-1989 and 89 a year in 2016-2025"}
+  ],
+  "shown": ["1940", "2025"]
+ },
+ {
+  "id": "residents-and-new-buildings",
+  "title": "Are new buildings keeping up with new residents?",
+  "blurb": "Residents and permits for new buildings, both set to 100 in 2018 so that they share one scale.",
+  "sql": "-- Residents and permits for new buildings, each as an index: 2018 = 100.\n-- Two tables from one repository, joined on the year.\nSELECT p.year,\n       p.population AS residents,\n       b.new_building_permits,\n       round(100.0 * p.population / first_value(p.population) OVER w, 1) AS residents_index,\n       round(100.0 * b.new_building_permits / first_value(b.new_building_permits) OVER w, 1) AS new_building_permits_index\nFROM population_totals p\nJOIN building_permits_by_year b USING (year)\nWINDOW w AS (ORDER BY p.year)\nORDER BY p.year;",
+  "chart": {"type": "line", "x": "year", "y": ["residents_index", "new_building_permits_index"], "label": "Index, 2018 = 100"},
+  "says": "Dubai grew from 3,192,275 residents at the end of 2018 to 4,580,300 at the end of 2025: 43% more.",
+  "short": "3,192,275 residents at the end of 2018, 4,580,300 at the end of 2025: 43% more",
+  "checks": [
+   {"what": "residents at the end of 2018", "sql": "SELECT residents FROM result WHERE year = 2018", "equals": 3192275},
+   {"what": "residents at the end of 2025", "sql": "SELECT residents FROM result WHERE year = 2025", "equals": 4580300},
+   {"what": "growth of residents, %", "sql": "SELECT round(100.0 * max(residents) FILTER (WHERE year = 2025) / max(residents) FILTER (WHERE year = 2018) - 100) FROM result", "equals": 43},
+   {"what": "permits for new buildings in 2025", "sql": "SELECT new_building_permits FROM result WHERE year = 2025", "equals": 4717},
+   {"what": "rows", "sql": "SELECT count(*) FROM result", "equals": 8}
+  ],
+  "quotes": [
+   {"source": "dubai-growth", "file": "README.md", "text": "Dubai grew from **3,192,275** residents at the end of 2018 to **4,580,300** at the end of 2025: **+43%**"}
+  ],
+  "shown": ["3,192,275", "4,580,300", "143.5", "4,717"]
+ },
+ {
+  "id": "service-charges-and-rents",
+  "title": "Did service charges rise faster than rents?",
+  "blurb": "The median service charge and the median rent on new leases in the same 256 apartment buildings, as change since 2019.",
+  "sql": "-- The same 256 apartment buildings, followed from 2019:\n-- change of the median service charge and of the median rent on new leases, %.\nSELECT year, charge_change_pct, rent_change_pct, buildings\nFROM service_charges_vs_rents\nWHERE base_year = 2019 AND contract_type = 'new'\nORDER BY year;",
+  "chart": {"type": "line", "x": "year", "y": ["charge_change_pct", "rent_change_pct"], "label": "Change since 2019, %"},
+  "says": "From 2019 to 2026 the median service charge in the same 256 buildings rose 16.0%, and the median rent on new leases rose 33.1%.",
+  "short": "No. In the same 256 buildings, 2019 to 2026: service charge +16.0%, rent on new leases +33.1%",
+  "checks": [
+   {"what": "service charge, change to 2026, %", "sql": "SELECT charge_change_pct FROM result WHERE year = 2026", "equals": 16.0},
+   {"what": "rent on new leases, change to 2026, %", "sql": "SELECT rent_change_pct FROM result WHERE year = 2026", "equals": 33.1},
+   {"what": "buildings followed", "sql": "SELECT min(buildings) FROM result", "equals": 256},
+   {"what": "rows", "sql": "SELECT count(*) FROM result", "equals": 8}
+  ],
+  "quotes": [
+   {"source": "dubai-service-charges-vs-rents", "file": "FACTS.md", "text": "the median service charge in the same 256 Dubai apartment buildings rose 16.0%, and the median rent on new leases rose 33.1%"}
+  ],
+  "shown": ["2026", "16", "33.1", "256"]
+ },
+ {
   "id": "sales-at-the-2m-line",
   "title": "Do sales bunch just above AED 2 million?",
   "blurb": "Sales of ready homes up to 5% above and up to 5% below AED 2 million, before and after the property Golden Visa took that line in October 2022.",
-  "sql": "-- Sales of ready homes up to 5% above and up to 5% below AED 2 million,\n-- the line of the property Golden Visa since October 2022.\nSELECT CASE WHEN quarter >= '2022-Q4' THEN 'Since October 2022' ELSE '2018 to 2021' END AS period,\n       sum(below_5pct) AS just_below,\n       sum(above_5pct) AS just_above,\n       round(sum(above_5pct) / sum(below_5pct), 2) AS above_for_one_below\nFROM golden_visa_line_by_quarter\nWHERE segment = 'ready'\n  AND (quarter BETWEEN '2018-Q1' AND '2021-Q4' OR quarter >= '2022-Q4')\nGROUP BY period\nORDER BY min(quarter);",
+  "sql": "-- Sales of ready homes up to 5% above and up to 5% below AED 2 million,\n-- the line of the property Golden Visa since October 2022.\nSELECT '2018 to 2021' AS period, below_before AS just_below, above_before AS just_above,\n       round(ratio_before, 2) AS above_for_one_below\nFROM golden_visa_line\nWHERE segment = 'ready' AND band_pct = 5\nUNION ALL\nSELECT 'Since October 2022', below_after, above_after, round(ratio_after, 2)\nFROM golden_visa_line\nWHERE segment = 'ready' AND band_pct = 5;",
   "chart": {"type": "bar", "x": "period", "y": ["just_below", "just_above"], "label": "Sales of ready homes"},
   "says": "Sales up to 5% above AED 2M outnumbered those up to 5% below by 1.61 to 1 (3,060 against 1,899). In 2018–2021 the ratio was 1.21 to 1.",
+  "short": "Yes: 3,060 sales up to 5% above the line against 1,899 up to 5% below, 1.61 to 1",
   "checks": [
    {"what": "sales up to 5% above, since October 2022", "sql": "SELECT just_above FROM result WHERE period = 'Since October 2022'", "equals": 3060},
    {"what": "sales up to 5% below, since October 2022", "sql": "SELECT just_below FROM result WHERE period = 'Since October 2022'", "equals": 1899},
@@ -174,12 +298,32 @@
   "shown": ["Since October 2022", "3,060", "1,899", "1.61"]
  },
  {
+  "id": "public-holidays",
+  "title": "How many working days do public holidays give?",
+  "blurb": "Public holidays announced for the private sector in the UAE, year by year: days that fell on working days and days lost to the weekend.",
+  "sql": "-- Announced public holidays for the private sector in the UAE:\n-- days that fell on working days, and days that fell on the weekend.\nSELECT year, working_days_off, on_weekend, days_off, longest_break_days\nFROM uae_holidays_by_year\nWHERE sector = 'private' AND complete = 'yes'\nORDER BY year;",
+  "chart": {"type": "bar", "x": "year", "y": ["working_days_off", "on_weekend"], "label": "Days, private sector"},
+  "says": "Holidays took between 7 (2017) and 11 (2019) working days out of a private-sector year.",
+  "short": "Between 7 (2017) and 11 (2019) a year in the private sector",
+  "checks": [
+   {"what": "fewest working days off", "sql": "SELECT min(working_days_off) FROM result", "equals": 7},
+   {"what": "in the year", "sql": "SELECT min(year) FROM result WHERE working_days_off = 7", "equals": 2017},
+   {"what": "most working days off", "sql": "SELECT max(working_days_off) FROM result", "equals": 11},
+   {"what": "first in the year", "sql": "SELECT min(year) FROM result WHERE working_days_off = 11", "equals": 2019}
+  ],
+  "quotes": [
+   {"source": "uae-holidays-announced", "file": "FACTS.md", "text": "Holidays took between 7 (2017) and 11 (2019) working days out of a private-sector year"}
+  ],
+  "shown": ["2017", "7", "2019", "11"]
+ },
+ {
   "id": "metro-rides-per-resident",
   "title": "How many metro rides does Dubai take per resident?",
   "blurb": "A join across two repositories: RTA's yearly metro riders divided by the city's residents.",
   "sql": "-- Two datasets, one question: metro riders of the year (dubai-metro)\n-- divided by residents at the end of the year (dubai-growth).\nSELECT m.year,\n       m.rta_published_riders AS metro_riders,\n       p.population AS residents,\n       round(m.rta_published_riders / p.population, 1) AS metro_rides_per_resident\nFROM metro_rta_totals m\nJOIN population_totals p USING (year)\nWHERE m.mode = 'metro'\nORDER BY m.year;",
   "chart": {"type": "line", "x": "year", "y": ["metro_rides_per_resident"], "label": "Metro rides a year per resident"},
   "says": "RTA published 294.7 million metro riders for 2025 and the city had 4,580,300 residents: 64.3 rides per resident. In 2020 it was 33.3.",
+  "short": "64.3 in 2025 (294.7 million riders, 4,580,300 residents); 33.3 in 2020",
   "checks": [
    {"what": "metro riders in 2025", "sql": "SELECT metro_riders FROM result WHERE year = 2025", "equals": 294700000},
    {"what": "residents at the end of 2025", "sql": "SELECT residents FROM result WHERE year = 2025", "equals": 4580300},

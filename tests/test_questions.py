@@ -39,12 +39,12 @@ def agrees(got, want):
     return got is not None and math.isclose(float(got), float(want), rel_tol=0, abs_tol=1e-9)
 
 
-def test_there_are_eight_to_ten_questions():
-    assert 8 <= len(QUESTIONS) <= 10
+def test_the_list_of_questions_is_whole():
+    assert 10 <= len(QUESTIONS) <= 20
     assert len(set(IDS)) == len(IDS)
     for q in QUESTIONS:
         assert re.fullmatch(r"[a-z0-9-]+", q["id"])
-        assert q["checks"] and q["quotes"] and q["says"] and q["shown"]
+        assert q["checks"] and q["quotes"] and q["says"] and q["short"] and q["shown"]
 
 
 @pytest.mark.parametrize("q", QUESTIONS, ids=IDS)
@@ -96,6 +96,7 @@ def test_page_shows_the_table_list_without_scripts(catalog):
         assert f'data-q="{q["id"]}"' in page
     assert "Dubai Open Data Licence" in page
     assert "https://taza.ae" in page
+    assert '<p class="brand"><a href="https://taza.ae/">taza.ae</a></p>' in page
     assert not re.search(r"\sstyle=", page), "inline styles are not allowed by the page's content policy"
     assert not re.search(r"<script(?![^>]*(src=|application/ld\+json))", page), "inline scripts are not allowed"
     assert not re.search(r'(src|href)="https?://[^"]+\.(js|css|wasm|woff2?)"', page), "no script, style or font from another site"

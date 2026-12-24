@@ -77,10 +77,10 @@
    "data/summary.csv"
   ]
  },
- "golden_visa_line_by_quarter": {
+ "golden_visa_line": {
   "source": "dubai-golden-visa-line",
   "files": [
-   "results/by_quarter.csv"
+   "results/ratios.csv"
   ]
  },
  "homes_finished_by_year": {
@@ -99,6 +99,36 @@
   "source": "dubai-homes-pipeline",
   "files": [
    "data/unfinished_by_due_year_status.csv"
+  ]
+ },
+ "eibor_monthly": {
+  "source": "uae-eibor",
+  "files": [
+   "data/eibor_monthly.csv"
+  ]
+ },
+ "eibor_daily": {
+  "source": "uae-eibor",
+  "files": [
+   "data/eibor_daily_2009_2016.csv"
+  ]
+ },
+ "uae_base_rate": {
+  "source": "uae-eibor",
+  "files": [
+   "data/base_rate.csv"
+  ]
+ },
+ "mortgage_rules": {
+  "source": "uae-eibor",
+  "files": [
+   "data/mortgage_rules.csv"
+  ]
+ },
+ "loan_payment_by_rate": {
+  "source": "uae-eibor",
+  "files": [
+   "data/payment_sensitivity.csv"
   ]
  },
  "property_rules": {
@@ -161,6 +191,30 @@
    "data/glossary.csv"
   ]
  },
+ "utility_tariffs": {
+  "source": "uae-utility-tariffs",
+  "files": [
+   "tariffs.csv"
+  ]
+ },
+ "utility_tariff_history": {
+  "source": "uae-utility-tariffs",
+  "files": [
+   "history.csv"
+  ]
+ },
+ "utility_bills_compared": {
+  "source": "uae-utility-tariffs",
+  "files": [
+   "data/comparison.csv"
+  ]
+ },
+ "gulf_property_rules": {
+  "source": "gulf-property-rules",
+  "files": [
+   "rules.csv"
+  ]
+ },
  "metro_stations": {
   "source": "dubai-metro",
   "files": [
@@ -213,6 +267,66 @@
   "source": "dubai-growth",
   "files": [
    "data/permits_by_community_year.csv"
+  ]
+ },
+ "school_fees_by_year": {
+  "source": "dubai-school-fees",
+  "files": [
+   "data/fees_by_year.csv"
+  ]
+ },
+ "school_fees_by_curriculum": {
+  "source": "dubai-school-fees",
+  "files": [
+   "data/fees_by_curriculum.csv"
+  ]
+ },
+ "school_fees_by_rating": {
+  "source": "dubai-school-fees",
+  "files": [
+   "data/fees_by_rating.csv"
+  ]
+ },
+ "school_fee_changes": {
+  "source": "dubai-school-fees",
+  "files": [
+   "data/fee_changes.csv"
+  ]
+ },
+ "school_students_by_curriculum": {
+  "source": "dubai-school-fees",
+  "files": [
+   "data/students_by_curriculum.csv"
+  ]
+ },
+ "salik_gates": {
+  "source": "dubai-salik-parkin",
+  "files": [
+   "data/salik_gates.csv"
+  ]
+ },
+ "salik_history": {
+  "source": "dubai-salik-parkin",
+  "files": [
+   "data/salik_history.csv"
+  ]
+ },
+ "parking_tariffs": {
+  "source": "dubai-salik-parkin",
+  "files": [
+   "data/parkin_tariffs.csv"
+  ]
+ },
+ "uae_holidays": {
+  "source": "uae-holidays-announced",
+  "files": [
+   "data/holidays.csv"
+  ]
+ },
+ "uae_holidays_by_year": {
+  "source": "uae-holidays-announced",
+  "files": [
+   "data/by_year.csv"
   ]
  },
  "coastline_land_added": {
@@ -291,6 +405,54 @@
   "source": "dubai-sunlight",
   "files": [
    "data/sky-monthly.csv"
+  ]
+ },
+ "air_by_calendar_month": {
+  "source": "dubai-air",
+  "files": [
+   "data/seasons.csv"
+  ]
+ },
+ "air_by_year": {
+  "source": "dubai-air",
+  "files": [
+   "data/by_year.csv"
+  ]
+ },
+ "air_haze_daily": {
+  "source": "dubai-air",
+  "files": [
+   "data/aod_daily.csv"
+  ]
+ },
+ "air_pm25_daily": {
+  "source": "dubai-air",
+  "files": [
+   "data/monitor_daily.csv"
+  ]
+ },
+ "airport_dust_monthly": {
+  "source": "dubai-air",
+  "files": [
+   "data/airport_monthly.csv"
+  ]
+ },
+ "night_lights_by_year": {
+  "source": "dubai-night-lights",
+  "files": [
+   "data/viirs_by_year.csv"
+  ]
+ },
+ "night_glow_by_year": {
+  "source": "dubai-night-lights",
+  "files": [
+   "data/harmonized_by_year.csv"
+  ]
+ },
+ "night_lights_and_roofs": {
+  "source": "dubai-night-lights",
+  "files": [
+   "data/lights_vs_built.csv"
   ]
  },
  "area_names": {

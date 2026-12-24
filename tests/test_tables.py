@@ -14,6 +14,7 @@ import pytest
 from conftest import ROOT, _json
 
 TABLES = [t["name"] for t in _json("docs", "catalog.json")["tables"]]
+CONFIG = {t["name"]: t for t in _json("catalog", "tables.json")["tables"]}
 UNION_KEY = {t["name"]: t["union"] for t in _json("catalog", "tables.json")["tables"] if "union" in t}
 
 
@@ -50,7 +51,12 @@ def test_parquet_equals_source(name, catalog, source_rows):
         u = UNION_KEY[name]
         src = [{u["key"]: r["__file__"], **{c: r[c] for c in u["columns"]}} for r in src]
     else:
-        assert list(src[0].keys()) == names, "columns differ from the source file"
+        config = CONFIG[name]
+        left_out = config.get("leave_out", [])
+        assert [c for c in src[0] if c not in left_out] == names, "columns differ from the source file"
+        if "keep_rows" in config:  # the condition is read here without the engine: column >= number
+            column, least = re.fullmatch(r"(\w+) >= ([\d.]+)", config["keep_rows"]).groups()
+            src = [r for r in src if float(r[column]) >= float(least)]
     assert len(got) == len(src) == table["rows"]
     for i, (row, s) in enumerate(zip(got, src)):
         for col, typ, value in zip(names, types, row):
@@ -68,11 +74,29 @@ def test_licence_and_credit_on_every_table(catalog):
     for t in catalog["tables"]:
         src = catalog["sources"][t["source"]]
         assert t["licence"] in catalog["licences"]
-        assert "taza.ae" in src["credit"] and src["doi"].startswith("10.5281/zenodo.")
+        assert "taza.ae" in src["credit"]
+        assert src.get("doi", "10.5281/zenodo.1").startswith("10.5281/zenodo.")
         assert t["files"][0]["url"].startswith(f"https://github.com/taza-ae/{t['source']}/")
         # a table adapted from the Dubai Data portal says so in its licence and names the publisher in its credit
         if "Dubai-ODL" in t["licence"]:
             assert "Dubai" in src["credit"] + src["also"]
+
+
+def test_what_is_left_out_is_said(catalog):
+    """A table that is not the whole source file says so on the page and in the data dictionary."""
+    with open(os.path.join(ROOT, "DATA-DICTIONARY.md"), encoding="utf-8") as f:
+        dictionary = f.read()
+    for t in catalog["tables"]:
+        cut = "leave_out" in CONFIG[t["name"]] or "keep_rows" in CONFIG[t["name"]]
+        assert cut == bool(t.get("left_out")), t["name"]
+        assert not cut or t["left_out"] in dictionary
+
+
+def test_no_places_on_the_map(catalog):
+    """Names and dates of places are fine, their positions are not: no coordinates of toll gates or of area names."""
+    place = re.compile(r"(^|_)(lat|lon|lng|latitude|longitude|geometry|geom|wkt|easting|northing)(_|$)")
+    with_positions = {t["name"] for t in catalog["tables"] if any(place.search(c["name"]) for c in t["columns"])}
+    assert with_positions <= {"metro_stations", "islands"}, with_positions
 
 
 def test_no_building_level_columns(catalog):

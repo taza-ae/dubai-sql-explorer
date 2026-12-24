@@ -1,124 +1,254 @@
 {
-  "_about": "The public repositories this explorer reads, each pinned to a release tag. tools/build.py downloads only from these tags. licence: CC-BY-4.0, Dubai-ODL (Dubai Open Data Licence) or CC-BY-4.0+Dubai-ODL. credit is the line the source repository asks for; also holds the notices that must travel with the data.",
+  "_about": "The public repositories this explorer reads, each pinned to a release tag. tools/build.py downloads only from these tags. licence: CC-BY-4.0, Dubai-ODL (Dubai Open Data Licence), CC-BY-4.0+Dubai-ODL or CC-BY-4.0+KHDA. doi is filled in by the build from the source's CITATION.cff. credit is the line the source repository asks for; also holds the notices that must travel with the data.",
   "dubai-net-rental-yields": {
-    "tag": "v1.0.2", "title": "Dubai net rental yields", "doi": "10.5281/zenodo.25164676", "licence": "CC-BY-4.0",
+    "tag": "v1.0.2",
+    "title": "Dubai net rental yields",
+    "doi": "10.5281/zenodo.25164676",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-net-rental-yields",
     "also": "Source of the records: Dubai Land Department open data. The Dubai Land Department has not reviewed or endorsed these figures.",
     "page": "https://taza.ae/research/dubai-net-yields-2026/"
   },
   "dubai-official-indices": {
-    "tag": "v1.0.2", "title": "Dubai's official price and rent indices", "doi": "10.5281/zenodo.25319135", "licence": "Dubai-ODL",
+    "tag": "v1.1.0",
+    "title": "Dubai's official price and rent indices",
+    "doi": "10.5281/zenodo.25319135",
+    "licence": "Dubai-ODL",
     "credit": "Source: Dubai Land Department and Dubai Data and Statistics Establishment open data, arranged by Taza (https://taza.ae), dubai-official-indices. Dubai Open Data Licence.",
     "also": "The Dubai Land Department and the Dubai Data and Statistics Establishment have not reviewed or endorsed this work."
   },
   "dubai-rent-and-salary": {
-    "tag": "v1.0.1", "title": "What a salary rents in Dubai", "doi": "10.5281/zenodo.25319335", "licence": "CC-BY-4.0+Dubai-ODL",
+    "tag": "v1.0.1",
+    "title": "What a salary rents in Dubai",
+    "doi": "10.5281/zenodo.25319335",
+    "licence": "CC-BY-4.0+Dubai-ODL",
     "credit": "Source: Taza (https://taza.ae), dubai-rent-and-salary",
     "also": "Source of the records: Dubai Land Department rent contracts open data (data.dubai), also subject to the Dubai Open Data Licence. The Dubai Land Department has not reviewed or endorsed this work."
   },
   "dubai-service-charges-vs-rents": {
-    "tag": "v1.0.1", "title": "Dubai service charges vs rents", "doi": "10.5281/zenodo.25319439", "licence": "CC-BY-4.0",
+    "tag": "v1.0.1",
+    "title": "Dubai service charges vs rents",
+    "doi": "10.5281/zenodo.25319439",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-service-charges-vs-rents",
     "also": "Source of the records: Dubai Land Department open data (Dubai Data portal, Dubai Open Data Licence). The Dubai Land Department has not reviewed or endorsed this work."
   },
   "dubai-golden-visa-line": {
-    "tag": "v1.0.2", "title": "Dubai's AED 2 million line", "doi": "10.5281/zenodo.25318885", "licence": "CC-BY-4.0",
+    "tag": "v1.0.2",
+    "title": "Dubai's AED 2 million line",
+    "doi": "10.5281/zenodo.25318885",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-golden-visa-line",
     "also": "Source of the records: Dubai Land Department open data (Dubai Data portal, Dubai Open Data Licence). The Dubai Land Department has not reviewed or endorsed these figures."
   },
   "dubai-homes-pipeline": {
-    "tag": "v1.0.1", "title": "Dubai homes pipeline", "doi": "10.5281/zenodo.25319044", "licence": "Dubai-ODL",
+    "tag": "v1.0.1",
+    "title": "Dubai homes pipeline",
+    "doi": "10.5281/zenodo.25319044",
+    "licence": "Dubai-ODL",
     "credit": "Source: Dubai Land Department projects register, counted by Taza (https://taza.ae), dubai-homes-pipeline. Dubai Open Data Licence.",
     "also": "The Dubai Land Department has not reviewed or endorsed this work."
   },
   "dubai-property-rules": {
-    "tag": "v1.0.2", "title": "Dubai property rules", "doi": "10.5281/zenodo.25564694", "licence": "CC-BY-4.0",
+    "tag": "v1.0.2",
+    "title": "Dubai property rules",
+    "doi": "10.5281/zenodo.25564694",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-property-rules, CC BY 4.0",
     "also": "Read from official sources named on each row. None of them has reviewed or endorsed this work. Not legal, financial or tax advice."
   },
   "uae-emirates-property-rules": {
-    "tag": "v1.0.1", "title": "Property rules of the seven emirates", "doi": "10.5281/zenodo.25319452", "licence": "CC-BY-4.0",
+    "tag": "v1.0.1",
+    "title": "Property rules of the seven emirates",
+    "doi": "10.5281/zenodo.25319452",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), uae-emirates-property-rules, CC BY 4.0",
     "also": "Read from the laws, gazettes and official pages named on each row. None of their publishers has reviewed or endorsed this work. Not legal advice."
   },
   "dubai-home-running-costs": {
-    "tag": "v1.0.1", "title": "Dubai home running costs", "doi": "10.5281/zenodo.25319040", "licence": "CC-BY-4.0",
+    "tag": "v1.0.1",
+    "title": "Dubai home running costs",
+    "doi": "10.5281/zenodo.25319040",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-home-running-costs",
     "also": "Read from official sources named on each row. None of them has reviewed or endorsed this work. Not financial advice."
   },
   "dubai-move-in-costs": {
-    "tag": "v1.0.2", "title": "Dubai move-in costs", "doi": "10.5281/zenodo.25564692", "licence": "CC-BY-4.0",
+    "tag": "v1.0.2",
+    "title": "Dubai move-in costs",
+    "doi": "10.5281/zenodo.25564692",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-move-in-costs",
     "also": "Read from the sources named on each row. None of them has reviewed or endorsed this work. Information, not legal or financial advice."
   },
   "buying-in-dubai-compared": {
-    "tag": "v1.0.1", "title": "Buying a home in Dubai, compared", "doi": "10.5281/zenodo.25318845", "licence": "CC-BY-4.0",
+    "tag": "v1.0.1",
+    "title": "Buying a home in Dubai, compared",
+    "doi": "10.5281/zenodo.25318845",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), buying-in-dubai-compared",
     "also": "Read from laws and official pages named on each row. None of their publishers has reviewed or endorsed this work. Reference information, not tax, legal or investment advice."
   },
   "dubai-property-law-timeline": {
-    "tag": "v1.0.1", "title": "Dubai property law timeline", "doi": "10.5281/zenodo.25319327", "licence": "CC-BY-4.0",
+    "tag": "v1.0.1",
+    "title": "Dubai property law timeline",
+    "doi": "10.5281/zenodo.25319327",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-property-law-timeline, CC BY 4.0",
     "also": "The titles of the laws are quoted from the Dubai Legislation Portal and Dubai Land Department publications. Neither the Government of Dubai nor the Dubai Land Department has reviewed or endorsed this work."
   },
   "dubai-property-glossary": {
-    "tag": "v1.0.1", "title": "Dubai property glossary", "doi": "10.5281/zenodo.25319318", "licence": "CC-BY-4.0",
+    "tag": "v1.0.1",
+    "title": "Dubai property glossary",
+    "doi": "10.5281/zenodo.25319318",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-property-glossary, CC BY 4.0",
     "also": "The Arabic terms are quoted from the laws of Dubai and from Dubai Land Department services and open data, as named on each row. Neither the Government of Dubai nor the Dubai Land Department has reviewed or endorsed this work."
   },
   "uae-fuel-prices": {
-    "tag": "v1.0.1", "title": "UAE fuel prices", "doi": "10.5281/zenodo.25319456", "licence": "CC-BY-4.0",
+    "tag": "v1.0.1",
+    "title": "UAE fuel prices",
+    "doi": "10.5281/zenodo.25319456",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), uae-fuel-prices",
     "also": "Prices are set and announced by the UAE Fuel Price Committee."
   },
   "dubai-metro": {
-    "tag": "v1.0.1", "title": "Dubai Metro and Tram", "doi": "10.5281/zenodo.25319056", "licence": "CC-BY-4.0+Dubai-ODL",
+    "tag": "v1.0.1",
+    "title": "Dubai Metro and Tram",
+    "doi": "10.5281/zenodo.25319056",
+    "licence": "CC-BY-4.0+Dubai-ODL",
     "credit": "Source: Taza (https://taza.ae), dubai-metro",
     "also": "Ridership figures, station positions and GTFS stop ids are derived from open data of the Roads and Transport Authority (RTA), Dubai Data portal (https://data.dubai/), under the Dubai Open Data Licence. RTA has not reviewed or endorsed this work."
   },
   "dubai-growth": {
-    "tag": "v1.0.1", "title": "Dubai growth", "doi": "10.5281/zenodo.25319258", "licence": "Dubai-ODL",
+    "tag": "v1.0.1",
+    "title": "Dubai growth",
+    "doi": "10.5281/zenodo.25319258",
+    "licence": "Dubai-ODL",
     "credit": "Source: Dubai Statistics Center and Dubai Municipality open data, arranged by Taza (https://taza.ae), dubai-growth. Dubai Open Data Licence.",
     "also": "The Dubai Statistics Center, Dubai Municipality and the Dubai Land Department have not reviewed or endorsed this work."
   },
   "dubai-coastline": {
-    "tag": "v1.0.1", "title": "Dubai's coastline", "doi": "10.5281/zenodo.25318874", "licence": "CC-BY-4.0",
+    "tag": "v1.1.0",
+    "title": "Dubai's coastline",
+    "doi": "10.5281/zenodo.25318874",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-coastline. CC BY 4.0.",
     "also": "Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017-2026)."
   },
   "dubai-islands": {
-    "tag": "v1.0.1", "title": "Dubai's islands", "doi": "10.5281/zenodo.25319046", "licence": "CC-BY-4.0",
+    "tag": "v1.0.1",
+    "title": "Dubai's islands",
+    "doi": "10.5281/zenodo.25319046",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-islands. CC BY 4.0.",
     "also": "Landsat imagery courtesy of the U.S. Geological Survey. Contains modified Copernicus Sentinel data (2017-2026)."
   },
   "dubai-from-space": {
-    "tag": "v1.0.2", "title": "Dubai from space", "doi": "10.5281/zenodo.25318870", "licence": "CC-BY-4.0",
+    "tag": "v1.0.2",
+    "title": "Dubai from space",
+    "doi": "10.5281/zenodo.25318870",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-from-space. CC BY 4.0.",
     "also": "Landsat imagery courtesy of the U.S. Geological Survey. Built-up surface: GHSL GHS-BUILT-S R2023A, (c) European Union, CC BY 4.0."
   },
   "dubai-climate": {
-    "tag": "v1.0.4", "title": "Dubai climate at home", "doi": "10.5281/zenodo.25318298", "licence": "CC-BY-4.0",
+    "tag": "v1.0.4",
+    "title": "Dubai climate at home",
+    "doi": "10.5281/zenodo.25318298",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-climate. CC BY 4.0.",
     "also": "Contains modified Copernicus Climate Change Service information 2026. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains."
   },
   "dubai-sunlight": {
-    "tag": "v1.0.3", "title": "Dubai sunlight", "doi": "10.5281/zenodo.25564696", "licence": "CC-BY-4.0",
+    "tag": "v1.0.3",
+    "title": "Dubai sunlight",
+    "doi": "10.5281/zenodo.25564696",
+    "licence": "CC-BY-4.0",
     "credit": "Source: Taza (https://taza.ae), dubai-sunlight",
     "also": "The clear-sky tables use Copernicus Atmosphere Monitoring Service information 2023-2025 and modified Copernicus Climate Change Service information 2023-2025, read through Open-Meteo (CC BY 4.0)."
   },
   "dubai-area-names": {
-    "tag": "v1.1.1", "title": "Dubai area names", "doi": "10.5281/zenodo.25318857", "licence": "CC-BY-4.0+Dubai-ODL",
+    "tag": "v1.1.1",
+    "title": "Dubai area names",
+    "doi": "10.5281/zenodo.25318857",
+    "licence": "CC-BY-4.0+Dubai-ODL",
     "credit": "Source: Taza (https://taza.ae), dubai-area-names",
     "also": "The names and official ids come from open data of the Dubai Land Department and Dubai Municipality and stay under the Dubai Open Data Licence. Neither has reviewed or endorsed this work."
   },
   "dubai-property-codes": {
-    "tag": "v1.1.1", "title": "Dubai property codes", "doi": "10.5281/zenodo.25319159", "licence": "Dubai-ODL",
+    "tag": "v1.1.1",
+    "title": "Dubai property codes",
+    "doi": "10.5281/zenodo.25319159",
+    "licence": "Dubai-ODL",
     "credit": "Source: Dubai Land Department open data (https://data.dubai/), arranged by Taza (https://taza.ae), dubai-property-codes. Dubai Open Data Licence.",
     "also": "The Dubai Land Department has not reviewed or endorsed this work."
   },
   "dubai-open-data-catalog": {
-    "tag": "v1.1.1", "title": "Dubai open data catalogue", "doi": "10.5281/zenodo.25319139", "licence": "CC-BY-4.0+Dubai-ODL",
+    "tag": "v1.1.1",
+    "title": "Dubai open data catalogue",
+    "doi": "10.5281/zenodo.25319139",
+    "licence": "CC-BY-4.0+Dubai-ODL",
     "credit": "Source: Taza (https://taza.ae), dubai-open-data-catalog, CC BY 4.0",
     "also": "Metadata of the datasets (titles, publishers, descriptions, frequencies, column names and descriptions) comes from the Dubai Data portal, https://data.dubai/, under its Open Data Licence. Digital Dubai and the issuing entities have not reviewed or endorsed this catalogue."
+  },
+  "uae-eibor": {
+    "tag": "v1.0.2",
+    "title": "EIBOR and the UAE Base Rate",
+    "doi": "10.5281/zenodo.25594603",
+    "licence": "CC-BY-4.0",
+    "credit": "Source: Taza (https://taza.ae), uae-eibor, CC BY 4.0",
+    "also": "EIBOR fixings 2009 to 2016: Central Bank of the UAE through the Bayanat portal, CC BY 4.0. The Central Bank of the UAE has not reviewed or endorsed this work. Reference figures, not financial advice."
+  },
+  "uae-utility-tariffs": {
+    "tag": "v1.0.1",
+    "title": "UAE utility tariffs",
+    "licence": "CC-BY-4.0",
+    "credit": "Source: Taza (https://taza.ae), uae-utility-tariffs",
+    "also": "Read from the official pages named on each row. None of the utilities has reviewed or endorsed this work. Information, not advice."
+  },
+  "gulf-property-rules": {
+    "tag": "v1.0.2",
+    "title": "Gulf property rules for a foreign buyer",
+    "doi": "10.5281/zenodo.25594609",
+    "licence": "CC-BY-4.0",
+    "credit": "Source: Taza (https://taza.ae), gulf-property-rules, CC BY 4.0",
+    "also": "Read from the laws and official pages named on each row. None of their publishers has reviewed or endorsed this work. Not legal, tax or financial advice."
+  },
+  "dubai-school-fees": {
+    "tag": "v1.0.0",
+    "title": "Dubai school fees",
+    "licence": "CC-BY-4.0+KHDA",
+    "credit": "Source: Taza (https://taza.ae), dubai-school-fees. Data: KHDA open data.",
+    "also": "Computed from the open data of the Knowledge and Human Development Authority (KHDA), whose conditions continue to apply. KHDA has not reviewed or endorsed this work. Not advice on choosing a school."
+  },
+  "dubai-salik-parkin": {
+    "tag": "v1.0.0",
+    "title": "Salik and parking in Dubai",
+    "licence": "CC-BY-4.0",
+    "credit": "Source: Taza (https://taza.ae), dubai-salik-parkin",
+    "also": "Read from the laws and announcements named on each row. Salik and Parkin have not reviewed or endorsed this work."
+  },
+  "uae-holidays-announced": {
+    "tag": "v1.0.0",
+    "title": "UAE public holidays as announced",
+    "licence": "CC-BY-4.0",
+    "credit": "Source: Taza (https://taza.ae), uae-holidays-announced",
+    "also": "Compiled from official announcements; each row links to its source. No government body has reviewed or endorsed this work. Not legal or employment advice."
+  },
+  "dubai-air": {
+    "tag": "v1.0.1",
+    "title": "Dubai air",
+    "licence": "CC-BY-4.0",
+    "credit": "Source: Taza (https://taza.ae), dubai-air. CC BY 4.0.",
+    "also": "Data: NASA MERRA-2 GMI; NASA POWER (CERES SYN1deg); NOAA Integrated Surface Database; US Department of State monitor through OpenAQ. Contains modified Copernicus Atmosphere Monitoring Service information 2022-2026, read through Open-Meteo (CC BY 4.0). None of them has reviewed or endorsed this work."
+  },
+  "dubai-night-lights": {
+    "tag": "v1.0.1",
+    "title": "Dubai night lights",
+    "licence": "CC-BY-4.0",
+    "credit": "Source: Taza (https://taza.ae), dubai-night-lights. CC BY 4.0.",
+    "also": "VIIRS Nighttime Lights V2, Earth Observation Group, Colorado School of Mines, through OpenLandMap and WorldPop; harmonised night-time lights by Li, Zhou, Zhao and Zhao; GHSL GHS-BUILT-S R2023A, (c) European Union; all CC BY 4.0. None of them has reviewed or endorsed this work."
   }
 }

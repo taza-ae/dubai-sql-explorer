@@ -1,9 +1,13 @@
 {
- "_about": "One entry per table of the explorer. source is a key of sources.json, path a file in that repository at its pinned tag. Descriptions of the table and of each column are read from the source repository's own column list (.github/editions/<repo>/columns.json) or data dictionary; desc and describe here fill what those leave out. A table may set licence to override its source's. Nothing here adds data: every table is a file that is already public, converted to Parquet.",
+ "_about": "One entry per table of the explorer. source is a key of sources.json, path a file in that repository at its pinned tag. Descriptions of the table and of each column are read from the source repository's own column list (.github/editions/<repo>/columns.json) or data dictionary; desc and describe here fill what those leave out. A table may set licence to override its source's. Nothing here adds data: every table is a file that is already public, converted to Parquet. leave_out names columns and keep_rows a condition for rows that are not served; why says it to the reader.",
  "groups": [
   {
    "id": "homes",
    "title": "Homes, prices and rents"
+  },
+  {
+   "id": "money",
+   "title": "Home loans and interest rates"
   },
   {
    "id": "rules",
@@ -11,7 +15,7 @@
   },
   {
    "id": "city",
-   "title": "City and transport"
+   "title": "City, schools and transport"
   },
   {
    "id": "land",
@@ -138,11 +142,14 @@
    "title": "Service charges and rents, base year to now"
   },
   {
-   "name": "golden_visa_line_by_quarter",
+   "name": "golden_visa_line",
    "group": "homes",
    "source": "dubai-golden-visa-line",
-   "path": "results/by_quarter.csv",
-   "title": "Sales just above and below AED 2 million, by quarter"
+   "path": "results/ratios.csv",
+   "title": "Sales just above and below AED 2 million",
+   "desc": "Sales up to 5% and up to 10% above and below AED 2 million, for 2018 to 2021 and since the property Golden Visa took that line in October 2022, by kind of sale, with the same count at other round prices for comparison. One row per kind of sale and window.",
+   "keep_rows": "band_pct >= 5",
+   "why": "The windows of 1% and 2.5% around the line. The explorer does not count sales that close to one price."
   },
   {
    "name": "homes_finished_by_year",
@@ -164,6 +171,41 @@
    "source": "dubai-homes-pipeline",
    "path": "data/unfinished_by_due_year_status.csv",
    "title": "Unfinished homes, by due year and status"
+  },
+  {
+   "name": "eibor_monthly",
+   "group": "money",
+   "source": "uae-eibor",
+   "path": "data/eibor_monthly.csv",
+   "title": "EIBOR by month, 2009 to 2016"
+  },
+  {
+   "name": "eibor_daily",
+   "group": "money",
+   "source": "uae-eibor",
+   "path": "data/eibor_daily_2009_2016.csv",
+   "title": "EIBOR by day, 2009 to 2016"
+  },
+  {
+   "name": "uae_base_rate",
+   "group": "money",
+   "source": "uae-eibor",
+   "path": "data/base_rate.csv",
+   "title": "The UAE Base Rate, every change"
+  },
+  {
+   "name": "mortgage_rules",
+   "group": "money",
+   "source": "uae-eibor",
+   "path": "data/mortgage_rules.csv",
+   "title": "Central Bank rules for home loans"
+  },
+  {
+   "name": "loan_payment_by_rate",
+   "group": "money",
+   "source": "uae-eibor",
+   "path": "data/payment_sensitivity.csv",
+   "title": "What one point on the rate adds to a payment"
   },
   {
    "name": "property_rules",
@@ -240,6 +282,38 @@
    "desc": "Property and tenancy terms of Dubai in English and Arabic as the laws write them, with a definition, the article that defines each and related terms."
   },
   {
+   "name": "utility_tariffs",
+   "group": "rules",
+   "source": "uae-utility-tariffs",
+   "path": "tariffs.csv",
+   "title": "Electricity and water tariffs of the seven emirates"
+  },
+  {
+   "name": "utility_tariff_history",
+   "group": "rules",
+   "source": "uae-utility-tariffs",
+   "path": "history.csv",
+   "title": "Electricity and water tariffs, past and present"
+  },
+  {
+   "name": "utility_bills_compared",
+   "group": "rules",
+   "source": "uae-utility-tariffs",
+   "path": "data/comparison.csv",
+   "title": "The same home's utility bill in each emirate"
+  },
+  {
+   "name": "gulf_property_rules",
+   "group": "rules",
+   "source": "gulf-property-rules",
+   "path": "rules.csv",
+   "title": "Property rules of six Gulf countries for a foreign buyer",
+   "leave_out": [
+    "value"
+   ],
+   "why": "The column `value`, the same rule as nested JSON for programs. It is in the source file."
+  },
+  {
    "name": "metro_stations",
    "group": "city",
    "source": "dubai-metro",
@@ -302,6 +376,79 @@
    "source": "dubai-growth",
    "path": "data/permits_by_community_year.csv",
    "title": "Building permits, by community and year"
+  },
+  {
+   "name": "school_fees_by_year",
+   "group": "city",
+   "source": "dubai-school-fees",
+   "path": "data/fees_by_year.csv",
+   "title": "Private school fees by school year"
+  },
+  {
+   "name": "school_fees_by_curriculum",
+   "group": "city",
+   "source": "dubai-school-fees",
+   "path": "data/fees_by_curriculum.csv",
+   "title": "Private school fees by curriculum"
+  },
+  {
+   "name": "school_fees_by_rating",
+   "group": "city",
+   "source": "dubai-school-fees",
+   "path": "data/fees_by_rating.csv",
+   "title": "Private school fees by inspection rating"
+  },
+  {
+   "name": "school_fee_changes",
+   "group": "city",
+   "source": "dubai-school-fees",
+   "path": "data/fee_changes.csv",
+   "title": "How fees moved at the same schools"
+  },
+  {
+   "name": "school_students_by_curriculum",
+   "group": "city",
+   "source": "dubai-school-fees",
+   "path": "data/students_by_curriculum.csv",
+   "title": "Schools and pupils by curriculum"
+  },
+  {
+   "name": "salik_gates",
+   "group": "city",
+   "source": "dubai-salik-parkin",
+   "path": "data/salik_gates.csv",
+   "title": "Salik toll gates and the day each opened",
+   "desc": "The ten Salik toll gates with their road and opening date. Names and dates only. One row per gate."
+  },
+  {
+   "name": "salik_history",
+   "group": "city",
+   "source": "dubai-salik-parkin",
+   "path": "data/salik_history.csv",
+   "title": "What changed in the Salik toll since 2006",
+   "desc": "Every change of the toll system: law, gates, prices, VAT. One row per event."
+  },
+  {
+   "name": "parking_tariffs",
+   "group": "city",
+   "source": "dubai-salik-parkin",
+   "path": "data/parkin_tariffs.csv",
+   "title": "Public parking fees by zone type and hours",
+   "desc": "The fee of each ticket length in each standard type of public parking zone, before VAT unless the column says otherwise. One row per zone type and ticket length."
+  },
+  {
+   "name": "uae_holidays",
+   "group": "city",
+   "source": "uae-holidays-announced",
+   "path": "data/holidays.csv",
+   "title": "UAE public holidays as announced"
+  },
+  {
+   "name": "uae_holidays_by_year",
+   "group": "city",
+   "source": "uae-holidays-announced",
+   "path": "data/by_year.csv",
+   "title": "Days off a year, public and private sector"
   },
   {
    "name": "coastline_land_added",
@@ -395,6 +542,62 @@
    "source": "dubai-sunlight",
    "path": "data/sky-monthly.csv",
    "title": "Clear-sky sun energy, by month"
+  },
+  {
+   "name": "air_by_calendar_month",
+   "group": "land",
+   "source": "dubai-air",
+   "path": "data/seasons.csv",
+   "title": "Haze, dust and fine particles in an average year"
+  },
+  {
+   "name": "air_by_year",
+   "group": "land",
+   "source": "dubai-air",
+   "path": "data/by_year.csv",
+   "title": "Haze, dust and fine particles by year"
+  },
+  {
+   "name": "air_haze_daily",
+   "group": "land",
+   "source": "dubai-air",
+   "path": "data/aod_daily.csv",
+   "title": "Haze over Dubai by day since 2001"
+  },
+  {
+   "name": "air_pm25_daily",
+   "group": "land",
+   "source": "dubai-air",
+   "path": "data/monitor_daily.csv",
+   "title": "PM2.5 at one ground monitor by day"
+  },
+  {
+   "name": "airport_dust_monthly",
+   "group": "land",
+   "source": "dubai-air",
+   "path": "data/airport_monthly.csv",
+   "title": "Dust, haze and visibility at the airport by month"
+  },
+  {
+   "name": "night_lights_by_year",
+   "group": "land",
+   "source": "dubai-night-lights",
+   "path": "data/viirs_by_year.csv",
+   "title": "Light at night by year since 2012"
+  },
+  {
+   "name": "night_glow_by_year",
+   "group": "land",
+   "source": "dubai-night-lights",
+   "path": "data/harmonized_by_year.csv",
+   "title": "Land under the city's glow since 1992"
+  },
+  {
+   "name": "night_lights_and_roofs",
+   "group": "land",
+   "source": "dubai-night-lights",
+   "path": "data/lights_vs_built.csv",
+   "title": "Light at night against built-up ground"
   },
   {
    "name": "area_names",
