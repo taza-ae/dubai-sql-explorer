@@ -7,7 +7,8 @@ The code is under the MIT licence. The documentation, the ready questions and th
 
 The tables in docs/data are copies of files from other Taza repositories and keep the licence of their source:
 CC BY 4.0 for Taza's work, the Dubai Open Data Licence for tables adapted from open data of the Dubai Data portal
-(https://data.dubai/). SOURCES.md names the source, the release and the licence of every table. The publishers have
+(https://data.dubai/). The school tables are computed from open data of the Knowledge and Human Development Authority
+(KHDA) and stay under its conditions too: name KHDA, do not alter its data, not for profit. SOURCES.md names the source, the release and the licence of every table. The publishers have
 not reviewed or endorsed this work.
 
 docs/vendor/duckdb contains DuckDB-WASM (https://github.com/duckdb/duckdb-wasm), copyright its authors, MIT licence,

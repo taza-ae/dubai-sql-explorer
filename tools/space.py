@@ -50,8 +50,8 @@ datasets:
 
 # Dubai SQL Explorer
 
-{tables} open tables about Dubai, {rows:,} rows: rents, rental yields, service charges, fees and rules, the metro,
-population, the coastline, the climate. Ask them anything in SQL. The query runs inside your browser with DuckDB-WASM;
+{tables} open tables about Dubai, {rows:,} rows: rents, rental yields, service charges, EIBOR and the Base Rate, school
+fees, utility tariffs, rules, public holidays, the metro, population, the coastline, air and climate. Ask them anything in SQL. The query runs inside your browser with DuckDB-WASM;
 nothing you type is sent anywhere. The page may fetch its own files from Hugging Face's file host and nothing else.
 
 - {questions} ready questions with one click. Each answer is checked against the figure its source dataset states.
@@ -61,10 +61,12 @@ nothing you type is sent anywhere. The page may fetch its own files from Hugging
 
 ## Where the tables come from
 
-Every table is a file that Taza has already published, copied column for column from a release of its repository.
+Every table is a file that Taza has already published, copied column for column from a release of its repository. If a
+part of a file is left out, the table says which.
 The list with every column: [DATA-DICTIONARY.md](https://github.com/taza-ae/dubai-sql-explorer/blob/main/DATA-DICTIONARY.md).
 Sources, licences and DOIs: [SOURCES.md](https://github.com/taza-ae/dubai-sql-explorer/blob/main/SOURCES.md).
 Tables adapted from the Dubai Data portal stay under the Dubai Open Data Licence; the page says so beside each one.
+The school tables also keep the conditions of KHDA, the Dubai schools authority.
 
 ## Limits
 

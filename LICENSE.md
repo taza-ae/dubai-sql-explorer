@@ -29,7 +29,7 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 
 Each file in `docs/data` is a copy of a file from another Taza repository and stays under the licence of that
 repository. [`SOURCES.md`](SOURCES.md) and `docs/catalog.json` name the licence of every table, and the page shows it
-beside the table. There are three cases.
+beside the table. There are four cases.
 
 - **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/): Taza's own work. You may copy, share and adapt it for
   any purpose, including commercial use, if you give credit with the line of the source dataset.
@@ -37,6 +37,9 @@ beside the table. There are three cases.
   remain under that licence: credit the publisher named beside the table, link to the original where you can, and do
   not suggest that the publisher endorses your work.
 - **CC BY 4.0 and Dubai Open Data Licence**: Taza's work on top of a publisher's records. Credit both.
+- **CC BY 4.0 and KHDA open data conditions**: school figures computed by Taza from open data of the Knowledge and Human
+  Development Authority (https://web.khda.gov.ae/en/Resources/KHDA-data-statistics). Its conditions continue to apply:
+  name KHDA as the source, do not alter its data, not for profit.
 
 The publishers have not reviewed or endorsed these files. Their names are used only to state the source.
 
