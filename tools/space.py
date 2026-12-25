@@ -76,7 +76,7 @@ browser after that.
 
 ## Who made it
 
-Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. [taza.ae](https://taza.ae/)
+Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best. [taza.ae](https://taza.ae/)
 
 Source code of this Space: [github.com/taza-ae/dubai-sql-explorer](https://github.com/taza-ae/dubai-sql-explorer) (MIT).
 
